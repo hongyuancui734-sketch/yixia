@@ -3,18 +3,13 @@ import 'package:flutter/material.dart';
 import '../design/components.dart';
 import '../application/vault_controller.dart';
 import '../security/failure.dart';
+import '../data/vault_repository.dart';
+import '../services/ai_service.dart';
+import '../services/secure_http.dart';
 
 class ModelPreferences extends ChangeNotifier {
-  bool separateVision = false;
-  String baseUrl = '', model = '', protocol = 'OpenAI 兼容';
-  String visionUrl = '', visionModel = '', visionProtocol = 'OpenAI 兼容';
-  String textPrompt = '', imagePrompt = '';
-  // No API key is retained by the phase-one application.
-  int lockMinutes = 5;
-  void setLockMinutes(int value) {
-    lockMinutes = value;
-    notifyListeners();
-  }
+  ModelPreferences([this.vault]);
+  final VaultRepository? vault;
 }
 
 class ModelPage extends StatefulWidget {
@@ -25,200 +20,181 @@ class ModelPage extends StatefulWidget {
 }
 
 class _ModelPageState extends State<ModelPage> {
-  late final TextEditingController url,
-      model,
-      visionUrl,
-      visionModel,
-      textPrompt,
-      imagePrompt;
-  final keyInput = TextEditingController(), visionKey = TextEditingController();
-  late String protocol, visionProtocol;
-  late bool separate;
+  final text = List.generate(4, (_) => TextEditingController());
+  final vision = List.generate(4, (_) => TextEditingController());
+  final service = AiService();
+  bool separate = false, busy = false;
+  String protocol = 'OpenAI 兼容', visionProtocol = 'OpenAI 兼容';
   @override
   void initState() {
     super.initState();
-    final p = widget.preferences;
-    url = TextEditingController(text: p.baseUrl);
-    model = TextEditingController(text: p.model);
-    visionUrl = TextEditingController(text: p.visionUrl);
-    visionModel = TextEditingController(text: p.visionModel);
-    textPrompt = TextEditingController(text: p.textPrompt);
-    imagePrompt = TextEditingController(text: p.imagePrompt);
-    protocol = p.protocol;
-    visionProtocol = p.visionProtocol;
-    separate = p.separateVision;
+    final settings = widget.preferences.vault?.settings ?? {};
+    separate = settings['separateVision'] == true;
+    void load(String name, List<TextEditingController> fields) {
+      final c = AiConfig.fromJson(
+        Map<String, dynamic>.from(settings[name] as Map? ?? {}),
+      );
+      final values = [c.baseUrl, c.model, c.apiKey, c.prompt];
+      for (var i = 0; i < 4; i++) {
+        fields[i].text = values[i];
+      }
+      if (name == 'textConfig') {
+        protocol = c.protocol;
+      } else {
+        visionProtocol = c.protocol;
+      }
+    }
+
+    load('textConfig', text);
+    load('visionConfig', vision);
   }
 
+  AiConfig config(List<TextEditingController> f, String p) => AiConfig(
+    baseUrl: f[0].text.trim(),
+    model: f[1].text.trim(),
+    apiKey: f[2].text.trim(),
+    prompt: f[3].text,
+    protocol: p,
+  );
   @override
   void dispose() {
-    for (final c in [
-      url,
-      model,
-      visionUrl,
-      visionModel,
-      textPrompt,
-      imagePrompt,
-      keyInput,
-      visionKey,
-    ]) {
+    service.close();
+    for (final c in [...text, ...vision]) {
       c.dispose();
     }
     super.dispose();
   }
 
   void save() {
-    for (final c in [url, if (separate) visionUrl]) {
-      if (c.text.isNotEmpty &&
-          (Uri.tryParse(c.text)?.scheme != 'https' ||
-              (Uri.tryParse(c.text)?.host.isEmpty ?? true))) {
-        feedback(context, 'Base URL 需要有效的 HTTPS 地址');
-        return;
-      }
+    try {
+      SecureHttp.endpoint(text[0].text);
+      if (separate) SecureHttp.endpoint(vision[0].text);
+      widget.preferences.vault!.updateSettings({
+        'textConfig': config(text, protocol).toJson(),
+        'visionConfig': config(vision, visionProtocol).toJson(),
+        'separateVision': separate,
+      });
+      feedback(context, '模型配置和 Key 已加密保存');
+    } catch (_) {
+      feedback(context, '保存失败，请检查 HTTPS 地址和解锁状态。');
     }
-    final p = widget.preferences;
-    p.baseUrl = url.text.trim();
-    p.model = model.text.trim();
-    p.protocol = protocol;
-    p.separateVision = separate;
-    p.visionUrl = visionUrl.text.trim();
-    p.visionModel = visionModel.text.trim();
-    p.visionProtocol = visionProtocol;
-    p.textPrompt = textPrompt.text;
-    p.imagePrompt = imagePrompt.text;
-    keyInput.clear();
-    visionKey.clear();
-    feedback(context, '模型预览配置已保存至本次会话；API Key 已清空，不作保存');
   }
 
+  Future<void> test(bool image) async {
+    setState(() => busy = true);
+    try {
+      final c = image && separate
+          ? config(vision, visionProtocol)
+          : config(text, protocol);
+      await service.complete(c, '连接测试：请只回复 OK。这是虚构测试，不含私人资料。');
+      if (mounted) feedback(context, '连接成功，模型已返回内容');
+    } on ServiceFailure catch (e) {
+      if (mounted) feedback(context, e.message);
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  Widget fields(
+    List<TextEditingController> f,
+    String p,
+    ValueChanged<String> change,
+  ) => Surface(
+    child: Column(
+      children: [
+        TextField(
+          controller: f[0],
+          decoration: const InputDecoration(labelText: 'Base URL'),
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: f[2],
+          obscureText: true,
+          enableSuggestions: false,
+          autocorrect: false,
+          decoration: const InputDecoration(
+            labelText: 'API Key',
+            helperText: '只保存在加密保险箱中',
+          ),
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: f[1],
+          decoration: const InputDecoration(labelText: '模型 ID'),
+        ),
+        const SizedBox(height: 16),
+        DropdownButtonFormField<String>(
+          initialValue: p,
+          decoration: const InputDecoration(labelText: '接口协议'),
+          items: [
+            'OpenAI 兼容',
+            'Anthropic',
+          ].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
+          onChanged: (v) {
+            if (v != null) change(v);
+          },
+        ),
+        const SizedBox(height: 16),
+        TextField(
+          controller: f[3],
+          minLines: 3,
+          maxLines: 6,
+          decoration: const InputDecoration(
+            labelText: '自定义提示词（可留空）',
+            alignLabelWithHint: true,
+          ),
+        ),
+      ],
+    ),
+  );
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text('AI 模型配置', style: Theme.of(context).textTheme.headlineMedium),
       const SizedBox(height: 8),
-      Text('两个角色，清晰分工。服务商由你选择。', style: Theme.of(context).textTheme.bodySmall),
-      const PrivacyNotice(),
+      const Text('默认豆包 Pro；文字与图片可共用一套服务。'),
       const SectionTitle('文字模型'),
-      _config(
-        url,
-        model,
-        keyInput,
-        protocol,
-        (v) => setState(() => protocol = v),
-      ),
-      const SizedBox(height: 18),
-      Surface(
-        padding: const EdgeInsets.all(8),
-        child: SwitchListTile(
-          title: const Text('图片模型独立配置', style: TextStyle(fontSize: 14)),
-          subtitle: const Text(
-            '默认与文字模型共用同一套 API',
-            style: TextStyle(fontSize: 11),
-          ),
-          value: separate,
-          onChanged: (v) => setState(() => separate = v),
-        ),
+      fields(text, protocol, (v) => setState(() => protocol = v)),
+      SwitchListTile(
+        contentPadding: EdgeInsets.zero,
+        title: const Text('图片模型独立配置'),
+        value: separate,
+        onChanged: (v) => setState(() => separate = v),
       ),
       if (separate) ...[
         const SectionTitle('图片识别模型'),
-        _config(
-          visionUrl,
-          visionModel,
-          visionKey,
+        fields(
+          vision,
           visionProtocol,
           (v) => setState(() => visionProtocol = v),
         ),
       ],
-      const SizedBox(height: 18),
-      OutlinedButton.icon(
-        onPressed: () => feedback(context, '连接测试未接入：阶段三才会发起真实 API 请求'),
-        icon: const Icon(Icons.cable_rounded),
-        label: const Text('测试连接 · 尚未接入'),
-      ),
-      const SectionTitle('提示词管理'),
-      Text(
-        '初始内容为空，由你自行填写。当前版本仅支持会话内编辑保存，不发送任何请求。',
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
-      const SizedBox(height: 14),
-      TextField(
-        controller: textPrompt,
-        maxLines: 5,
-        decoration: const InputDecoration(
-          labelText: '文字提示词编辑器',
-          alignLabelWithHint: true,
-        ),
+      const SizedBox(height: 16),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        children: [
+          OutlinedButton(
+            onPressed: busy ? null : () => test(false),
+            child: Text(busy ? '连接中…' : '测试文字连接'),
+          ),
+          if (separate)
+            OutlinedButton(
+              onPressed: busy ? null : () => test(true),
+              child: const Text('测试图片模型连接'),
+            ),
+        ],
       ),
       const SizedBox(height: 16),
-      TextField(
-        controller: imagePrompt,
-        maxLines: 5,
-        decoration: const InputDecoration(
-          labelText: '图片提示词编辑器',
-          alignLabelWithHint: true,
-        ),
-      ),
-      const SizedBox(height: 20),
       SizedBox(
         width: double.infinity,
-        child: FilledButton(onPressed: save, child: const Text('保存预览配置')),
+        child: FilledButton(onPressed: save, child: const Text('加密保存配置')),
       ),
-      const SizedBox(height: 18),
-      Text(
-        '外部处理边界：启用云端 AI 后，当前任务所选资料会发给所配置服务商。同步端到端加密不覆盖该处理过程。API Key 的系统安全存储与调用审计尚未实施。',
-        style: Theme.of(context).textTheme.bodySmall,
-      ),
+      const SizedBox(height: 16),
+      const Text('测试只发送虚构文字。实际提取每次先确认接收方；图片能力请用一张虚构测试卡验证。提示词初始为空。'),
+      const PrivacyNotice(),
     ],
-  );
-  Widget _config(
-    TextEditingController u,
-    TextEditingController m,
-    TextEditingController k,
-    String p,
-    ValueChanged<String> changed,
-  ) => Surface(
-    child: Column(
-      children: [
-        TextField(
-          controller: u,
-          decoration: const InputDecoration(
-            labelText: 'Base URL',
-            hintText: 'https://…',
-          ),
-        ),
-        const SizedBox(height: 16),
-        TextField(
-          controller: k,
-          obscureText: true,
-          enableSuggestions: false,
-          autocorrect: false,
-          decoration: const InputDecoration(
-            labelText: 'API Key',
-            helperText: '请勿输入真实密钥；本阶段不保存',
-          ),
-        ),
-        const SizedBox(height: 16),
-        TextField(
-          controller: m,
-          decoration: const InputDecoration(labelText: '模型 ID'),
-        ),
-        const SizedBox(height: 16),
-        DropdownButtonFormField<String>(
-          initialValue: p,
-          decoration: const InputDecoration(labelText: '接口协议类型'),
-          items: [
-            'OpenAI 兼容',
-            'Anthropic',
-            '自定义（待适配）',
-          ].map((e) => DropdownMenuItem(value: e, child: Text(e))).toList(),
-          onChanged: (v) {
-            if (v != null) {
-              changed(v);
-            }
-          },
-        ),
-      ],
-    ),
   );
 }
 
@@ -358,7 +334,10 @@ class SettingsPage extends StatelessWidget {
       ListTile(
         leading: const Icon(Icons.auto_awesome_outlined),
         title: const Text('AI 模型配置'),
-        subtitle: const Text('预览配置 · 尚未接入 API', style: TextStyle(fontSize: 11)),
+        subtitle: const Text(
+          '豆包 Pro · 可配置文字与图片模型',
+          style: TextStyle(fontSize: 11),
+        ),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => open('models'),
       ),
@@ -370,8 +349,11 @@ class SettingsPage extends StatelessWidget {
         onTap: () => open('mail'),
       ),
       const SectionTitle('同步与恢复'),
-      const Surface(
-        child: Text('当前没有云同步、恢复密钥或可信设备恢复。卸载、清除应用数据或丢失设备密钥可能永久失去资料。请妥善保管主密码。'),
+      ListTile(
+        leading: const Icon(Icons.cloud_sync_outlined),
+        title: const Text('加密备份、恢复与 WebDAV 同步'),
+        trailing: const Icon(Icons.chevron_right),
+        onTap: () => open('backup'),
       ),
       const PrivacyNotice(),
     ],

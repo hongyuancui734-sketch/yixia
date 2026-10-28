@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:sodium/sodium_sumo.dart';
 
 import '../domain/vault_item.dart';
+import '../services/backup_service.dart';
 import '../security/failure.dart';
 import '../security/vault_crypto.dart';
 import '../storage/vault_database.dart';
@@ -15,6 +16,7 @@ class VaultRepository extends ChangeNotifier {
   final SecureKey key;
   VaultState _state;
   bool _closed = false;
+  int generation = 0;
   final Map<String, String> _searchIndex = {};
 
   void _check() {
@@ -81,6 +83,7 @@ class VaultRepository extends ChangeNotifier {
     database.write(next, key);
     // Publish only after the encrypted transaction has committed successfully.
     _state = next;
+    generation++;
     _index();
     notifyListeners();
   }
@@ -120,11 +123,59 @@ class VaultRepository extends ChangeNotifier {
 
   void delete(String id) {
     _check();
+    final item = byId(id);
+    final deleted = Map<String, dynamic>.from(
+      _state.settings['deleted'] as Map? ?? {},
+    );
+    deleted[id] = {
+      'hash': recordFingerprint(crypto, item),
+      'at': DateTime.now().toUtc().toIso8601String(),
+    };
     _commit(
       VaultState(
         items: _state.items.where((v) => v.id != id).toList(),
         histories: {..._state.histories}..remove(id),
-        settings: _state.settings,
+        settings: {..._state.settings, 'deleted': deleted},
+      ),
+    );
+  }
+
+  VaultSnapshot snapshot({bool credentials = true}) {
+    _check();
+    final settings = Map<String, dynamic>.from(_state.settings)
+      ..remove('syncConfig')
+      ..remove('deleted');
+    if (!credentials) {
+      settings.remove('textConfig');
+      settings.remove('visionConfig');
+      settings.remove('mailAccounts');
+    }
+    return VaultSnapshot(
+      items: List.of(_state.items),
+      histories: Map.of(_state.histories),
+      deleted: Map<String, dynamic>.from(
+        _state.settings['deleted'] as Map? ?? {},
+      ),
+      settings: settings,
+    );
+  }
+
+  void applySnapshot(
+    VaultSnapshot snapshot, {
+    required int expectedGeneration,
+  }) {
+    _check();
+    if (generation != expectedGeneration)
+      throw const VaultFailure(FailureCode.busy);
+    _commit(
+      VaultState(
+        items: snapshot.items,
+        histories: snapshot.histories,
+        settings: {
+          ..._state.settings,
+          ...snapshot.settings,
+          'deleted': snapshot.deleted,
+        },
       ),
     );
   }

@@ -11,6 +11,12 @@ import 'features/detail.dart';
 import 'features/editor.dart';
 import 'features/settings.dart';
 import 'features/centers.dart';
+import 'features/ai_page.dart';
+import 'features/mail_page.dart';
+import 'features/backup_page.dart';
+import 'platform/platform_bridge.dart';
+
+import 'dart:typed_data';
 
 class YixiaApp extends StatefulWidget {
   const YixiaApp({super.key, required this.controller, this.initialPage});
@@ -22,7 +28,11 @@ class YixiaApp extends StatefulWidget {
 
 class _YixiaAppState extends State<YixiaApp> {
   late final VaultRepository vault;
-  final preferences = ModelPreferences();
+  late final ModelPreferences preferences;
+  VaultItem? draft;
+  String aiText = '';
+  Uint8List? incomingImage, incomingBackup;
+  String imageMime = 'image/jpeg';
   final scroll = ScrollController();
   late String page;
   String itemId = '', query = '';
@@ -39,6 +49,8 @@ class _YixiaAppState extends State<YixiaApp> {
   void initState() {
     super.initState();
     vault = widget.controller.repository!;
+    preferences = ModelPreferences(vault);
+    WidgetsBinding.instance.addPostFrameCallback((_) => receivePending());
     itemId = vault.items.firstOrNull?.id ?? '';
     light = vault.settings['light'] as bool? ?? false;
     const allowed = [
@@ -59,6 +71,33 @@ class _YixiaAppState extends State<YixiaApp> {
     page = allowed.contains(start) ? start : 'home';
     vault.addListener(refresh);
     preferences.addListener(refresh);
+  }
+
+  Future<void> receivePending() async {
+    final pending = await PlatformBridge.pending();
+    if (!mounted || pending == null) return;
+    if (pending['type'] == 'text') {
+      aiText = pending['text'] as String? ?? '';
+      open('assistant');
+    } else if (pending['type'] == 'image') {
+      incomingImage = pending['bytes'] as Uint8List?;
+      imageMime = pending['mime'] as String? ?? 'image/jpeg';
+      open('image');
+    } else if (pending['type'] == 'backup') {
+      incomingBackup = pending['bytes'] as Uint8List?;
+      open('backup');
+    } else if (pending['type'] == 'gmail') {
+      open('security');
+    } else if (pending['type'] == 'notice') {
+      open('backup');
+    } else if (pending['type'] == 'shortcut') {
+      open(pending['page'] as String? ?? 'home');
+    }
+  }
+
+  void review(VaultItem item) {
+    draft = item;
+    open('new');
   }
 
   void refresh() {
@@ -208,6 +247,11 @@ class _YixiaAppState extends State<YixiaApp> {
       detail: showDetail,
       create: () => open('new'),
       search: (q) {
+        if (q.startsWith('记住') || q.contains('整理')) {
+          aiText = q;
+          open('assistant');
+          return;
+        }
         query = q;
         open('library');
       },
@@ -226,7 +270,7 @@ class _YixiaAppState extends State<YixiaApp> {
       history: () => open('history'),
     ),
     'new' || 'edit' => EditorPage(
-      item: page == 'edit' ? vault.byId(itemId) : null,
+      item: page == 'edit' ? vault.byId(itemId) : draft,
       newId: vault.newId,
       back: back,
       save: (item) {
@@ -234,6 +278,7 @@ class _YixiaAppState extends State<YixiaApp> {
         stack.clear();
         page = 'library';
         showDetail(vault.byId(item.id));
+        draft = null;
         feedback(context, '资料已加密保存');
       },
     ),
@@ -242,14 +287,24 @@ class _YixiaAppState extends State<YixiaApp> {
       id: itemId,
       back: () => open('detail'),
     ),
-    'assistant' => AssistantPage(open: open, create: () => open('new')),
-    'image' => ImagePage(
-      create: () => open('new'),
-      configure: () => open('models'),
+    'assistant' || 'image' => AiPage(
+      vault: vault,
+      open: open,
+      review: review,
+      initialText: aiText,
+      imageMode: page == 'image',
+      image: incomingImage,
+      mime: imageMime,
     ),
-    'security' => SecurityPage(open: open),
-    'mail' => const MailPage(),
-    'tasks' => TasksPage(create: () => open('new')),
+    'security' => SecurityPage(vault: vault, open: open, review: review),
+    'mail' => MailPage(vault: vault),
+    'tasks' => SecurityPage(
+      vault: vault,
+      open: open,
+      review: review,
+      tasksOnly: true,
+    ),
+    'backup' => BackupPage(vault: vault, incoming: incomingBackup),
     'models' => ModelPage(preferences: preferences),
     _ => SettingsPage(
       controller: widget.controller,

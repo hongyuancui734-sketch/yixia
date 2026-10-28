@@ -36,11 +36,7 @@ class _HomePageState extends State<HomePage> {
       feedback(context, '输入资料名称，或点击下方快捷入口');
       return;
     }
-    if (q.startsWith('记住') || q.contains('整理')) {
-      widget.open('assistant');
-    } else {
-      widget.search(q);
-    }
+    widget.search(q);
   }
 
   @override
@@ -141,7 +137,7 @@ class _HomePageState extends State<HomePage> {
               ),
               const SizedBox(height: 13),
               Text(
-                '试试「Figma」或「Wi-Fi」  ·  AI 识别尚未接入',
+                '输入名称本地查找，或用「记住…」整理新资料',
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
@@ -230,7 +226,7 @@ class _HomePageState extends State<HomePage> {
                         ),
                         const SizedBox(height: 3),
                         Text(
-                          '尚未连接邮箱或 AI 服务',
+                          '在验证码中心读取并检查安全邮件',
                           style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ],

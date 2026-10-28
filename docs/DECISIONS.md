@@ -11,3 +11,6 @@
 - 阶段 2：使用 sqlite3 3.8 的 SQLCipher 官方构建钩子，数据库页级加密和 libsodium XChaCha20-Poly1305 记录级认证同时启用。数据库密钥从随机主密钥经 libsodium KDF 域分离派生；Argon2id 参数 64 MiB/3 次，非 UI isolate 派生。检测不到 SQLCipher 时拒绝运行，不降级到明文。
 - 旧版普通 SQLite 不静默迁移；本轮从空库开始。旧 APK 仅为历史产物，最终交付会移入 legacy。原版尚无用户数据的情况下不冒险设计原地覆盖。
 - 阶段 3：默认火山方舟的 OpenAI 兼容接口，额外提供 Anthropic 协议适配；文字/图片各一个角色，提示词编辑器初始为空。固定提取 JSON 输出约束用于数据解析，不给模型工具或资料库写权限。
+- 2026-10-28 接口更正：按宏源写入的 docs/AI_ENDPOINT_UPDATE.md，套餐密钥改用 https://ark.cn-beijing.volces.com/api/plan/v3；测试从 ark.env 运行时读取 ARK_BASE_URL。App 默认同步更正且仍可编辑；图片使用 base64 data URL。
+- 邮箱使用 Gmail AuthorizationClient（Google Play 服务保管授权，App 不落盘 access token）和 QQ IMAP EXAMINE + BODY.PEEK，只读最近 2 天最多 30 封；邮件不执行 HTML/脚本、不加载远端图片。验证码是启发式提取，多个候选不猜测。
+- 同步使用用户自己的 HTTPS WebDAV 文件，无专有服务器账号。仅已获同步口令的设备能解密；强 ETag 条件写入防覆盖，冲突保留副本，删除墓碑传播删除。同步不迁移邮箱和 AI 凭据，离线备份可显式包含。同步手动触发以避免后台保留解密密钥。

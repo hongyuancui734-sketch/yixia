@@ -125,35 +125,35 @@ void main() {
     expect(find.text('Figma · 设计空间'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-  testWidgets(
-    'model prompts start blank; separate vision config and session save',
-    (tester) async {
-      final prefs = ModelPreferences();
-      expect(prefs.textPrompt, isEmpty);
-      expect(prefs.imagePrompt, isEmpty);
-      tester.view.physicalSize = const Size(800, 2200);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      await tester.pumpWidget(
-        MaterialApp(
-          theme: buildTheme(Brightness.dark),
-          home: Scaffold(
-            body: SingleChildScrollView(child: ModelPage(preferences: prefs)),
-          ),
+  testWidgets('model prompts start blank; configurations persist encrypted', (
+    tester,
+  ) async {
+    final fixture = (await tester.runAsync(() => makeTestVault()))!;
+    addTearDown(fixture.dispose);
+    final prefs = ModelPreferences(fixture.controller.repository);
+    expect(prefs.vault!.settings['textConfig'], isNull);
+    tester.view.physicalSize = const Size(800, 2200);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: buildTheme(Brightness.dark),
+        home: Scaffold(
+          body: SingleChildScrollView(child: ModelPage(preferences: prefs)),
         ),
-      );
-      expect(find.text('图片识别模型'), findsNothing);
-      await tester.tap(find.byType(SwitchListTile));
-      await tester.pumpAndSettle();
-      expect(find.text('图片识别模型'), findsOneWidget);
-      await tester.tap(find.text('保存预览配置'));
-      await tester.pumpAndSettle();
-      expect(prefs.separateVision, isTrue);
-      expect(prefs.textPrompt, isEmpty);
-      expect(prefs.imagePrompt, isEmpty);
-    },
-  );
+      ),
+    );
+    expect(find.text('图片识别模型'), findsNothing);
+    await tester.tap(find.byType(SwitchListTile));
+    await tester.pumpAndSettle();
+    expect(find.text('图片识别模型'), findsOneWidget);
+    await tester.tap(find.text('加密保存配置'));
+    await tester.pumpAndSettle();
+    expect(prefs.vault!.settings['separateVision'], isTrue);
+    expect(prefs.vault!.settings['textConfig']['prompt'], isEmpty);
+    expect(prefs.vault!.settings['visionConfig']['prompt'], isEmpty);
+  });
   testWidgets('light theme can be selected', (tester) async {
     await launch(tester, page: 'settings');
     await tester.ensureVisible(find.text('浅色外观'));

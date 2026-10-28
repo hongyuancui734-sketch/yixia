@@ -224,7 +224,7 @@ class PrivacyNotice extends StatelessWidget {
         const SizedBox(width: 7),
         Expanded(
           child: Text(
-            '资料已加密保存在此设备，离开应用即锁定。\n尚无云同步或恢复密钥，请妥善保管主密码。',
+            '资料已加密保存在此设备，离开应用即锁定。\n定期导出加密备份，并将恢复码单独保管。',
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
