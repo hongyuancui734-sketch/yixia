@@ -20,3 +20,4 @@
 - 虚拟设备验证：宿主 KVM 在 KVM_CREATE_VCPU 时发生 SIGSEGV（已通过受限系统调用跟踪定位），另尝试软件模拟 Android 9。该环境问题与 App 编译通过分开记录，不伪称真机测试。
 - Android 联调发现 Flutter 3.47 的平台消息为只读 ByteData，直接清理会抛 UnsupportedError。统一在 Keystore、图片和备份导入边界复制成自有可清理缓冲区，并用只读消息回归测试覆盖；引擎持有的原始消息由引擎回收，不能承诺手动清零。
 - 验证码增加加密保存的“已处理”记录（仅邮件 ID，不保存邮件正文）；AI 设置显示最近调用的无内容审计记录。自动填写认证结果保留 SaveInfo，以继续接收系统保存建议。
+- 最终 Android 9 集成测试通过：480×800、单核 TCG 软件模拟器，停止无关的 Google Play 首次 dex 优化后运行。真实 Keystore、SQLCipher、密码解锁、备份、密文检查和锁屏 UI 均通过；没有以测试替身替代 Android 边界。Gmail 授权和硬件生物识别仍须宏源验证。

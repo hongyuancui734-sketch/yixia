@@ -21,3 +21,7 @@ Gmail 系统 OAuth 授权/重新授权/撤销 + Gmail API，只读 QQ IMAP TLS/�
 
 ## 阶段 6
 Android AutofillService 与受系统请求保护的解锁选取 Activity、目标域名/包名匹配和填写前确认、系统保存账号建议、文字/图片分享、系统相机/选图、SAF 加密文件导入导出、桌面长按快捷方式、私密状态通知、原生敏感剪贴板标记和清除均已实现；原生代码成功构建 debug/release。后台返回时仍先解锁，暂存图片有大小/像素/TTL 限制并清理拍照缓存。真机兼容性按 TODO 验证。
+
+## 阶段 7
+92 项 Flutter 测试（其中 24 张截图基线）通过；格式和静态分析无问题。三个架构 release APK 已生成并验证独立签名、哈希与密钥扫描；ARM64 原生库/ZIP 16 KiB 对齐通过。Android 实际调用发现只读平台消息清理异常，已在平台边界修复并用回归测试验证。源码备份已解压恢复并通过 git fsck；原生集成最终结果见 FINAL_REPORT。
+Android 9 软件模拟器 1 项完整原生集成测试通过：Keystore、SQLCipher、错误/正确密码、备份往返、持久化密文与 UI 锁定；见 `deliver/logs/android-integration-lowres.log`。
