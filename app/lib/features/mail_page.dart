@@ -435,6 +435,26 @@ class _SecurityPageState extends State<SecurityPage> {
                           ),
                           child: const Text('核对并创建账号'),
                         ),
+                      if (mail.category != '验证码')
+                        TextButton(
+                          onPressed: () {
+                            final handled = List<String>.from(
+                              widget.vault.settings['handledMail'] as List? ??
+                                  [],
+                            );
+                            handled.remove('${mail.account}:${mail.id}');
+                            handled.insert(0, '${mail.account}:${mail.id}');
+                            if (runVaultAction(
+                              context,
+                              () => widget.vault.updateSettings({
+                                'handledMail': handled.take(200).toList(),
+                              }),
+                            )) {
+                              setState(() {});
+                            }
+                          },
+                          child: const Text('标记已处理'),
+                        ),
                       if (mail.category == '密码重置')
                         TextButton(
                           onPressed: () => widget.open('library'),

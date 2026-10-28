@@ -12,7 +12,7 @@ partial="$target.partial"
 trap 'rm -f "$partial"' EXIT
 # Live log files may grow during tar. Exit 1 denotes that benign snapshot race.
 set +e
-tar --warning=no-file-changed --exclude='./app/build' --exclude='*/build' --exclude='*/.dart_tool' --exclude='*/.gradle' --exclude='./.local' --exclude='./.tooling' --exclude='*.env' --exclude='.env*' --exclude='*.jks' --exclude='*.keystore' --exclude='key.properties' --exclude='*credentials*.json' --exclude='*secret*.json' -czf "$partial" -C "$root" .
+tar --warning=no-file-changed --exclude='./app/build' --exclude='*/build' --exclude='*/.dart_tool' --exclude='*/.test-runs' --exclude='*/.gradle' --exclude='./.local' --exclude='./.tooling' --exclude='*.env' --exclude='.env*' --exclude='*.jks' --exclude='*.keystore' --exclude='key.properties' --exclude='*credentials*.json' --exclude='*secret*.json' -czf "$partial" -C "$root" .
 status=$?
 set -e
 [[ $status -le 1 ]] || exit "$status"

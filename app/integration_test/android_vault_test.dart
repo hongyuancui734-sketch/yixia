@@ -8,6 +8,7 @@ import 'package:yixia/domain/vault_item.dart';
 import 'package:yixia/security/device_security.dart';
 import 'package:yixia/security/vault_crypto.dart';
 import 'package:yixia/storage/key_store.dart';
+import 'package:yixia/storage/vault_database.dart';
 import 'package:yixia/services/backup_service.dart';
 import 'package:yixia/vault_application.dart';
 
@@ -32,6 +33,39 @@ void main() {
         await controller.initialize();
         expect(controller.status, VaultStatus.setup);
         await controller.create('FICTIONAL-ANDROID-TEST-ONLY');
+        if (controller.status != VaultStatus.unlocked) {
+          // Only synthetic fixture state is touched; emit operation names and exception type.
+          // A direct call isolates failures which the production controller intentionally redacts.
+          try {
+            // ignore: avoid_print
+            print('ANDROID_DIAG: password unwrap and KDF');
+            final recovered = await controller.keys.passwordKey(
+              controller.header!,
+              'FICTIONAL-ANDROID-TEST-ONLY',
+            );
+            // ignore: avoid_print
+            print('ANDROID_DIAG: SQLCipher open');
+            final db = VaultDatabase.open(
+              controller.keys.databasePath,
+              crypto,
+              controller.header!.id,
+              key: recovered,
+            );
+            // ignore: avoid_print
+            print('ANDROID_DIAG: SQLCipher read');
+            final state = db.read(recovered);
+            // ignore: avoid_print
+            print(
+              'ANDROID_DIAG: settings types ${state.settings['lockMinutes'].runtimeType}/${state.settings['screenProtection'].runtimeType}',
+            );
+            db.close();
+            recovered.dispose();
+            await device.protectScreen(true);
+          } catch (error, stack) {
+            // ignore: avoid_print
+            print('ANDROID_DIAG: ${error.runtimeType}\n$stack');
+          }
+        }
         expect(controller.status, VaultStatus.unlocked);
         alias = controller.header!.passwordAlias;
         final repository = controller.repository!;

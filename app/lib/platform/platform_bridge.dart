@@ -7,7 +7,12 @@ abstract final class PlatformBridge {
       final data = await channel.invokeMapMethod<String, dynamic>(
         'consumePending',
       );
-      return data;
+      if (data == null) return null;
+      final bytes = data['bytes'];
+      return {
+        ...data,
+        if (bytes is Uint8List) 'bytes': Uint8List.fromList(bytes),
+      };
     } on MissingPluginException {
       return null;
     }
@@ -17,8 +22,11 @@ abstract final class PlatformBridge {
       channel.invokeMethod('pickImage', {'camera': camera});
   static Future<void> exportFile(Uint8List bytes) =>
       channel.invokeMethod('exportFile', {'bytes': bytes});
-  static Future<Uint8List?> loadBackup() =>
-      channel.invokeMethod<Uint8List>('loadBackup');
+  static Future<Uint8List?> loadBackup() async {
+    final bytes = await channel.invokeMethod<Uint8List>('loadBackup');
+    return bytes == null ? null : Uint8List.fromList(bytes);
+  }
+
   static Future<void> importFile() => channel.invokeMethod('importFile');
   static Future<void> autofillSettings() =>
       channel.invokeMethod('autofillSettings');

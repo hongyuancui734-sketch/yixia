@@ -135,10 +135,11 @@ class KeyStore {
     VaultCrypto.validatePassword(password);
     final salt = crypto.random(16);
     final provisional = KeyHeader(id, salt, const {});
-    final derived = await crypto.derive(password, salt);
     final bytes = key.extractBytes();
+    SecureKey? derived;
     Uint8List? payload;
     try {
+      derived = await crypto.derive(password, salt);
       final box = crypto.seal(bytes, derived, provisional.context);
       payload = Uint8List.fromList(utf8.encode(jsonEncode(box.toJson())));
       final deviceBox = await device.wrap(provisional.passwordAlias, payload);
@@ -146,7 +147,7 @@ class KeyStore {
     } finally {
       bytes.fillRange(0, bytes.length, 0);
       payload?.fillRange(0, payload.length, 0);
-      derived.dispose();
+      derived?.dispose();
     }
   }
 

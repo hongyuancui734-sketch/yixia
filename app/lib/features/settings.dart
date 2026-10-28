@@ -194,6 +194,15 @@ class _ModelPageState extends State<ModelPage> {
       ),
       const SizedBox(height: 16),
       const Text('测试只发送虚构文字。实际提取每次先确认接收方；图片能力请用一张虚构测试卡验证。提示词初始为空。'),
+      const SectionTitle('最近提取记录'),
+      for (final entry
+          in (widget.preferences.vault?.settings['aiAudit'] as List? ?? [])
+              .take(5))
+        Text(
+          '${entry['at']} · ${entry['type'] == 'image' ? '图片' : '文字'} · ${entry['status']}',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
+      const Text('只记录时间、类型和结果，不记录资料正文。', style: TextStyle(fontSize: 11)),
       const PrivacyNotice(),
     ],
   );

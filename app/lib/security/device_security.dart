@@ -57,11 +57,17 @@ class AndroidDeviceSecurity implements DeviceSecurity {
     String alias,
     Map<String, dynamic> envelope, {
     bool biometric = false,
-  }) async => (await _invoke<Uint8List>('unwrap', {
-    'alias': alias,
-    'envelope': envelope,
-    'biometric': biometric,
-  }))!;
+  }) async {
+    final result = (await _invoke<Uint8List>('unwrap', {
+      'alias': alias,
+      'envelope': envelope,
+      'biometric': biometric,
+    }))!;
+    // Flutter engine message buffers are read-only. Own the bytes before callers
+    // clear them; the engine-owned source is released when this method returns.
+    return Uint8List.fromList(result);
+  }
+
   @override
   Future<bool> biometricAvailable() async =>
       (await _invoke<bool>('biometricAvailable')) ?? false;
