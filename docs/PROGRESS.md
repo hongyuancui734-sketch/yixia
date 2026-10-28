@@ -26,3 +26,4 @@ Android AutofillService 与受系统请求保护的解锁选取 Activity、目�
 92 项 Flutter 测试（其中 24 张截图基线）通过；格式和静态分析无问题。三个架构 release APK 已生成并验证独立签名、哈希与密钥扫描；ARM64 原生库/ZIP 16 KiB 对齐通过。Android 实际调用发现只读平台消息清理异常，已在平台边界修复并用回归测试验证。源码备份已解压恢复并通过 git fsck；原生集成最终结果见 FINAL_REPORT。
 Android 9 软件模拟器 1 项完整原生集成测试通过：Keystore、SQLCipher、错误/正确密码、备份往返、持久化密文与 UI 锁定；见 `deliver/logs/android-integration-lowres.log`。
 最终 x86_64 release APK 安装与启动通过，初始设置主密码页面可见，无崩溃记录。
+仓库交接补充：AGENTS/README/当前 REQUIREMENTS 完整；原签名加密恢复脚本及 4 项测试通过。全新克隆完成 92 项测试与三架构 release，解压内容与已安装验证的交付 APK 完全一致。

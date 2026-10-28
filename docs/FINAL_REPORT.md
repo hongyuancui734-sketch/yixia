@@ -58,6 +58,12 @@ Git 已初始化，各检查点均提交。早期执行本地 tar 滚动备份�
 
 宏源已经上传 `signing-key-backup` Release；本轮核验其加密资产哈希和加密参数，新增 `scripts/restore-signing.sh`，通过交互式密码解密、固定证书检查后恢复到 `.local/signing/`。**4 项虚构签名恢复测试通过**：移机路径重写、证书不匹配拒绝、禁止覆盖、路径穿越/符号链接拒绝。没有读取或猜测宏源的真实备份密码，真实密文解密需由密码持有人执行。签名明文和 API Key 均不进 Git。
 
-最终三个 APK、校验文件及精选验证日志会上传版本 `v1.0.0` 私有 Release；源码、文档、24 张截图和测试脚本保存在 Git。公开签名证书 SHA-256 为 `9dee4eadb1e78caace5da248c96885d4644557519b77d26a5c13703f91efaaac`。
+版本 `v1.0.0` 私有 Release 承载最终三个 APK、校验文件及精选验证日志；源码、文档、24 张截图和测试脚本保存在 Git。公开签名证书 SHA-256 为 `9dee4eadb1e78caace5da248c96885d4644557519b77d26a5c13703f91efaaac`。
 
 复现命令见 README 和 `scripts/verify.sh`。Android 原生集成测试为 `app/integration_test/android_vault_test.dart`，仅使用独立临时目录、随机 Keystore 别名和虚构数据。没有实施 iOS；Windows/macOS 的正式平台接入留待以后扩展。
+
+## 独立克隆验收
+
+已在全新克隆目录执行完整 `scripts/verify.sh`：92 项 Flutter 测试、4 项签名恢复测试、格式/静态分析、三架构 release 构建、签名及密钥扫描全部通过。没有拷贝原工程 build 或 .dart_tool，只提供 README 中声明的公开工具链，以及本机已有原签名的受保护副本来模拟签名恢复后的状态；真实加密签名备份仍需要宏源输入密码。
+
+对三个克隆构建 APK 与已进行 Android 启动测试的交付 APK 逐个解压比较，**所有文件内容完全一致**，发布证书相同；整体 APK 哈希不同，因此交付仍使用已安装验证过的文件及其对应 SHA256SUMS。证据为 `handoff-clone-verification.log`、`handoff-payload-comparison.log`。
