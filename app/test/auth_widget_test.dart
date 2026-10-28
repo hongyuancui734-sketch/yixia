@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -152,11 +154,16 @@ void main() {
     final messenger =
         TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
     Map<String, Object>? pending;
+    var authorizationCalls = 0;
     messenger.setMockMethodCallHandler(PlatformBridge.channel, (call) async {
       if (call.method == 'consumePending') {
         final value = pending;
         pending = null;
         return value;
+      }
+      if (call.method == 'gmailAuthorize') {
+        authorizationCalls++;
+        return {'pending': true};
       }
       return null;
     });
@@ -188,6 +195,49 @@ void main() {
     expect(find.text('FICTIONAL-SHARE-ONE'), findsNothing);
     expect(fixture.controller.repository, same(repository));
     expect(find.text('模型、密钥与提示词设置'), findsNothing);
+    pending = {
+      'type': 'image',
+      'mime': 'image/png',
+      'bytes': base64Decode(
+        'iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAIAAAD91JpzAAAAC0lEQVR4nGNgQAYAAA4AAamRc7EAAAAASUVORK5CYII=',
+      ),
+    };
+    await messenger.handlePlatformMessage(
+      PlatformBridge.channel.name,
+      const StandardMethodCodec().encodeMethodCall(
+        const MethodCall('pendingAvailable'),
+      ),
+      (_) {},
+    );
+    await tester.pumpAndSettle();
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.text('FICTIONAL-SHARE-TWO'), findsOneWidget);
+    expect(fixture.controller.repository, same(repository));
+    repository!.updateSettings({
+      'mailAccounts': [
+        {
+          'id': 'fictional-mail',
+          'provider': 'Gmail',
+          'email': 'fixture@example.invalid',
+        },
+      ],
+    });
+    // OAuth can return while the mail page is already mounted. Recreate that
+    // page to obtain the newly authorized token, without locking the vault.
+    for (var i = 1; i <= 2; i++) {
+      pending = {'type': 'gmail'};
+      await messenger.handlePlatformMessage(
+        PlatformBridge.channel.name,
+        const StandardMethodCodec().encodeMethodCall(
+          const MethodCall('pendingAvailable'),
+        ),
+        (_) {},
+      );
+      await tester.pumpAndSettle();
+      expect(authorizationCalls, i);
+      expect(fixture.controller.repository, same(repository));
+    }
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets('manual lock discards unsaved editor inputs', (tester) async {

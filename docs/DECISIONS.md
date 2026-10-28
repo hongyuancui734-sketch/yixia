@@ -30,3 +30,7 @@
 - ROUND1 最新指令覆盖旧后台策略：切后台保持内存会话，仍累计闲置时间；手动/超时/引擎销毁锁定，进程重启和任务移除后重新进入必须解锁。相机、文件、OAuth、分享结果通过通知及 resume 接收，不再依赖锁屏重建页面。后台任务预览仍启用 FLAG_SECURE。
 - ROUND1：AI、邮箱配置只保留设置页入口；删除助手链接、验证码页重复配置按钮、首页设置捷径和宽屏侧栏的模型/邮箱直达入口。普通功能导航、手动锁定及锁屏备份恢复保留。
 - ROUND1 追加要求：验证全部完成后仅发布一次最终 v1.0.1；确认新资产可用后删除 v1.0.0 Release 和 tag，不操作 signing-key-backup。源码检查点提交与 backup.sh 推送不等同发布中间 App 版本。
+
+- ROUND1 兼容性复核：AndroidX BiometricManager 在 API 28/29 仍会调用 FingerprintManager，因此移除 USE_FINGERPRINT 的错误 maxSdkVersion=27 限制，保留与 USE_BIOMETRIC 并行声明。原生集成测试新增未录入时可用性查询不会抛权限异常的检查。依据 [AndroidX 实现](https://android.googlesource.com/platform/frameworks/support/+/f2e05c341382db64d127118a13451dcaa554b702/biometric/biometric/src/main/java/androidx/biometric/BiometricManager.java)。
+
+- ROUND1 系统回传回归补充：同一验证码页面在 Gmail OAuth 返回后重建并重新获取 token，不再要求重新解锁；保留助手文字以承接选图。带邮箱配置的窄屏回归发现筛选下拉框溢出，同时设置 isExpanded 让长邮箱省略显示。

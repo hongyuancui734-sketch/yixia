@@ -18,6 +18,9 @@ void main() {
     'Android Keystore, SQLCipher, restart, backup and real Flutter screen',
     (tester) async {
       final device = AndroidDeviceSecurity();
+      // API 28/29 AndroidX queries the legacy FingerprintManager; this must not
+      // throw a permission error even when no fingerprint is enrolled.
+      expect(await device.biometricAvailable(), isA<bool>());
       final crypto = await VaultCrypto.initialize();
       // A fresh subdirectory and random aliases isolate the test from any real vault.
       final directory = Directory(

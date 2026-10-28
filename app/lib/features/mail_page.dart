@@ -213,7 +213,7 @@ class _SecurityPageState extends State<SecurityPage> {
           final auth = await PlatformBridge.gmailAuthorize(account.email);
           if (!mounted) break;
           if (auth['pending'] == true) {
-            states[account.email] = '完成系统授权后重新解锁，再次读取。';
+            states[account.email] = '请完成系统授权，返回后继续读取。';
             continue;
           }
           data = await service.gmail(account, auth['token'] as String);
@@ -326,6 +326,7 @@ class _SecurityPageState extends State<SecurityPage> {
           ),
         if (accounts(widget.vault).isNotEmpty)
           DropdownButtonFormField<String>(
+            isExpanded: true,
             initialValue: filter,
             items: ['全部', ...accounts(widget.vault).map((a) => a.email).toSet()]
                 .map(

@@ -33,6 +33,7 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
   VaultItem? draft;
   String aiText = '';
   int aiInputRevision = 0;
+  int mailAuthorizationRevision = 0;
   bool receivingPending = false;
   Uint8List? incomingImage, incomingBackup;
   String imageMime = 'image/jpeg';
@@ -140,6 +141,7 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
       incomingBackup = pending['bytes'] as Uint8List?;
       open('backup');
     } else if (pending['type'] == 'gmail') {
+      mailAuthorizationRevision++;
       open('security');
     } else if (pending['type'] == 'notice') {
       handoffMessage = pending['text'] as String?;
@@ -377,7 +379,12 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
       image: incomingImage,
       mime: imageMime,
     ),
-    'security' => SecurityPage(vault: vault, open: open, review: review),
+    'security' => SecurityPage(
+      key: ValueKey(mailAuthorizationRevision),
+      vault: vault,
+      open: open,
+      review: review,
+    ),
     'mail' => MailPage(vault: vault),
     'tasks' => SecurityPage(
       vault: vault,

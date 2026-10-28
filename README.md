@@ -102,9 +102,12 @@ bash scripts/verify.sh
 
 # app/；连接 Android 设备或模拟器后运行真实平台组件测试
 flutter test integration_test/android_vault_test.dart -d 设备ID --timeout 10m
+
+# 仅在已录入强生物识别的测试设备运行，每次系统提示需认证
+flutter test integration_test/android_biometric_test.dart -d 设备ID --timeout 10m
 ```
 
-`verify.sh` 运行格式、静态分析、全部 Flutter 测试、签名恢复测试、三架构 release 构建、签名/哈希和已知密钥泄露扫描；正常验证不会更新截图基线。只有需要更新 UI 设计时才运行 `scripts/update-screenshots.sh`，人工检查后再正常测试。
+`verify.sh` 运行格式、静态分析、全部 Flutter 测试、签名恢复测试、三架构 release 构建、原发布证书/包名/递增版本号/16 KiB 对齐、哈希和已知密钥泄露扫描；正常验证不会更新截图基线。只有需要更新 UI 设计时才运行 `scripts/update-screenshots.sh`，人工检查后再正常测试。
 
 发新版本时：更新 `app/pubspec.yaml` 的版本及递增构建号；恢复同一签名；执行验证和相关 Android/真机测试；核验 `deliver/SHA256SUMS`；更新 FINAL_REPORT、TODO 和 Release 说明；提交并推送源码；把三个 APK、SHA256SUMS 和脱敏验证材料上传相应私有版本 Release。不要混入 `.local`、环境文件、签名明文或真实资料。
 
