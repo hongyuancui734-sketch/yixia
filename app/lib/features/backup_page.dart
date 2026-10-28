@@ -88,8 +88,9 @@ class _BackupPageState extends State<BackupPage> {
       message:
           '${plan.summary}\n冲突保留副本。${restoreSettings ? '同时导入模型与邮箱配置。' : '保留本机配置。'}',
       action: '确认导入',
-    ))
+    )) {
       return;
+    }
     if (!mounted) return;
     widget.vault.applySnapshot(plan.snapshot, expectedGeneration: generation);
     setState(() => status = '导入完成。${plan.summary}');
@@ -98,8 +99,9 @@ class _BackupPageState extends State<BackupPage> {
   void saveSync() {
     try {
       SecureHttp.endpoint(url.text);
-      if (syncPassword.text.runes.length < 12)
+      if (syncPassword.text.runes.length < 12) {
         throw const ServiceFailure('同步加密口令至少 12 个字符。');
+      }
       widget.vault.updateSettings({
         'syncConfig': {
           'url': url.text.trim(),
@@ -119,8 +121,9 @@ class _BackupPageState extends State<BackupPage> {
         username = user.text.trim(),
         credential = token.text,
         secret = syncPassword.text;
-    if (secret.runes.length < 12)
+    if (secret.runes.length < 12) {
       throw const ServiceFailure('请填写至少 12 字符的同步加密口令。');
+    }
     final generation = widget.vault.generation;
     final local = widget.vault.snapshot(credentials: false);
     final remote = await sync.fetch(address, username, credential, secret);
@@ -134,12 +137,21 @@ class _BackupPageState extends State<BackupPage> {
       message:
           '${plan.summary}\n远端：${SecureHttp.endpoint(address).host}\n服务器仅接收加密文件；AI Key、邮箱授权码和本机设置不随同步迁移。',
       action: '确认同步',
-    ))
+    )) {
       return;
-    final bytes = await backup.encrypt(plan.snapshot, secret);
+    }
+    final bytes = await backup.encrypt(
+      VaultSnapshot(
+        items: plan.snapshot.items,
+        histories: plan.snapshot.histories,
+        deleted: plan.snapshot.deleted,
+      ),
+      secret,
+    );
     if (!mounted) return;
-    if (widget.vault.generation != generation)
+    if (widget.vault.generation != generation) {
       throw const ServiceFailure('预览后资料发生变化，请重新同步。');
+    }
     await sync.push(address, username, credential, bytes, remote.etag);
     if (!mounted) return;
     widget.vault.applySnapshot(plan.snapshot, expectedGeneration: generation);

@@ -367,7 +367,10 @@ class SettingsPage extends StatelessWidget {
       ListTile(
         leading: const Icon(Icons.alternate_email_rounded),
         title: const Text('邮箱授权管理'),
-        subtitle: const Text('尚未连接邮箱', style: TextStyle(fontSize: 11)),
+        subtitle: Text(
+          '已配置 ${(controller.repository?.settings['mailAccounts'] as List? ?? []).length} 个邮箱',
+          style: const TextStyle(fontSize: 11),
+        ),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => open('mail'),
       ),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import 'dart:math';
+
 import '../domain/vault_item.dart';
 import '../design/components.dart';
 
@@ -222,6 +224,32 @@ class _EditorPageState extends State<EditorPage> {
                   : (e.key == '内容' || e.key == '备注' ? 4 : 1),
               decoration: InputDecoration(
                 labelText: e.key,
+                suffixIcon: e.key == '密码'
+                    ? IconButton(
+                        tooltip: '生成 24 位随机密码',
+                        icon: const Icon(Icons.casino_outlined),
+                        onPressed: () async {
+                          if (e.value.text.isNotEmpty &&
+                              !await confirmAction(
+                                context,
+                                title: '替换当前输入的密码？',
+                                message: '将生成新的随机密码，保存前仍可修改。',
+                                action: '生成密码',
+                              )) {
+                            return;
+                          }
+                          if (!context.mounted) return;
+                          const alphabet =
+                              'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789!@#%+-_';
+                          final random = Random.secure();
+                          e.value.text = List.generate(
+                            24,
+                            (_) => alphabet[random.nextInt(alphabet.length)],
+                          ).join();
+                          feedback(context, '已生成随机密码，请确认后保存');
+                        },
+                      )
+                    : null,
                 helperText:
                     sensitiveFields.contains(e.key) ||
                         VaultItem.sensitive(e.key)

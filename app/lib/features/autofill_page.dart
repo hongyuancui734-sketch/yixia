@@ -40,8 +40,9 @@ class _AutofillPageState extends State<AutofillPage> {
       message:
           '应用：$package\n网站：${domain.isEmpty ? '未提供' : domain}\n账号：${item.title}\n${matches(item) ? '匹配已保存的目标。' : '此账号未匹配目标，请仔细核对后再填写。'}',
       action: '确认填写',
-    ))
+    )) {
       return;
+    }
     if (!mounted) return;
     try {
       await PlatformBridge.fill(item.fields['账号'] ?? '', password);

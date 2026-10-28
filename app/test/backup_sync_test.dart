@@ -28,6 +28,28 @@ class DavHttp extends SecureHttp {
 }
 
 void main() {
+  test('locked recovery replaces device key and preserves original encrypted archive', () async {
+    final fixture = await makeTestVault();
+    addTearDown(fixture.dispose);
+    final controller = fixture.controller;
+    final originalId = controller.header!.id;
+    final snapshot = controller.repository!.snapshot();
+    controller.lock();
+    fixture.device.dispose();
+    await controller.recover(snapshot, 'FICTIONAL-RECOVERY-NEW-PASSWORD');
+    expect(controller.status, VaultStatus.unlocked);
+    expect(controller.header!.id, isNot(originalId));
+    expect(controller.repository!.items.length, 5);
+    expect(
+      fixture.directory.listSync().whereType<Directory>().any(
+        (d) => d.path.contains('replaced-'),
+      ),
+      isTrue,
+    );
+    controller.lock();
+    await controller.unlock('FICTIONAL-RECOVERY-NEW-PASSWORD');
+    expect(controller.repository!.items.length, 5);
+  });
   test('SQLCipher hides schema and refuses unkeyed SQLite reads', () async {
     final fixture = await makeTestVault();
     addTearDown(fixture.dispose);

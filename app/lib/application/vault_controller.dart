@@ -1,4 +1,7 @@
 import 'dart:async';
+import 'dart:io';
+
+import '../services/backup_service.dart';
 
 import 'package:flutter/foundation.dart';
 import 'package:sodium/sodium_sumo.dart';
@@ -211,6 +214,70 @@ class VaultController extends ChangeNotifier {
     repository!.updateSettings({'lockMinutes': value});
     touch();
     _notify();
+  }
+
+  Future<void> recover(VaultSnapshot snapshot, String newPassword) async {
+    if (busy || status == VaultStatus.unlocked) {
+      throw const VaultFailure(FailureCode.busy);
+    }
+    VaultCrypto.validatePassword(newPassword);
+    final epoch = _epoch;
+    final staging = Directory('${keys.directory}/recover-${crypto.newId()}');
+    final stagedKeys = KeyStore(staging.path, crypto, device);
+    SecureKey? key;
+    VaultDatabase? database;
+    busy = true;
+    error = null;
+    _notify();
+    try {
+      final next = await stagedKeys.create(newPassword);
+      key = await stagedKeys.passwordKey(next, newPassword);
+      database = VaultDatabase.open(
+        stagedKeys.databasePath,
+        crypto,
+        next.id,
+        key: key,
+      );
+      database.write(
+        VaultState(
+          items: snapshot.items,
+          histories: snapshot.histories,
+          settings: {
+            ...snapshot.settings,
+            'deleted': snapshot.deleted,
+            'lockMinutes': 5,
+            'screenProtection': true,
+          },
+        ),
+        key,
+      );
+      database.close();
+      database = null;
+      if (epoch != _epoch || _disposed) {
+        throw const VaultFailure(FailureCode.locked);
+      }
+      final active = Directory(keys.active);
+      final archive = Directory('${keys.directory}/replaced-${crypto.newId()}');
+      final existed = active.existsSync();
+      if (existed) active.renameSync(archive.path);
+      try {
+        Directory(stagedKeys.active).renameSync(active.path);
+      } catch (_) {
+        if (existed) archive.renameSync(active.path);
+        rethrow;
+      }
+      header = next;
+      status = VaultStatus.locked;
+      final accepted = key;
+      key = null;
+      await _accept(accepted, epoch);
+    } finally {
+      database?.close();
+      key?.dispose();
+      if (staging.existsSync()) staging.deleteSync(recursive: true);
+      busy = false;
+      _notify();
+    }
   }
 
   Future<void> changePassword(String oldPassword, String newPassword) async {

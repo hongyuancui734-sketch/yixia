@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 
 import '../data/vault_repository.dart';
 import '../design/components.dart';
@@ -186,29 +187,30 @@ class _LibraryPageState extends State<LibraryPage> {
         else
           ...result.map((e) => ItemTile(e, onTap: () => widget.detail(e))),
         const SizedBox(height: 18),
-        ExpansionTile(
-          tilePadding: EdgeInsets.zero,
-          title: Text('界面状态预览', style: Theme.of(context).textTheme.bodySmall),
-          children: [
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
-              children: [
-                for (final entry in {
-                  'ready': '正常',
-                  'loading': '加载',
-                  'empty': '空状态',
-                  'error': '错误',
-                }.entries)
-                  ChoiceChip(
-                    label: Text(entry.value),
-                    selected: state == entry.key,
-                    onSelected: (_) => setState(() => state = entry.key),
-                  ),
-              ],
-            ),
-          ],
-        ),
+        if (!kReleaseMode)
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text('界面状态预览', style: Theme.of(context).textTheme.bodySmall),
+            children: [
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  for (final entry in {
+                    'ready': '正常',
+                    'loading': '加载',
+                    'empty': '空状态',
+                    'error': '错误',
+                  }.entries)
+                    ChoiceChip(
+                      label: Text(entry.value),
+                      selected: state == entry.key,
+                      onSelected: (_) => setState(() => state = entry.key),
+                    ),
+                ],
+              ),
+            ],
+          ),
         const PrivacyNotice(),
       ],
     );

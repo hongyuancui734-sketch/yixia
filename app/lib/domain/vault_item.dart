@@ -122,7 +122,14 @@ class VaultItem {
     if (!RegExp(r'^[a-f0-9]{32}$').hasMatch(item.id) ||
         item.title.trim().isEmpty ||
         item.revision < 1 ||
-        item.fields.length > 100) {
+        item.fields.length > 100 ||
+        item.title.length > 160 ||
+        item.fields.entries.any(
+          (e) => e.key.isEmpty || e.key.length > 100 || e.value.length > 65536,
+        ) ||
+        item.tags.length > 100 ||
+        item.tags.any((t) => t.length > 100) ||
+        item.sensitiveFields.length > 100) {
       throw const FormatException('Invalid record');
     }
     DateTime.parse(item.createdAt);

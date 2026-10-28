@@ -180,8 +180,9 @@ class VaultRepository extends ChangeNotifier {
     required int expectedGeneration,
   }) {
     _check();
-    if (generation != expectedGeneration)
+    if (generation != expectedGeneration) {
       throw const VaultFailure(FailureCode.busy);
+    }
     _commit(
       VaultState(
         items: snapshot.items,

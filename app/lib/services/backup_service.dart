@@ -79,6 +79,9 @@ class BackupService {
   static const maxFileBytes = 24 * 1024 * 1024;
   Future<Uint8List> encrypt(VaultSnapshot snapshot, String password) async {
     VaultCrypto.validatePassword(password);
+    if (utf8.encode(jsonEncode(snapshot.toJson())).length > 12 * 1024 * 1024) {
+      throw const ServiceFailure('资料与历史总量超过备份上限，请整理历史后重试。');
+    }
     final salt = crypto.random(16);
     final key = await crypto.derive(password, salt);
     try {
@@ -100,8 +103,9 @@ class BackupService {
           }),
         ),
       );
-      if (bytes.length > maxFileBytes)
+      if (bytes.length > maxFileBytes) {
         throw const ServiceFailure('备份超过 24 MB，请先整理历史版本。');
+      }
       return bytes;
     } finally {
       key.dispose();
@@ -116,8 +120,9 @@ class BackupService {
           data['version'] != 1 ||
           data['kdf'] != 'argon2id13' ||
           data['operations'] != 3 ||
-          data['memory'] != 67108864)
+          data['memory'] != 67108864) {
         throw const FormatException();
+      }
       final salt = base64Decode(data['salt'] as String);
       if (salt.length != 16) throw const FormatException();
       final key = await crypto.derive(password, salt);
@@ -184,8 +189,10 @@ MergePlan mergeSnapshots(
   final deleted = Map<String, dynamic>.from(local.deleted);
   for (final e in remote.deleted.entries) {
     if (!deleted.containsKey(e.key) ||
-        (e.value['at'] as String).compareTo(deleted[e.key]['at'] as String) > 0)
+        (e.value['at'] as String).compareTo(deleted[e.key]['at'] as String) >
+            0) {
       deleted[e.key] = e.value;
+    }
   }
   var added = 0, changed = 0, removed = 0, conflicts = 0;
   String fingerprint(VaultItem v) => recordFingerprint(crypto, v);
@@ -232,8 +239,9 @@ MergePlan mergeSnapshots(
         final value = pair.$1;
         if (value == null) continue;
         final hash = fingerprint(value);
-        if (!tombstones.any((t) => t['hash'] == hash) && seen.add(hash))
+        if (!tombstones.any((t) => t['hash'] == hash) && seen.add(hash)) {
           conflict(value, pair.$2);
+        }
       }
       if (a != null) removed++;
       continue;

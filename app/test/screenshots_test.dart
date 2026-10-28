@@ -1,6 +1,10 @@
+@Tags(['golden'])
+library;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yixia/vault_application.dart';
+import 'package:yixia/application/vault_controller.dart';
 
 import 'support/test_vault.dart';
 
@@ -42,7 +46,7 @@ void main() {
       await tester.pumpWidget(
         RepaintBoundary(
           key: const Key('capture'),
-          child: VaultApplication(
+          child: ScreenshotApp(
             controller: fixture.controller,
             initialPage: shot.contains('settings')
                 ? 'settings'
@@ -72,6 +76,9 @@ void main() {
     ('05_security_mobile', 'security', const Size(430, 1000)),
     ('06_editor_mobile', 'new', const Size(430, 1120)),
     ('07_models_mobile', 'models', const Size(430, 1500)),
+    ('22_assistant', 'assistant', const Size(430, 1200)),
+    ('23_mail_config', 'mail', const Size(430, 1350)),
+    ('24_encrypted_backup', 'backup', const Size(430, 1500)),
   ];
   for (final shot in [
     ('13_home_text130', const Size(360, 1080), 1.3),
@@ -90,7 +97,7 @@ void main() {
       await tester.pumpWidget(
         RepaintBoundary(
           key: const Key('capture'),
-          child: VaultApplication(controller: fixture.controller),
+          child: ScreenshotApp(controller: fixture.controller),
         ),
       );
       await tester.pumpAndSettle();
@@ -112,7 +119,7 @@ void main() {
       await tester.pumpWidget(
         RepaintBoundary(
           key: const Key('capture'),
-          child: VaultApplication(
+          child: ScreenshotApp(
             controller: fixture.controller,
             initialPage: shot.$2,
           ),
@@ -151,7 +158,7 @@ void main() {
       await tester.pumpWidget(
         RepaintBoundary(
           key: const Key('capture'),
-          child: VaultApplication(
+          child: ScreenshotApp(
             controller: fixture.controller,
             initialPage: page,
           ),
@@ -197,4 +204,33 @@ void main() {
       );
     });
   }
+}
+
+class ScreenshotApp extends StatelessWidget {
+  const ScreenshotApp({super.key, required this.controller, this.initialPage});
+  final VaultController controller;
+  final String? initialPage;
+  @override
+  Widget build(BuildContext context) => Directionality(
+    textDirection: TextDirection.ltr,
+    child: Stack(
+      fit: StackFit.expand,
+      children: [
+        VaultApplication(controller: controller, initialPage: initialPage),
+        const Positioned(
+          top: 1,
+          right: 6,
+          child: Text(
+            '测试截图 · 全部资料为虚构',
+            style: TextStyle(
+              fontFamily: 'NotoSansSC',
+              fontSize: 8,
+              color: Color(0xFFE0AE79),
+              decoration: TextDecoration.none,
+            ),
+          ),
+        ),
+      ],
+    ),
+  );
 }

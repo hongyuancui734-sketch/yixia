@@ -69,6 +69,8 @@ class _YixiaAppState extends State<YixiaApp> {
       'image',
       'new',
       'history',
+      'backup',
+      'autofill',
     ];
     final start = widget.initialPage ?? 'home';
     page = allowed.contains(start) ? start : 'home';
@@ -170,9 +172,10 @@ class _YixiaAppState extends State<YixiaApp> {
     open('detail');
   }
 
-  String get active => ['detail', 'edit', 'new', 'history'].contains(page)
+  String get active =>
+      ['detail', 'edit', 'new', 'history', 'autofill'].contains(page)
       ? 'library'
-      : ['mail', 'models'].contains(page)
+      : ['mail', 'models', 'backup'].contains(page)
       ? 'settings'
       : page == 'tasks' || page == 'image'
       ? 'assistant'
@@ -597,7 +600,12 @@ class _YixiaAppState extends State<YixiaApp> {
         const SizedBox(height: 18),
         const Pill('离线可用', color: Palette.mint, icon: Icons.laptop_outlined),
         const SizedBox(height: 12),
-        Text('未连接云端服务\n本地加密已启用', style: Theme.of(context).textTheme.bodySmall),
+        Text(
+          vault.settings['syncConfig'] == null
+              ? '本地加密已启用\n可在设置中连接同步'
+              : '本地加密已启用\nWebDAV 手动同步已配置',
+          style: Theme.of(context).textTheme.bodySmall,
+        ),
       ],
     ),
   );

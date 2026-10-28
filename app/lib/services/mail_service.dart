@@ -125,6 +125,16 @@ class MailService {
   Future<List<SecurityMail>> gmail(MailAccount account, String token) async {
     if (_closed) throw const ServiceFailure('邮箱会话已结束。');
     final headers = {'Authorization': 'Bearer $token'};
+    final profile = await http.request(
+      'GET',
+      Uri.https('gmail.googleapis.com', '/gmail/v1/users/me/profile'),
+      headers: headers,
+    );
+    if (profile.status != 200 ||
+        (profile.json()['emailAddress'] as String? ?? '').toLowerCase() !=
+            account.email.toLowerCase()) {
+      throw const ServiceFailure('Gmail 授权账号与配置不一致，请重新选择账号。');
+    }
     final uri = Uri.https(
       'gmail.googleapis.com',
       '/gmail/v1/users/me/messages',
@@ -222,7 +232,10 @@ class MailService {
         for (final message in fetched.messages) {
           final received = message.internalDate == null
               ? message.decodeDate()
-              : DateCodec.decodeDate(message.internalDate!);
+              : DateCodec.decodeDate(
+                      message.internalDate!.replaceAll('-', ' '),
+                    ) ??
+                    message.decodeDate();
           if (received == null ||
               DateTime.now().difference(received) > const Duration(days: 2)) {
             continue;

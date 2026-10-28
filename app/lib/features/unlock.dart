@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../application/vault_controller.dart';
 import '../design/components.dart';
 import '../design/theme.dart';
+import 'recovery_page.dart';
 
 class UnlockPage extends StatefulWidget {
   const UnlockPage({super.key, required this.controller});
@@ -79,8 +80,20 @@ class _UnlockPageState extends State<UnlockPage> {
                     ),
                     const SizedBox(height: 8),
                     Text(
-                      '资料仅存于这台设备 · 无需联网',
+                      '本地解锁 · 无需联网',
                       style: Theme.of(context).textTheme.bodySmall,
+                    ),
+                    TextButton.icon(
+                      onPressed: controller.busy
+                          ? null
+                          : () => Navigator.of(context).push(
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    RecoveryPage(controller: controller),
+                              ),
+                            ),
+                      icon: const Icon(Icons.restore),
+                      label: const Text('从加密备份恢复'),
                     ),
                     const SizedBox(height: 28),
                     if (controller.status == VaultStatus.loading)
@@ -133,7 +146,7 @@ class _UnlockPageState extends State<UnlockPage> {
                         const SizedBox(height: 20),
                         Surface(
                           child: Text(
-                            '请妥善记住主密码。目前没有云同步、恢复密钥或客服找回。忘记主密码且无可用生物识别、卸载或清除应用数据，都可能永久失去资料。',
+                            '请妥善记住主密码，并及时导出加密备份、单独保管恢复码。忘记主密码后可用备份恢复；没有备份、可用主密码或生物识别时，无法找回资料。',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ),

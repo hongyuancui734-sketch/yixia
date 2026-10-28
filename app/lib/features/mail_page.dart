@@ -182,6 +182,9 @@ class _SecurityPageState extends State<SecurityPage> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && accounts(widget.vault).isNotEmpty) refresh();
+    });
     timer = Timer.periodic(const Duration(minutes: 1), (_) {
       if (mounted) setState(() {});
     });
@@ -287,7 +290,10 @@ class _SecurityPageState extends State<SecurityPage> {
         .where(
           (m) =>
               (filter == '全部' || m.account == filter) &&
-              (!widget.tasksOnly || m.category != '验证码'),
+              (!widget.tasksOnly || m.category != '验证码') &&
+              !(widget.vault.settings['handledMail'] as List? ?? []).contains(
+                '${m.account}:${m.id}',
+              ),
         )
         .toList();
     return Column(

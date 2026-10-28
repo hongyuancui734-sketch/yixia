@@ -17,6 +17,8 @@ abstract final class PlatformBridge {
       channel.invokeMethod('pickImage', {'camera': camera});
   static Future<void> exportFile(Uint8List bytes) =>
       channel.invokeMethod('exportFile', {'bytes': bytes});
+  static Future<Uint8List?> loadBackup() =>
+      channel.invokeMethod<Uint8List>('loadBackup');
   static Future<void> importFile() => channel.invokeMethod('importFile');
   static Future<void> autofillSettings() =>
       channel.invokeMethod('autofillSettings');

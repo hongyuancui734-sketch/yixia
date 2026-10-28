@@ -88,7 +88,13 @@ class KeyStore {
 
   bool get exists {
     if (Directory(active).existsSync()) return true;
-    if (Directory(p.join(directory, 'initializing')).existsSync()) {
+    if (Directory(p.join(directory, 'initializing')).existsSync() ||
+        (Directory(directory).existsSync() &&
+            Directory(directory).listSync().whereType<Directory>().any(
+              (d) =>
+                  p.basename(d.path).startsWith('recover-') ||
+                  p.basename(d.path).startsWith('replaced-'),
+            ))) {
       throw const VaultFailure(FailureCode.interrupted);
     }
     return false;

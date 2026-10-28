@@ -1,7 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:flutter/foundation.dart';
 
 import '../platform/platform_bridge.dart';
 
@@ -10,7 +10,7 @@ abstract final class SecureClipboard {
   static Timer? _timer;
   static int _generation = 0;
   static Future<void> copy(String value) async {
-    if (defaultTargetPlatform == TargetPlatform.android && !kIsWeb) {
+    if (Platform.isAndroid) {
       await PlatformBridge.channel.invokeMethod<void>('copySecure', {
         'text': value,
       });
@@ -33,7 +33,7 @@ abstract final class SecureClipboard {
   }
 
   static Future<void> clear() async {
-    if (defaultTargetPlatform == TargetPlatform.android && !kIsWeb) {
+    if (Platform.isAndroid) {
       try {
         await PlatformBridge.channel.invokeMethod<void>('clearClipboard');
       } catch (_) {}

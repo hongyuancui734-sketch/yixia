@@ -30,10 +30,12 @@ class SyncService {
       maxBytes: BackupService.maxFileBytes,
     );
     if (result.status == 404) return const RemoteSnapshot(null, null);
-    if (result.status != 200)
+    if (result.status != 200) {
       throw ServiceFailure('同步读取失败（${result.status}），请检查地址和 WebDAV 授权。');
-    if (result.etag == null || result.etag!.startsWith('W/'))
+    }
+    if (result.etag == null || result.etag!.startsWith('W/')) {
       throw const ServiceFailure('服务器必须提供强 ETag 才能安全同步，请更换 WebDAV 配置。');
+    }
     return RemoteSnapshot(
       await backup.decrypt(result.bytes, passphrase),
       result.etag,
@@ -58,10 +60,12 @@ class SyncService {
       body: ciphertext,
       maxBytes: 65536,
     );
-    if (result.status == 412 || result.status == 409)
+    if (result.status == 412 || result.status == 409) {
       throw const ServiceFailure('远端已被另一台设备更新，请重新同步。本地资料未改动。');
-    if (![200, 201, 204].contains(result.status))
+    }
+    if (![200, 201, 204].contains(result.status)) {
       throw ServiceFailure('同步写入失败（${result.status}），本地资料未改动。');
+    }
   }
 
   void close() => http.close();
