@@ -31,4 +31,10 @@ APK、SHA256SUMS 在 `deliver/`；虚构资料截图在 `deliver/screenshots/`�
 
 本轮没有连接宏源的真实手机，不能宣称已在其厂商固件、StrongBox 或人脸硬件上通过。Android 15 软件模拟器曾出现系统卡顿/ANR，未完成认证，不能计为通过。真实 Gmail/QQ、WebDAV 服务器、相机/文件选择器和厂商自动填写仍按 [TODO_宏源.md](TODO_宏源.md) 复测。新增 `app/integration_test/android_biometric_test.dart` 已在录入模拟强指纹的 Android 9 设备通过：实际执行认证包装、解封、生物密钥撤销后主密码恢复及重新启用；无生物硬件时明确失败，不把跳过计为成功。
 
-源码每个检查点提交后运行 `bash backup.sh` 推送至私有仓库。本轮只发布最终 v1.0.1，不发布中间测试版本；新版上传校验成功后删除旧 v1.0.0 Release 和 tag，保留 signing-key-backup。最终发布核验结果在本报告末尾补充。
+## 最终发布核验（2026-10-28）
+
+已只发布一个最终 [v1.0.1](https://github.com/hongyuancui734-sketch/yixia/releases/tag/v1.0.1)，没有中间/测试版本。标签指向验证完成的源码提交 `96fffc97cf0311bb07f100af0f9de20d75244379`。三个 APK、SHA256SUMS 和 `yixia-1.0.1-validation.zip` 共五个资产全部上传完成，GitHub 返回的 SHA-256 和大小与本地逐项一致。验证归档含精选日志和 24 张已检查的虚构资料截图。
+
+随后删除了旧 v1.0.0 Release 及远端/本地 tag，远端列表现在只有 v1.0.1 与 signing-key-backup。签名备份的 Release ID、更新时间、资产 ID、文件名、大小及 SHA-256 与操作前快照完全一致，未改动签名备份。核验日志：`deliver/logs/round1-release-published.log`。
+
+各源码检查点已 git commit 并运行 `bash backup.sh` 推送。修复说明追加至 `docs/feedback/ROUND1.md`，完成标记为 `docs/feedback/ROUND1_DONE`；这份发布后的交付记录另外提交，不改变已验证的 APK。
