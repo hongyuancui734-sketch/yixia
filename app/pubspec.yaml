@@ -1,0 +1,27 @@
+name: yixia
+description: 忆匣 · 私人信息保险箱（本地加密资料库）
+publish_to: none
+version: 1.0.0+10
+environment:
+  sdk: ^3.13.7
+dependencies:
+  flutter:
+    sdk: flutter
+  path: ^1.9.1
+  sodium: ^4.1.2+1
+  sqlite3: ^3.8.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  fonts:
+    - family: NotoSansSC
+      fonts:
+        - asset: assets/fonts/NotoSansSC.ttf
+
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher

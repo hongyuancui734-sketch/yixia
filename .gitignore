@@ -19,3 +19,5 @@
 deliver/*.apk
 deliver/legacy/
 app/test/failures/
+
+**/.test-runs/
