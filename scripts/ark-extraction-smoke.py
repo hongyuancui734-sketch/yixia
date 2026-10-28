@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Exercise the same extraction contract as the App using only fictional data."""
-import base64, io, json, pathlib, urllib.request, urllib.error
+import base64, io, json, os, pathlib, urllib.request, urllib.error
 from PIL import Image, ImageDraw
 values={}
-path=pathlib.Path('/workspace/.secrets/ark.env')
+path=pathlib.Path(os.environ.get('ARK_ENV_FILE', '/workspace/.secrets/ark.env'))
 if not path.exists():
     print('Extraction smoke SKIPPED: no runtime credential file'); raise SystemExit(0)
 for line in path.read_text().splitlines():

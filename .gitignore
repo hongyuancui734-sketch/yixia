@@ -22,3 +22,6 @@ deliver/legacy/
 app/test/failures/
 
 **/.test-runs/
+
+**/__pycache__/
+**/*.pyc

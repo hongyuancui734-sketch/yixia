@@ -19,3 +19,5 @@ Gmail 使用官方只读范围和 AuthorizationClient；access token 不写入�
 自动填写每次从系统提供的包名/域名建立短期请求，打开非导出的认证 Activity，解锁后人工选择、核对目标再返回字段；常驻服务不缓存整库。分享入口不能触发解锁、直接保存或直接 AI 上传。参考：[Android 自动填写服务](https://developer.android.com/identity/autofill/autofill-services)。
 
 测试使用虚构资料；自动化验证不替代具体手机的 Keystore、系统权限和第三方账户验证。详细边界和用户步骤见 TODO，测试证据见 FINAL_REPORT。
+
+开发发布签名与 App 数据恢复相互独立。签名明文仅保存在被忽略的 `.local/signing/`，宏源另存的 GitHub Release 备份用 OpenSSL 加密。恢复需提供备份密码，并核验已固定的密文 SHA-256 与原发布证书；恢复脚本不会盲目解包到任意路径，也不会覆盖现有签名。该格式不替代 App 的 Argon2id + AEAD 数据备份格式。

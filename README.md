@@ -1,36 +1,120 @@
 # 忆匣 · 私人智能信息保险箱
 
-Android / Flutter，默认深色，本地优先。正式包不包含演示资料。当前版本 **1.0.0**，Android 9（API 28）以上；不做 iOS，桌面平台未发布。
+Flutter / Android，默认深色、本地优先，正式包为空库。当前版本 **1.0.0**，Android 9（API 28）以上。不做 iOS，Windows/macOS App 留待以后扩展。
 
-- 安装包：[arm64-v8a](deliver/yixia-1.0.0-arm64-v8a.apk)，另有 32 位 ARM 和 x86_64 包。校验值见 `deliver/SHA256SUMS`。
-- [宏源操作清单](docs/TODO_宏源.md) · [最终报告](docs/FINAL_REPORT.md) · [决策记录](docs/DECISIONS.md)
-- `deliver/screenshots/` 是 Flutter 渲染的测试截图，全部资料为虚构。`deliver/legacy/` 为重建前的旧 APK，不是本轮交付。
+- [安装包与验证材料](https://github.com/hongyuancui734-sketch/yixia/releases/tag/v1.0.0)（私有仓库，需授权）；本机安装包在 `deliver/`，通常选择 arm64-v8a。
+- [宏源操作清单](docs/TODO_宏源.md) · [最终报告](docs/FINAL_REPORT.md) · [当前需求](REQUIREMENTS.md) · [决策记录](docs/DECISIONS.md) · [安全说明](docs/SECURITY.md)
+- 给后续开发者/AI：[AGENTS.md](AGENTS.md)。历史文档仅在 `docs/archive/`；旧 APK 不属于当前交付。
 
-## 构建与验证
+## 项目结构与架构
+
+| 位置 | 作用 |
+| --- | --- |
+| `app/lib/domain`、`data` | 五类资料、自定义字段、本地搜索、事务式仓库与加密历史 |
+| `app/lib/security`、`storage`、`application` | libsodium Argon2id/XChaCha20、SQLCipher、Keystore 包装、会话锁定 |
+| `app/lib/services` | AI、Gmail/QQ、备份、WebDAV、受限 HTTPS |
+| `app/lib/features`、`design` | 页面、深浅色设计系统、交互与表单 |
+| `app/lib/platform`、`app/android/app/src/main/kotlin` | Flutter 桥、Android 生物识别/自动填写/分享/SAF/剪贴板/OAuth |
+| `app/test`、`app/integration_test` | 虚构资料单元/界面测试和真实 Android 组件测试 |
+| `scripts`、`deliver`、`docs` | 构建恢复脚本、交付物、需求及交接文档 |
+
+资料与设置均加密存储；随机数据主密钥经过密码派生层及设备 Keystore 包装。备份使用独立口令，可在没有旧设备密钥时恢复。WebDAV 只上传密文，用强 ETag 防覆盖并保留冲突副本。AI 只接收用户当前确认的文字/图片，结果核对后保存；邮件不自动发给 AI。
+
+## 从新机器开始
+
+推荐 Linux；macOS 安装等价工具后使用相同 Bash 命令，Windows 开发 Android 可使用 WSL2。无需原电脑的缓存、SDK 路径或签名明文。需要正常网络下载公开依赖，以及访问本私有仓库的 GitHub 账号。
+
+1. 安装 Git、GitHub CLI、Python **3.12+**、OpenSSL **3.x**、JDK **17**。Ubuntu 的本机构建依赖：
+
+   ```bash
+   sudo apt-get install build-essential cmake ninja-build pkg-config libssl-dev perl curl unzip xz-utils libglu1-mesa
+   ```
+
+2. 从 [Flutter 官方 SDK 归档](https://docs.flutter.dev/install/archive) 安装 **Flutter 3.47.8**（含 Dart **3.13.7**）。本轮 framework revision 为 `737ba8f885`。将 Flutter 的 `bin` 加入 PATH，或设置 `FLUTTER_ROOT`。
+3. 通过 Android Studio SDK Manager 或 [官方命令行工具](https://developer.android.com/tools/sdkmanager) 安装 SDK，设置 `ANDROID_HOME` 和 `JAVA_HOME`。命令行工具的 `cmdline-tools/latest/bin` 加入 PATH 后执行：
+
+   ```bash
+   sdkmanager "platform-tools" "platforms;android-36" "build-tools;36.0.0" "ndk;28.2.13676358"
+   sdkmanager --licenses
+   ```
+
+4. 获取源码并验证环境：
+
+   ```bash
+   gh auth login
+   gh repo clone hongyuancui734-sketch/yixia
+   cd yixia
+   source scripts/env.sh
+   flutter --version
+   java -version
+   flutter doctor -v
+   cd app
+   flutter pub get
+   flutter analyze
+   flutter test
+   ```
+
+依赖锁文件 `app/pubspec.lock` 已入库；Gradle wrapper 为 **9.3.1**，AGP **9.1.0**，Kotlin **2.4.0**。Flutter 会生成本机的 `app/android/local.properties`，该文件不能提交。Linux 编译 libsodium/SQLCipher 时需要 make/C/C++ 工具链，不依赖本轮 `.tooling` 缓存。
+
+`scripts/env.sh` 优先采用显式环境变量。原环境 `/workspace/toolchain/` 仅为可选自动探测，不是其他机器的前置条件。构建脚本从自身位置定位仓库，可从不同目录调用。
+
+## 恢复原发布签名
+
+宏源已将加密备份放在私有 Release [signing-key-backup](https://github.com/hongyuancui734-sketch/yixia/releases/tag/signing-key-backup)，资产名 `yixia-signing-key.tar.gz.enc`。解密密码由宏源单独提供，不在仓库中。
+
+在根目录的交互终端执行：
 
 ```bash
-cd /workspace/yixia-codex
 source scripts/env.sh
-cd app
-flutter pub get
-flutter analyze
-flutter test
-flutter build apk --release --split-per-abi
+bash scripts/restore-signing.sh
 ```
 
-本机工具链在 `/workspace/toolchain/`；其他机器可调整 `scripts/env.sh` 指向自己的 Flutter / JDK / Android SDK。依赖锁定在 `app/pubspec.lock`。Flutter 3.47.8 / Dart 3.13.7 / JDK 17 / compile & target SDK 36。首次 release 需要 `bash scripts/create-release-key.sh`；已有签名密钥时**不要重新生成**，否则不能覆盖更新。
+脚本通过 `gh` 下载，检查已核验的密文 SHA-256，使用 **OpenSSL AES-256-CBC / PBKDF2 / 600000 次**解密；OpenSSL 会隐藏密码输入。归档成员经限制后，使用 keytool 核验原发布证书，原子恢复到 `.local/signing/` 并改写当前路径。已有签名目录不会被覆盖。也可先下载，再把密文路径作为脚本唯一参数。
 
-连接 Android 测试设备后可在 `app/` 执行 `flutter test integration_test/android_vault_test.dart -d 设备ID --timeout 10m`。该测试只使用隔离目录和虚构资料；真实 Gmail/QQ 与生物识别另按 TODO 验证。
+密码不要写在命令行参数、文档或聊天记录里。不要运行 `set -x`。脚本失败时不会打印 keytool 原文或密码。OpenSSL 参数含义见[官方说明](https://docs.openssl.org/3.0/man1/openssl-enc/)。
 
-`bash scripts/verify.sh` 执行格式、分析、测试、release 构建、签名/哈希与密钥泄露检查。`bash backup.sh` 生成包含 Git、文档、日志、交付物的滚动备份，保留最近 10 份。工具缓存、编译产物、本机密钥不进入源码备份。
+- 加密资产 SHA-256：`6a84e96c1c14231da079d0946ac4ba9ddede8a31907233a275193a047e3e8cca`
+- 发布证书 SHA-256：`9dee4eadb1e78caace5da248c96885d4644557519b77d26a5c13703f91efaaac`
+- 恢复结果：`.local/signing/yixia-release.jks`、`.local/signing/release.properties`，文件权限 600，均被 Git 忽略。
 
-## 实现
+如果宏源重新加密上传备份导致密文哈希变化，先核实替换，再更新脚本固定哈希；不可随意绕过证书核验。备份解密需要宏源的密码；自动化只用临时测试签名验证恢复逻辑，不声称已解开这份真实备份。
 
-- 五类资料、自定义字段、标签、搜索/自然语言本地查找、收藏、历史比较/恢复/清除、随机密码生成。
-- libsodium Argon2id（64 MiB、3 次）派生；XChaCha20-Poly1305 认证加密；SQLCipher 整库加密；Android Keystore、强生物识别 CryptoObject、后台立即锁定、闲置锁定、敏感剪贴板清除。
-- 可配置文字/图片模型、连接测试、空白提示词编辑器、文本与 base64 图片提取、修改预览后确认保存。默认豆包 Pro，套餐地址 `/api/plan/v3`。
-- Gmail OAuth + API、QQ 只读 IMAP/TLS、多邮箱验证码与安全邮件。邮件只在解锁会话内保留，不自动发送给 AI。
-- 独立口令加密备份、随机恢复码、锁屏恢复、WebDAV 端到端加密同步、删除传播、冲突副本、ETag 防覆盖。
-- 系统自动填写/保存建议、分享入口、相机/相册、系统文件选择器、快捷方式、私密状态通知。
+**继续本项目必须恢复原签名。** `create-release-key.sh --new-identity` 仅用于明确新建另一发布身份，不能作为本项目签名恢复失败的替代方案，否则无法覆盖旧安装。
 
-云端 AI 接收你本次确认发送的明文；这一处理不属于端到端加密同步。恢复依赖已有加密备份及对应口令，没有服务端找回通道。真机和第三方账户待测项在 TODO 中逐项列出。
+## 运行、测试与发版
+
+开发调试不需要发布密钥或 AI Key：在 `app/` 中运行 `flutter run -d 设备ID`。核心资料库离线可用，云端功能由用户配置后开启。
+
+```bash
+# 根目录；独立检查签名恢复逻辑（只生成临时虚构测试密钥）
+source scripts/env.sh
+python3 -m unittest discover -s scripts/tests -v
+
+# 根目录；需已恢复原签名
+bash scripts/verify.sh
+
+# app/；连接 Android 设备或模拟器后运行真实平台组件测试
+flutter test integration_test/android_vault_test.dart -d 设备ID --timeout 10m
+```
+
+`verify.sh` 运行格式、静态分析、92 项现有 Flutter 测试、签名恢复测试、三架构 release 构建、签名/哈希和已知密钥泄露扫描；正常验证不会更新截图基线。只有需要更新 UI 设计时才运行 `scripts/update-screenshots.sh`，人工检查后再正常测试。
+
+发新版本时：更新 `app/pubspec.yaml` 的版本及递增构建号；恢复同一签名；执行验证和相关 Android/真机测试；核验 `deliver/SHA256SUMS`；更新 FINAL_REPORT、TODO 和 Release 说明；提交并推送源码；把三个 APK、SHA256SUMS 和脱敏验证材料上传相应私有版本 Release。不要混入 `.local`、环境文件、签名明文或真实资料。
+
+测试截图在 `deliver/screenshots/`，24 张全部标注虚构资料，是 Flutter 渲染截图。原生集成测试使用随机别名和独立临时库。已知环境限制：本轮宿主 KVM 不可用，最终在 Android 9 软件模拟器验证；真机强生物识别、Gmail/QQ 授权、具体 WebDAV 和自动填写兼容性按 TODO 操作。
+
+## AI 开发配置
+
+手机 App 在设置中填写配置并加密保存。开发脚本仅运行时读外部环境文件，不把 Key 注入 APK。变量名：
+
+- `ARK_ENV_FILE`：开发环境文件路径；本轮指定文件为 `/workspace/.secrets/ark.env`。
+- `ARK_API_KEY`：推荐的凭据变量名；兼容读取 `ARK_KEY`、`VOLCENGINE_API_KEY`、`OPENAI_API_KEY`、`API_KEY`。
+- `ARK_BASE_URL`、`ARK_MODEL`：可覆盖接口和模型。
+
+默认接口 `https://ark.cn-beijing.volces.com/api/plan/v3`，默认模型 `doubao-seed-2-1-pro-260915`；调用 `/chat/completions`，图片使用 base64 data URL，不上传公开图片地址。提示词编辑器初始为空。运行 `scripts/ark-smoke.py` / `scripts/ark-extraction-smoke.py` 需 Python Pillow（可在 `.local` 下的虚拟环境安装 `Pillow>=10.1`），只发虚构测试文字/图片，输出状态和字段校验结果，不打印密钥或响应正文。
+
+## 备份、交付与后续事项
+
+按宏源最新修改，`backup.sh` **仅推送 Git 到私有 GitHub 仓库**，不再产生本地 tar。已有 `/workspace/backups/yixia-codex/` 历史归档保留，但后续不会自动更新。`scripts/check-backup.py` 只用于复核这些旧归档，可用 `YIXIA_ARCHIVE_DIR` 指定其他归档目录。
+
+Git 保存源码、文档、截图、依赖锁和脚本；APK 与精选验证日志在版本 Release；签名仅以加密形式放在独立备份 Release。普通运行日志、构建缓存、明文凭据不进入 Git。核心数据没有服务器找回通道，使用前先完成 [TODO_宏源](docs/TODO_宏源.md) 的备份恢复演练。

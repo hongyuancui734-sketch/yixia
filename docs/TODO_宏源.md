@@ -64,6 +64,6 @@
 
 ## 7. 签名与项目备份
 
-- [ ] 单独加密保管本机 `.local/signing/yixia-release.jks` 和 `.local/signing/release.properties`。这是后续覆盖升级的签名资料；**不在 Git 和普通 tar.gz 备份中**，不要发到聊天或提交仓库。
-- [ ] 源码滚动备份目录：`/workspace/backups/yixia-codex/`，最近 10 份。恢复时解压到空目录，不覆盖正在工作的目录；验证 `.git`、`docs`、`codex.log` 都在。
-- [ ] 重新构建前恢复同一签名资料、准备 Flutter/Android 工具链；详细命令见 README 和 `scripts/verify.sh`。
+- [ ] 签名已加密备份在私有 Release `signing-key-backup`。单独妥善保存其解密密码；新机器克隆后运行 `bash scripts/restore-signing.sh` 并在终端输入密码。脚本核验密文和发布证书，不覆盖已有签名。具体环境和恢复步骤见根 README。明文 `.local/signing/` 不能提交或发到聊天。
+- [ ] 当前源码备份已按你更新的 `backup.sh` 改为 GitHub 私有仓库；后续 AI 克隆仓库即可继续。旧 `/workspace/backups/yixia-codex/` tar 归档保留、不再自动生成；如用旧归档恢复，请解压到空目录，不覆盖工作树。
+- [ ] 重新构建前按 README 安装 Flutter/Android 工具链并恢复同一签名，运行 `scripts/verify.sh`。不要生成另一把签名替代恢复。最终 APK 和精选验证材料见私有仓库 `v1.0.0` Release。
