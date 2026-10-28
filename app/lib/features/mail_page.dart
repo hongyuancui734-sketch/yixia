@@ -307,11 +307,6 @@ class _SecurityPageState extends State<SecurityPage> {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
-            IconButton(
-              tooltip: '邮箱授权管理',
-              onPressed: () => widget.open('mail'),
-              icon: const Icon(Icons.settings_outlined),
-            ),
           ],
         ),
         const SizedBox(height: 8),
@@ -327,9 +322,7 @@ class _SecurityPageState extends State<SecurityPage> {
           StatePanel(
             icon: Icons.mail_outline,
             title: '尚未连接邮箱',
-            message: '添加自己的 Gmail 或 QQ 邮箱后读取。',
-            action: '添加邮箱',
-            onAction: () => widget.open('mail'),
+            message: '请在设置 → 邮箱授权管理中添加 Gmail 或 QQ 邮箱。',
           ),
         if (accounts(widget.vault).isNotEmpty)
           DropdownButtonFormField<String>(

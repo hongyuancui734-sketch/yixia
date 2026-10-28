@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yixia/application/vault_controller.dart';
 import 'package:yixia/vault_application.dart';
+import 'package:yixia/platform/platform_bridge.dart';
 
 import 'support/test_vault.dart';
 
@@ -83,22 +85,110 @@ void main() {
   );
 
   testWidgets(
-    'background locks immediately and resuming never silently unlocks',
+    'background and resume preserve the unlocked session and unsaved draft',
     (tester) async {
-      final fixture = await mountVault(tester);
+      final fixture = await mountVault(tester, page: 'new');
+      final repository = fixture.controller.repository;
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'FICTIONAL-DRAFT',
+      );
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       await tester.pumpAndSettle();
-      expect(fixture.controller.status, VaultStatus.locked);
+      expect(fixture.controller.status, VaultStatus.unlocked);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pumpAndSettle();
-      expect(find.text('主密码解锁'), findsOneWidget);
-      expect(find.text('Figma · 设计空间'), findsNothing);
+      expect(fixture.controller.repository, same(repository));
+      expect(find.text('FICTIONAL-DRAFT'), findsOneWidget);
+      expect(find.text('主密码解锁'), findsNothing);
     },
   );
+
+  testWidgets('idle time still expires in background and resume stays locked', (
+    tester,
+  ) async {
+    final fixture = await mountVault(tester);
+    fixture.controller.setLockMinutes(1);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump(const Duration(seconds: 61));
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(fixture.controller.repository, isNull);
+    expect(find.text('主密码解锁'), findsOneWidget);
+  });
+
+  testWidgets(
+    'destroying the engine disposes drafts and restart requires unlock',
+    (tester) async {
+      final fixture = await mountVault(tester, page: 'new');
+      await tester.enterText(
+        find.byType(TextFormField).first,
+        'FICTIONAL-UNSAVED',
+      );
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.detached);
+      await tester.pumpAndSettle();
+      expect(fixture.controller.repository, isNull);
+      expect(find.text('FICTIONAL-UNSAVED'), findsNothing);
+      await tester.pumpWidget(const SizedBox());
+      await tester.runAsync(() => fixture.restart(unlock: false));
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      await tester.pumpWidget(VaultApplication(controller: fixture.controller));
+      await tester.pumpAndSettle();
+      expect(find.text('主密码解锁'), findsOneWidget);
+    },
+  );
+
+  testWidgets('external handoffs arrive in the existing unlocked session', (
+    tester,
+  ) async {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    Map<String, Object>? pending;
+    messenger.setMockMethodCallHandler(PlatformBridge.channel, (call) async {
+      if (call.method == 'consumePending') {
+        final value = pending;
+        pending = null;
+        return value;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(PlatformBridge.channel, null),
+    );
+    final fixture = await mountVault(tester, page: 'assistant');
+    final repository = fixture.controller.repository;
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    pending = {'type': 'text', 'text': 'FICTIONAL-SHARE-ONE'};
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pumpAndSettle();
+    expect(find.text('FICTIONAL-SHARE-ONE'), findsOneWidget);
+    // A second intent while already resumed must refresh the same assistant route.
+    pending = {'type': 'text', 'text': 'FICTIONAL-SHARE-TWO'};
+    await messenger.handlePlatformMessage(
+      PlatformBridge.channel.name,
+      const StandardMethodCodec().encodeMethodCall(
+        const MethodCall('pendingAvailable'),
+      ),
+      (_) {},
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('FICTIONAL-SHARE-TWO'), findsOneWidget);
+    expect(find.text('FICTIONAL-SHARE-ONE'), findsNothing);
+    expect(fixture.controller.repository, same(repository));
+    expect(find.text('模型、密钥与提示词设置'), findsNothing);
+  });
 
   testWidgets('manual lock discards unsaved editor inputs', (tester) async {
     final fixture = await mountVault(tester, page: 'new');

@@ -1,7 +1,7 @@
 name: yixia
 description: 忆匣 · 私人信息保险箱（本地加密资料库）
 publish_to: none
-version: 1.0.0+10
+version: 1.0.1+11
 environment:
   sdk: ^3.13.7
 dependencies:

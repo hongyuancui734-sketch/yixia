@@ -53,11 +53,6 @@ class _HomePageState extends State<HomePage> {
                 child: Pill('YOUR PRIVATE SPACE', icon: Icons.blur_on_rounded),
               ),
             ),
-            IconButton(
-              tooltip: '安全与同步设置',
-              onPressed: () => widget.open('settings'),
-              icon: const Icon(Icons.shield_outlined, size: 22),
-            ),
           ],
         ),
         const SizedBox(height: 24),

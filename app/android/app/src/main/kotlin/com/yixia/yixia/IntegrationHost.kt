@@ -67,6 +67,7 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
         (pending?.get("bytes") as? ByteArray)?.fill(0)
         pending = value
         expires = System.currentTimeMillis() + 5 * 60_000
+        channel.invokeMethod("pendingAvailable", null)
         handler.postDelayed({ if (System.currentTimeMillis() >= expires) clearPending() }, 5 * 60_000)
     }
     private fun clearPending() { (pending?.get("bytes") as? ByteArray)?.fill(0); pending = null }

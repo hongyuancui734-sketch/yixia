@@ -272,7 +272,10 @@ class SettingsPage extends StatelessWidget {
             ListTile(
               leading: const Icon(Icons.timer_outlined),
               title: const Text('无操作自动锁定'),
-              subtitle: const Text('切到后台会立即锁定', style: TextStyle(fontSize: 11)),
+              subtitle: const Text(
+                '切后台保留会话；闲置超时或重新启动需解锁',
+                style: TextStyle(fontSize: 11),
+              ),
             ),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 16),

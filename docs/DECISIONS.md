@@ -24,3 +24,9 @@
 - 宏源在收尾时更新 backup.sh，停用本地 tar，改推送 GitHub 私有仓库；已通过 GitHub 元数据确认仓库 isPrivate=true。随后新增 REPO_HANDOFF_REQUIREMENT，补齐根 AGENTS/README/当前 REQUIREMENTS，保留历史原文，脚本改为从克隆目录定位文件。
 - 发布签名备份由宏源上传 signing-key-backup Release，OpenSSL AES-256-CBC/PBKDF2/600000 次。恢复脚本核验固定密文哈希和原发布证书，拒绝路径穿越、符号链接、覆盖已有签名，并自动改写路径；4 项虚构签名恢复测试通过。真实备份密码仍由宏源提供，不写入仓库。
 - 独立克隆验证发现宿主只在原目录的临时工具路径提供 GNU make；新克隆正确暴露缺失依赖。README 已列公开构建依赖，verify.sh 增加明确前置检查。验证时仅给新克隆提供已声明的工具链和原签名副本，不复用原 App 的 build/.dart_tool；真实签名解密仍需要宏源密码。
+
+- ROUND1 / 1.0.1：保留 v1 数据库、主密码 Keystore 别名、Argon2id 参数、GCM AAD 和密钥信封格式，无需迁移、重建或清空资料。生物识别每次使用的 Cipher 在 BiometricPrompt 成功回调中才调用 updateAAD/doFinal；原先授权前 updateAAD 会触发 Keystore 操作。API 30+ 继续使用 setUserAuthenticationParameters(0, AUTH_BIOMETRIC_STRONG)，28/29 使用 -1 每次认证。不强制 StrongBox，不降级到弱人脸或无认证密钥。依据 [Android 生物认证](https://developer.android.com/identity/sign-in/biometric-auth)、[密钥认证参数](https://developer.android.com/reference/android/security/keystore/KeyGenParameterSpec.Builder)。
+- ROUND1：生物密钥不可用/永久失效单独提示主密码回退，不再误报主密码设备密钥损坏；失败开启只回收新生物别名，保留旧信封和资料。原生取消回调按请求身份隔离，避免旧回调结束新认证。
+- ROUND1 最新指令覆盖旧后台策略：切后台保持内存会话，仍累计闲置时间；手动/超时/引擎销毁锁定，进程重启和任务移除后重新进入必须解锁。相机、文件、OAuth、分享结果通过通知及 resume 接收，不再依赖锁屏重建页面。后台任务预览仍启用 FLAG_SECURE。
+- ROUND1：AI、邮箱配置只保留设置页入口；删除助手链接、验证码页重复配置按钮、首页设置捷径和宽屏侧栏的模型/邮箱直达入口。普通功能导航、手动锁定及锁屏备份恢复保留。
+- ROUND1 追加要求：验证全部完成后仅发布一次最终 v1.0.1；确认新资产可用后删除 v1.0.0 Release 和 tag，不操作 signing-key-backup。源码检查点提交与 backup.sh 推送不等同发布中间 App 版本。

@@ -33,5 +33,6 @@ done
 cp deliver/logs/signature-arm64-v8a.log deliver/logs/release-signature.log
 "$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "deliver/yixia-$YIXIA_VERSION-arm64-v8a.apk" > deliver/logs/release-metadata.log
 sha256sum "deliver/yixia-$YIXIA_VERSION-"*.apk > deliver/SHA256SUMS
+python3 scripts/check-release.py | tee deliver/logs/release-upgrade-check.log
 python3 scripts/check-secrets.py | tee deliver/logs/secret-scan.log
 printf '%s\n' 'Verification completed. Live mail, biometric hardware and user WebDAV checks are listed in docs/TODO_宏源.md.'

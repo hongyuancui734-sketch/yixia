@@ -219,7 +219,7 @@ void main() {
   });
 
   test(
-    'authentication completion after background lock never reopens the vault',
+    'authentication completion after explicit lock never reopens the vault',
     () async {
       final fixture = await makeTestVault(locked: true);
       addTearDown(fixture.dispose);
@@ -256,5 +256,54 @@ void main() {
     await fixture.controller.unlock(testPassword);
     expect(fixture.controller.error?.code, FailureCode.deviceKey);
     expect(fixture.controller.repository, isNull);
+  });
+
+  test(
+    'cancelled enrollment preserves password wrapper and all existing data',
+    () async {
+      final fixture = await makeTestVault();
+      addTearDown(fixture.dispose);
+      final original = fixture.controller.header!.toJson();
+      final items = fixture.controller.repository!.items
+          .map((e) => e.toJson())
+          .toList();
+      fixture.device.cancelNext = true;
+      await expectLater(
+        fixture.controller.enableBiometric(),
+        throwsA(isA<VaultFailure>()),
+      );
+      expect(fixture.controller.keys.read().toJson(), original);
+      expect(fixture.device.keys.keys, [
+        fixture.controller.header!.passwordAlias,
+      ]);
+      await fixture.restart();
+      expect(
+        fixture.controller.repository!.items.map((e) => e.toJson()).toList(),
+        items,
+      );
+    },
+  );
+
+  test('invalidated biometric key can be re-enabled with password without migration', () async {
+    final fixture = await makeTestVault();
+    addTearDown(fixture.dispose);
+    final controller = fixture.controller;
+    final passwordBox = controller.header!.passwordBox;
+    final items = controller.repository!.items.map((e) => e.toJson()).toList();
+    await controller.enableBiometric();
+    await fixture.device.deleteKey(controller.header!.biometricAlias!);
+    controller.lock();
+    await controller.unlockBiometric();
+    expect(controller.error?.code, FailureCode.biometricInvalidated);
+    expect(controller.repository, isNull);
+    await controller.unlock(testPassword);
+    expect(controller.status, VaultStatus.unlocked);
+    await controller.disableBiometric();
+    await controller.enableBiometric();
+    controller.lock();
+    await controller.unlockBiometric();
+    expect(controller.status, VaultStatus.unlocked);
+    expect(controller.header!.passwordBox, passwordBox);
+    expect(controller.repository!.items.map((e) => e.toJson()).toList(), items);
   });
 }

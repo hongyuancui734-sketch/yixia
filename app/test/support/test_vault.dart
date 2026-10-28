@@ -55,7 +55,11 @@ class TestDevice implements DeviceSecurity {
       throw const VaultFailure(FailureCode.cancelled);
     }
     final key = keys[alias];
-    if (key == null) throw const VaultFailure(FailureCode.deviceKey);
+    if (key == null) {
+      throw VaultFailure(
+        biometric ? FailureCode.biometricInvalidated : FailureCode.deviceKey,
+      );
+    }
     return crypto.open(CipherBlob.fromJson(envelope), key, alias);
   }
 

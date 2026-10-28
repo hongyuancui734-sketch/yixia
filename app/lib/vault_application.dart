@@ -56,10 +56,9 @@ class _VaultApplicationState extends State<VaultApplication>
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.paused ||
-        state == AppLifecycleState.hidden ||
-        state == AppLifecycleState.detached ||
-        (state == AppLifecycleState.inactive && !controller.authenticating)) {
+    // Backgrounding preserves this in-memory session. A destroyed engine/process
+    // starts locked; elapsed idle time still applies while Android suspends us.
+    if (state == AppLifecycleState.detached) {
       controller.lock();
     } else if (state == AppLifecycleState.resumed) {
       controller.checkDeadline();

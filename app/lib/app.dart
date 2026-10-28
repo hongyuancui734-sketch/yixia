@@ -27,11 +27,13 @@ class YixiaApp extends StatefulWidget {
   State<YixiaApp> createState() => _YixiaAppState();
 }
 
-class _YixiaAppState extends State<YixiaApp> {
+class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
   late final VaultRepository vault;
   late final ModelPreferences preferences;
   VaultItem? draft;
   String aiText = '';
+  int aiInputRevision = 0;
+  bool receivingPending = false;
   Uint8List? incomingImage, incomingBackup;
   String imageMime = 'image/jpeg';
   Map<String, dynamic> fillTarget = {};
@@ -51,6 +53,10 @@ class _YixiaAppState extends State<YixiaApp> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    PlatformBridge.channel.setMethodCallHandler((call) async {
+      if (call.method == 'pendingAvailable') await receivePending();
+    });
     vault = widget.controller.repository!;
     preferences = ModelPreferences(vault);
     WidgetsBinding.instance.addPostFrameCallback((_) => receivePending());
@@ -79,15 +85,35 @@ class _YixiaAppState extends State<YixiaApp> {
   }
 
   Future<void> receivePending() async {
-    final pending = await PlatformBridge.pending();
-    if (!mounted || pending == null) return;
+    widget.controller.checkDeadline();
+    if (!mounted ||
+        receivingPending ||
+        widget.controller.status != VaultStatus.unlocked ||
+        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+      return;
+    }
+    receivingPending = true;
+    final Map<String, dynamic>? pending;
+    try {
+      pending = await PlatformBridge.pending();
+    } finally {
+      receivingPending = false;
+    }
+    if (pending == null) return;
+    if (!mounted || widget.controller.status != VaultStatus.unlocked) {
+      final bytes = pending['bytes'];
+      if (bytes is Uint8List) bytes.fillRange(0, bytes.length, 0);
+      return;
+    }
     if (pending['type'] == 'text') {
+      aiInputRevision++;
       aiText = pending['text'] as String? ?? '';
       open('assistant');
     } else if (pending['type'] == 'image') {
+      aiInputRevision++;
       incomingImage = pending['bytes'] as Uint8List?;
       imageMime = pending['mime'] as String? ?? 'image/jpeg';
-      open('image');
+      open('image', keepImage: true);
     } else if (pending['type'] == 'autofill') {
       fillTarget = pending;
       open('autofill');
@@ -108,7 +134,8 @@ class _YixiaAppState extends State<YixiaApp> {
         ),
       );
     } else if (pending['type'] == 'error') {
-      setState(() => handoffMessage = pending['text'] as String?);
+      final message = pending['text'] as String?;
+      setState(() => handoffMessage = message);
     } else if (pending['type'] == 'backup') {
       incomingBackup = pending['bytes'] as Uint8List?;
       open('backup');
@@ -120,6 +147,11 @@ class _YixiaAppState extends State<YixiaApp> {
     } else if (pending['type'] == 'shortcut') {
       open(pending['page'] as String? ?? 'home');
     }
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) receivePending();
   }
 
   void review(VaultItem item) {
@@ -135,6 +167,8 @@ class _YixiaAppState extends State<YixiaApp> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    PlatformBridge.channel.setMethodCallHandler(null);
     vault.removeListener(refresh);
     preferences.removeListener(refresh);
     preferences.dispose();
@@ -143,9 +177,9 @@ class _YixiaAppState extends State<YixiaApp> {
     super.dispose();
   }
 
-  void open(String value, {bool keepDraft = false}) {
+  void open(String value, {bool keepDraft = false, bool keepImage = false}) {
     if (value == 'new' && !keepDraft) draft = null;
-    if (page != value && ['assistant', 'image'].contains(page)) {
+    if (!keepImage && page != value && ['assistant', 'image'].contains(page)) {
       incomingImage = null;
     }
     if (nav.any((n) => n.$1 == value)) {
@@ -334,10 +368,11 @@ class _YixiaAppState extends State<YixiaApp> {
       back: () => open('detail'),
     ),
     'assistant' || 'image' => AiPage(
+      key: ValueKey(aiInputRevision),
       vault: vault,
-      open: open,
       review: review,
       initialText: aiText,
+      rememberText: (value) => aiText = value,
       imageMode: page == 'image',
       image: incomingImage,
       mime: imageMime,
@@ -452,8 +487,6 @@ class _YixiaAppState extends State<YixiaApp> {
         const Divider(),
         const SizedBox(height: 14),
         _navTile(context, 'tasks', '待处理事项', Icons.fact_check_outlined),
-        _navTile(context, 'models', 'AI 模型配置', Icons.hub_outlined),
-        _navTile(context, 'mail', '邮箱授权', Icons.alternate_email_rounded),
         const Spacer(),
         Surface(
           padding: const EdgeInsets.all(14),
@@ -472,7 +505,7 @@ class _YixiaAppState extends State<YixiaApp> {
               ),
               const SizedBox(height: 6),
               Text(
-                '本地加密保存\n离开应用即锁定',
+                '本地加密保存\n闲置超时自动锁定',
                 style: Theme.of(context).textTheme.bodySmall
                     ?.copyWith(fontSize: 10),
               ),
@@ -484,7 +517,7 @@ class _YixiaAppState extends State<YixiaApp> {
         const SizedBox(height: 8),
         Center(
           child: Text(
-            '忆匣  0.2.0  ·  LOCAL VAULT',
+            '忆匣  1.0.1  ·  LOCAL VAULT',
             style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 9),
           ),
         ),

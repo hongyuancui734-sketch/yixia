@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yixia/platform/platform_bridge.dart';
 import 'package:yixia/security/device_security.dart';
+import 'package:yixia/security/failure.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -40,4 +41,28 @@ void main() {
     image.fillRange(0, image.length, 0);
     expect(image, [0, 0]);
   });
+
+  test(
+    'biometric key errors stay distinct from the password device key',
+    () async {
+      for (final entry in {
+        'biometric_key': FailureCode.biometricKey,
+        'biometric_invalidated': FailureCode.biometricInvalidated,
+        'device_key': FailureCode.deviceKey,
+      }.entries) {
+        messenger.setMockMethodCallHandler(AndroidDeviceSecurity.channel, (
+          _,
+        ) async {
+          throw PlatformException(code: entry.key);
+        });
+        await expectLater(
+          AndroidDeviceSecurity().unwrap('synthetic', {}, biometric: true),
+          throwsA(
+            isA<VaultFailure>().having((e) => e.code, 'code', entry.value),
+          ),
+        );
+      }
+      messenger.setMockMethodCallHandler(AndroidDeviceSecurity.channel, null);
+    },
+  );
 }

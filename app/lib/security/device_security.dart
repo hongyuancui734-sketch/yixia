@@ -29,6 +29,8 @@ class AndroidDeviceSecurity implements DeviceSecurity {
       throw VaultFailure(switch (e.code) {
         'cancelled' => FailureCode.cancelled,
         'unavailable' => FailureCode.biometricUnavailable,
+        'biometric_key' => FailureCode.biometricKey,
+        'biometric_invalidated' => FailureCode.biometricInvalidated,
         'busy' => FailureCode.busy,
         _ => FailureCode.deviceKey,
       });

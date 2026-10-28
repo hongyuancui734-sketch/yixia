@@ -13,16 +13,16 @@ class AiPage extends StatefulWidget {
   const AiPage({
     super.key,
     required this.vault,
-    required this.open,
     required this.review,
+    required this.rememberText,
     this.imageMode = false,
     this.initialText = '',
     this.image,
     this.mime = 'image/jpeg',
   });
   final VaultRepository vault;
-  final ValueChanged<String> open;
   final ValueChanged<VaultItem> review;
+  final ValueChanged<String> rememberText;
   final bool imageMode;
   final String initialText, mime;
   final Uint8List? image;
@@ -156,6 +156,7 @@ class _AiPageState extends State<AiPage> {
       const SizedBox(height: 16),
       TextField(
         controller: input,
+        onChanged: widget.rememberText,
         minLines: 4,
         maxLines: 9,
         maxLength: 30000,
@@ -189,10 +190,6 @@ class _AiPageState extends State<AiPage> {
               : const Icon(Icons.auto_awesome_outlined),
           label: Text(busy ? '正在提取…' : '提取并预览字段'),
         ),
-      ),
-      TextButton(
-        onPressed: () => widget.open('models'),
-        child: const Text('模型、密钥与提示词设置'),
       ),
       const PrivacyNotice(),
     ],

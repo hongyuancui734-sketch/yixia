@@ -1,15 +1,15 @@
 # 忆匣 · 私人智能信息保险箱
 
-Flutter / Android，默认深色、本地优先，正式包为空库。当前版本 **1.0.0**，Android 9（API 28）以上。不做 iOS，Windows/macOS App 留待以后扩展。
+Flutter / Android，默认深色、本地优先，正式包为空库。当前版本 **1.0.1**，Android 9（API 28）以上。不做 iOS，Windows/macOS App 留待以后扩展。
 
-- [安装包与验证材料](https://github.com/hongyuancui734-sketch/yixia/releases/tag/v1.0.0)（私有仓库，需授权）；本机安装包在 `deliver/`，通常选择 arm64-v8a。
+- [安装包与验证材料](https://github.com/hongyuancui734-sketch/yixia/releases/tag/v1.0.1)（私有仓库，需授权）；本机安装包在 `deliver/`，通常选择 arm64-v8a。
 - [宏源操作清单](docs/TODO_宏源.md) · [最终报告](docs/FINAL_REPORT.md) · [当前需求](REQUIREMENTS.md) · [决策记录](docs/DECISIONS.md) · [安全说明](docs/SECURITY.md)
 - 给后续开发者/AI：[AGENTS.md](AGENTS.md)。历史文档仅在 `docs/archive/`；旧 APK 不属于当前交付。
 
 下载既有版本时可把资产放入本克隆的 `deliver/` 后校验：
 
 ```bash
-gh release download v1.0.0 --repo hongyuancui734-sketch/yixia --dir deliver --pattern '*.apk' --pattern SHA256SUMS --clobber
+gh release download v1.0.1 --repo hongyuancui734-sketch/yixia --dir deliver --pattern '*.apk' --pattern SHA256SUMS --clobber
 sha256sum -c deliver/SHA256SUMS
 ```
 
@@ -104,7 +104,7 @@ bash scripts/verify.sh
 flutter test integration_test/android_vault_test.dart -d 设备ID --timeout 10m
 ```
 
-`verify.sh` 运行格式、静态分析、92 项现有 Flutter 测试、签名恢复测试、三架构 release 构建、签名/哈希和已知密钥泄露扫描；正常验证不会更新截图基线。只有需要更新 UI 设计时才运行 `scripts/update-screenshots.sh`，人工检查后再正常测试。
+`verify.sh` 运行格式、静态分析、全部 Flutter 测试、签名恢复测试、三架构 release 构建、签名/哈希和已知密钥泄露扫描；正常验证不会更新截图基线。只有需要更新 UI 设计时才运行 `scripts/update-screenshots.sh`，人工检查后再正常测试。
 
 发新版本时：更新 `app/pubspec.yaml` 的版本及递增构建号；恢复同一签名；执行验证和相关 Android/真机测试；核验 `deliver/SHA256SUMS`；更新 FINAL_REPORT、TODO 和 Release 说明；提交并推送源码；把三个 APK、SHA256SUMS 和脱敏验证材料上传相应私有版本 Release。不要混入 `.local`、环境文件、签名明文或真实资料。
 
