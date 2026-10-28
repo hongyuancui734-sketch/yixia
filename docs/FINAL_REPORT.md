@@ -32,6 +32,7 @@
 | WebDAV 并发行为 | 用受控传输验证条件写入、412 拒绝、编辑/删除冲突和过时本地快照拒绝；未连接宏源的真实服务器。 |
 | 方舟真实接口 | 从指定 ark.env 运行时读取 Key；文字、base64 图片均 HTTP 200；按 App 的 JSON 约束进行两种结构化提取，虚构字段值正确。`ark-smoke-plan.log`、`ark-extraction.log`。 |
 | release 构建与签名 | 三架构构建成功，RSA 3072 私有发布证书，APK v2 验证通过。`build-release.log`、`signature-*.log`、`release-metadata.log`。 |
+| Android 16 KiB 对齐 | ARM64 的 Flutter、App、libsodium、SQLCipher 四个原生库 LOAD 段均至少 16 KiB 对齐，APK zipalign 16 KiB 检查通过；`elf-alignment.log`、`zipalign-arm64.log`。 |
 | 密钥扫描 | 当前受版本控制文件、Git 全历史 blob、日志和解包后的 release APK 均未发现开发 Ark Key 或签名口令。`secret-scan.log`。 |
 | 源码备份恢复 | 已把滚动 tar.gz 解压到隔离临时目录，核验必需文件和 Git fsck；`backup-restore.log`。 |
 

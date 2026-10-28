@@ -20,6 +20,8 @@ flutter build apk --release --split-per-abi
 
 本机工具链在 `/workspace/toolchain/`；其他机器可调整 `scripts/env.sh` 指向自己的 Flutter / JDK / Android SDK。依赖锁定在 `app/pubspec.lock`。Flutter 3.47.8 / Dart 3.13.7 / JDK 17 / compile & target SDK 36。首次 release 需要 `bash scripts/create-release-key.sh`；已有签名密钥时**不要重新生成**，否则不能覆盖更新。
 
+连接 Android 测试设备后可在 `app/` 执行 `flutter test integration_test/android_vault_test.dart -d 设备ID --timeout 10m`。该测试只使用隔离目录和虚构资料；真实 Gmail/QQ 与生物识别另按 TODO 验证。
+
 `bash scripts/verify.sh` 执行格式、分析、测试、release 构建、签名/哈希与密钥泄露检查。`bash backup.sh` 生成包含 Git、文档、日志、交付物的滚动备份，保留最近 10 份。工具缓存、编译产物、本机密钥不进入源码备份。
 
 ## 实现
