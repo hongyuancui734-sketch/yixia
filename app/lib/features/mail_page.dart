@@ -214,7 +214,9 @@ class _SecurityPageState extends State<SecurityPage> {
           if (!mounted) break;
           if (auth['pending'] == true) {
             states[account.email] = '请完成系统授权，返回后继续读取。';
-            continue;
+            // Keep one system authorization flow active. The return event
+            // reloads this page and resumes reading the configured accounts.
+            break;
           }
           data = await service.gmail(account, auth['token'] as String);
         } else {

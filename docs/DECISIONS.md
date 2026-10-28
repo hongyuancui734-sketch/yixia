@@ -33,4 +33,4 @@
 
 - ROUND1 兼容性复核：AndroidX BiometricManager 在 API 28/29 仍会调用 FingerprintManager，因此移除 USE_FINGERPRINT 的错误 maxSdkVersion=27 限制，保留与 USE_BIOMETRIC 并行声明。原生集成测试新增未录入时可用性查询不会抛权限异常的检查。依据 [AndroidX 实现](https://android.googlesource.com/platform/frameworks/support/+/f2e05c341382db64d127118a13451dcaa554b702/biometric/biometric/src/main/java/androidx/biometric/BiometricManager.java)。
 
-- ROUND1 系统回传回归补充：同一验证码页面在 Gmail OAuth 返回后重建并重新获取 token，不再要求重新解锁；保留助手文字以承接选图。带邮箱配置的窄屏回归发现筛选下拉框溢出，同时设置 isExpanded 让长邮箱省略显示。
+- ROUND1 系统回传回归补充：同一验证码页面在 Gmail OAuth 返回后重建并重新获取 token，不再要求重新解锁；多邮箱一次仅发起一个系统授权窗口，返回后继续其余账号；保留助手文字以承接选图。带邮箱配置的窄屏回归发现筛选下拉框溢出，同时设置 isExpanded 让长邮箱省略显示。

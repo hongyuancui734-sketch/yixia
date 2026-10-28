@@ -220,6 +220,11 @@ void main() {
           'provider': 'Gmail',
           'email': 'fixture@example.invalid',
         },
+        {
+          'id': 'fictional-mail-two',
+          'provider': 'Gmail',
+          'email': 'fixture-two@example.invalid',
+        },
       ],
     });
     // OAuth can return while the mail page is already mounted. Recreate that
