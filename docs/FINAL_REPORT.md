@@ -67,3 +67,9 @@ Git 已初始化，各检查点均提交。早期执行本地 tar 滚动备份�
 已在全新克隆目录执行完整 `scripts/verify.sh`：92 项 Flutter 测试、4 项签名恢复测试、格式/静态分析、三架构 release 构建、签名及密钥扫描全部通过。没有拷贝原工程 build 或 .dart_tool，只提供 README 中声明的公开工具链，以及本机已有原签名的受保护副本来模拟签名恢复后的状态；真实加密签名备份仍需要宏源输入密码。
 
 对三个克隆构建 APK 与已进行 Android 启动测试的交付 APK 逐个解压比较，**所有文件内容完全一致**，发布证书相同；整体 APK 哈希不同，因此交付仍使用已安装验证过的文件及其对应 SHA256SUMS。证据为 `handoff-clone-verification.log`、`handoff-payload-comparison.log`。
+
+## 最终发布状态
+
+七阶段实现与交付均已完成，`docs/PHASE_1_DONE` 至 `docs/PHASE_7_DONE` 已创建。源码和交接文档已推送 GitHub 私有仓库；[v1.0.0 Release](https://github.com/hongyuancui734-sketch/yixia/releases/tag/v1.0.0) 的三个 APK、SHA256SUMS、验证材料均已上传，逐个核验 GitHub 返回的资产 SHA-256 与本机文件一致。根 `ALL_DONE` 按宏源要求，仅在这些推送完成后创建并同步。
+
+验证汇总：92 项 Flutter 测试、1 项 Android 原生集成、4 项签名恢复测试；真实方舟文字与图片结构化提取通过；release Android 安装启动通过；新克隆构建通过。真实邮箱授权、WebDAV 服务和手机硬件/厂商集成仍按 TODO 完成，不包含在上述通过项目中。

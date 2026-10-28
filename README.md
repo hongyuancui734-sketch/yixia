@@ -6,6 +6,13 @@ Flutter / Android，默认深色、本地优先，正式包为空库。当前版
 - [宏源操作清单](docs/TODO_宏源.md) · [最终报告](docs/FINAL_REPORT.md) · [当前需求](REQUIREMENTS.md) · [决策记录](docs/DECISIONS.md) · [安全说明](docs/SECURITY.md)
 - 给后续开发者/AI：[AGENTS.md](AGENTS.md)。历史文档仅在 `docs/archive/`；旧 APK 不属于当前交付。
 
+下载既有版本时可把资产放入本克隆的 `deliver/` 后校验：
+
+```bash
+gh release download v1.0.0 --repo hongyuancui734-sketch/yixia --dir deliver --pattern '*.apk' --pattern SHA256SUMS --clobber
+sha256sum -c deliver/SHA256SUMS
+```
+
 ## 项目结构与架构
 
 | 位置 | 作用 |

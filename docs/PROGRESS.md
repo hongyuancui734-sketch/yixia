@@ -27,3 +27,4 @@ Android AutofillService 与受系统请求保护的解锁选取 Activity、目�
 Android 9 软件模拟器 1 项完整原生集成测试通过：Keystore、SQLCipher、错误/正确密码、备份往返、持久化密文与 UI 锁定；见 `deliver/logs/android-integration-lowres.log`。
 最终 x86_64 release APK 安装与启动通过，初始设置主密码页面可见，无崩溃记录。
 仓库交接补充：AGENTS/README/当前 REQUIREMENTS 完整；原签名加密恢复脚本及 4 项测试通过。全新克隆完成 92 项测试与三架构 release，解压内容与已安装验证的交付 APK 完全一致。
+私有 GitHub v1.0.0 Release 已上传三个 APK、SHA256SUMS 和验证材料，远端资产摘要全部与本机匹配；七阶段实现结束，用户侧配置和真机项目见 TODO。
