@@ -214,16 +214,23 @@ class VaultController extends ChangeNotifier {
   }
 
   Future<void> changePassword(String oldPassword, String newPassword) async {
-    if (busy || repository == null) throw const VaultFailure(FailureCode.locked);
+    if (busy || repository == null)
+      throw const VaultFailure(FailureCode.locked);
     final epoch = _epoch;
     busy = true;
     _notify();
     try {
       final verified = await keys.passwordKey(header!, oldPassword);
       verified.dispose();
-      if (epoch != _epoch || repository == null) throw const VaultFailure(FailureCode.locked);
-      final next = await keys.passwordHeader(newPassword, header!.id, repository!.key);
-      if (epoch != _epoch || repository == null) throw const VaultFailure(FailureCode.locked);
+      if (epoch != _epoch || repository == null)
+        throw const VaultFailure(FailureCode.locked);
+      final next = await keys.passwordHeader(
+        newPassword,
+        header!.id,
+        repository!.key,
+      );
+      if (epoch != _epoch || repository == null)
+        throw const VaultFailure(FailureCode.locked);
       keys.write(next);
       final oldAlias = header!.biometricAlias;
       header = next;
