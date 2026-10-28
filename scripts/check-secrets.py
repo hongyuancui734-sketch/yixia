@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Scan current files, Git history and shipped APKs without printing any secret."""
-import pathlib, subprocess, sys, zipfile
-root=pathlib.Path('/workspace/yixia-codex')
+import os, pathlib, subprocess, sys, zipfile
+root=pathlib.Path(__file__).resolve().parents[1]
 needles=[]
-for file in [pathlib.Path('/workspace/.secrets/ark.env'), root/'.local/signing/release.properties']:
+for file in [pathlib.Path(os.environ.get('ARK_ENV_FILE', '/workspace/.secrets/ark.env')), root/'.local/signing/release.properties']:
     if not file.exists(): continue
     for line in file.read_text().splitlines():
         line=line.strip().removeprefix('export ')
@@ -27,7 +27,7 @@ for line in objects:
     oid=line.split(' ',1)[0]
     if subprocess.check_output(['git','cat-file','-t',oid],cwd=root).strip()==b'blob':
         check(subprocess.check_output(['git','cat-file','-p',oid],cwd=root),'Git blob '+oid)
-for p in root.joinpath('deliver').glob('yixia-1.0.0-*.apk'):
+for p in root.joinpath('deliver').glob('yixia-*.apk'):
     with zipfile.ZipFile(p) as archive:
         for name in archive.namelist(): check(archive.read(name),p.name+':'+name)
 if leaks:

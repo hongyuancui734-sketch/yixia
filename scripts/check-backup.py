@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Verify and restore a source backup into an isolated directory, then run git fsck."""
-import pathlib, tarfile, subprocess, tempfile
-root=pathlib.Path('/workspace/yixia-codex')
-archives=sorted(pathlib.Path('/workspace/backups/yixia-codex').glob('yixia-codex-*.tar.gz'))
+import pathlib, tarfile, subprocess, tempfile, os
+root=pathlib.Path(__file__).resolve().parents[1]
+archives=sorted(pathlib.Path(os.environ.get('YIXIA_ARCHIVE_DIR', '/workspace/backups/yixia-codex')).glob('yixia-codex-*.tar.gz'))
 assert archives and len(archives)<=10, 'Backup retention invalid'
 latest=archives[-1]
 with tempfile.TemporaryDirectory(prefix='backup-check-',dir=root/'.local') as directory:

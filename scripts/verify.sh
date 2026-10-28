@@ -1,8 +1,11 @@
 #!/usr/bin/env bash
 set -euo pipefail
-cd /workspace/yixia-codex
+YIXIA_PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
+cd "$YIXIA_PROJECT_ROOT"
 source scripts/env.sh
 mkdir -p deliver/logs
+YIXIA_VERSION=$(python3 -c "from pathlib import Path; print(next(s for s in Path('app/pubspec.yaml').read_text().splitlines() if s.startswith('version:')).split()[1].split('+')[0])")
+python3 -m unittest discover -s scripts/tests -v 2>&1 | tee deliver/logs/signing-restore-tests.log
 cd app
 flutter --version > ../deliver/logs/flutter-version.log
 flutter pub get > ../deliver/logs/pub-get.log
@@ -13,11 +16,11 @@ flutter test --reporter expanded | tee ../deliver/logs/test-final.log
 flutter build apk --release --split-per-abi | tee ../deliver/logs/build-release.log
 cd ..
 for abi in arm64-v8a armeabi-v7a x86_64; do
-  cp "app/build/app/outputs/flutter-apk/app-$abi-release.apk" "deliver/yixia-1.0.0-$abi.apk"
-  "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "deliver/yixia-1.0.0-$abi.apk" > "deliver/logs/signature-$abi.log"
+  cp "app/build/app/outputs/flutter-apk/app-$abi-release.apk" "deliver/yixia-$YIXIA_VERSION-$abi.apk"
+  "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "deliver/yixia-$YIXIA_VERSION-$abi.apk" > "deliver/logs/signature-$abi.log"
 done
 cp deliver/logs/signature-arm64-v8a.log deliver/logs/release-signature.log
-"$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging deliver/yixia-1.0.0-arm64-v8a.apk > deliver/logs/release-metadata.log
-sha256sum deliver/yixia-1.0.0-*.apk > deliver/SHA256SUMS
+"$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging "deliver/yixia-$YIXIA_VERSION-arm64-v8a.apk" > deliver/logs/release-metadata.log
+sha256sum "deliver/yixia-$YIXIA_VERSION-"*.apk > deliver/SHA256SUMS
 python3 scripts/check-secrets.py | tee deliver/logs/secret-scan.log
 printf '%s\n' 'Verification completed. Live mail, biometric hardware and user WebDAV checks are listed in docs/TODO_宏源.md.'

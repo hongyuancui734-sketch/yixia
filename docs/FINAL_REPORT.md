@@ -42,6 +42,8 @@
 
 该测试发现的 Flutter 平台消息只读缓冲区问题已修复，并经这次 Android 运行验证。环境方面，KVM 创建虚拟 CPU 崩溃、早先软件模拟器图形服务卡死、Google Play 服务首次优化阻塞安装；最终用低分辨率单核软件模拟器、停止无关 Google 后台任务后跑通。环境失败日志保留，未计作通过。此测试不验证 Google 授权、真机生物识别或各厂商自动填写兼容性。
 
+最终 x86_64 **release APK 已在同一 Android 模拟器安装并启动成功**，系统返回 `Status: ok`，进程存活，崩溃缓冲区为空，系统 UI 层读取到初始“设置主密码”页面。证据：`android-release-smoke.log`、`android-release-crashes.log`、`android-release-screen.txt`。清理测试包时系统报告旧包不存在（集成测试已清理），随后 release 安装与启动成功；未将该清理提示当作应用失败。
+
 ## 需要宏源完成的配置与验证
 
 真实 Gmail/QQ 授权、自有 WebDAV、手机强生物识别、系统自动填写兼容性、后台剪贴板限制、文件选择器和相机流程，均需自己的账号或真机。已提供可填写的配置和实际调用实现，具体步骤、Google 包名/签名指纹、QQ 专用授权码、测试顺序均写在 TODO，未用演示成功状态代替。
@@ -50,8 +52,12 @@
 
 ## 备份与复现
 
-Git 已初始化，各实现检查点分别提交并运行 `backup.sh`；归档在 `/workspace/backups/yixia-codex/`，只保留最近 10 份，包含 `.git`、docs、`codex.log`、源码和交付物，排除构建缓存及本机密钥。已执行解压恢复与 Git 完整性检查。
+Git 已初始化，各检查点均提交。早期执行本地 tar 滚动备份并完成解压/Git fsck；收尾时宏源将 `backup.sh` 改为 **GitHub 私有仓库推送**，已经保留并改成支持任意克隆路径。旧本地 tar 不再自动更新。仓库隐私属性已通过 GitHub 查询确认。
 
-独立发布签名位于本机忽略目录 `.local/signing/`，**不在普通源码备份中**。后续覆盖升级需要同一签名，请按 TODO 单独加密保管。公开 SHA-256 指纹：`9dee4eadb1e78caace5da248c96885d4644557519b77d26a5c13703f91efaaac`。
+新增 `docs/REPO_HANDOFF_REQUIREMENT.md` 的要求已落实到根 `AGENTS.md`、`README.md`、当前 `REQUIREMENTS.md` 和可迁移脚本。历史需求原文保留在 archive。后续开发者只需克隆仓库、按 README 安装公开工具链和依赖，获得宏源提供的签名备份密码后即可恢复同一发布身份。
+
+宏源已经上传 `signing-key-backup` Release；本轮核验其加密资产哈希和加密参数，新增 `scripts/restore-signing.sh`，通过交互式密码解密、固定证书检查后恢复到 `.local/signing/`。**4 项虚构签名恢复测试通过**：移机路径重写、证书不匹配拒绝、禁止覆盖、路径穿越/符号链接拒绝。没有读取或猜测宏源的真实备份密码，真实密文解密需由密码持有人执行。签名明文和 API Key 均不进 Git。
+
+最终三个 APK、校验文件及精选验证日志会上传版本 `v1.0.0` 私有 Release；源码、文档、24 张截图和测试脚本保存在 Git。公开签名证书 SHA-256 为 `9dee4eadb1e78caace5da248c96885d4644557519b77d26a5c13703f91efaaac`。
 
 复现命令见 README 和 `scripts/verify.sh`。Android 原生集成测试为 `app/integration_test/android_vault_test.dart`，仅使用独立临时目录、随机 Keystore 别名和虚构数据。没有实施 iOS；Windows/macOS 的正式平台接入留待以后扩展。

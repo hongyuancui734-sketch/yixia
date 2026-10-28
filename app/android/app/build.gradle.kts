@@ -36,7 +36,8 @@ android {
             val propertiesFile = rootProject.file("../../.local/signing/release.properties")
             if (propertiesFile.exists()) {
                 val values = Properties().apply { propertiesFile.inputStream().use { load(it) } }
-                storeFile = file(values.getProperty("storeFile"))
+                // The encrypted signing backup must work from any checkout path.
+                storeFile = rootProject.file("../../.local/signing/yixia-release.jks")
                 storePassword = values.getProperty("storePassword")
                 keyAlias = values.getProperty("keyAlias")
                 keyPassword = values.getProperty("keyPassword")

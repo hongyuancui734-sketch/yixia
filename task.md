@@ -24,3 +24,4 @@
 - 备份：在 /workspace/yixia-codex 里 git init（.gitignore 要排除 build 产物和任何密钥）。每完成一个小步骤就 git commit，并运行 `bash /workspace/yixia-codex/backup.sh`。这个脚本由你先写好：把整个 /workspace/yixia-codex（含 .git、docs、codex.log，排除 build 和 .dart_tool）打成 tar.gz，放到 /workspace/backups/yixia-codex/yixia-codex-YYYYmmdd-HHMMSS.tar.gz，只保留最近 10 份。
 - 每个阶段完成时 touch docs/PHASE_N_DONE，全部完成时 touch ALL_DONE。release APK 放到 deliver/，截图放到 deliver/screenshots/。最终报告写到 docs/FINAL_REPORT.md。
 \n另见 docs/AI_ENDPOINT_UPDATE.md（AI 接口更正，必须遵守）。
+另见 docs/REPO_HANDOFF_REQUIREMENT.md（必须遵守）。

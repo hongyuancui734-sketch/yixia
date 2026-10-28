@@ -2,7 +2,7 @@
 """Runtime-only Ark check. Never prints credentials, prompts or response bodies."""
 import base64, io, json, os, pathlib, urllib.request, urllib.error
 from PIL import Image, ImageDraw
-path = pathlib.Path('/workspace/.secrets/ark.env')
+path = pathlib.Path(os.environ.get('ARK_ENV_FILE', '/workspace/.secrets/ark.env'))
 if not path.exists():
     print('Ark smoke: SKIPPED (runtime credentials not present)')
     raise SystemExit(0)
