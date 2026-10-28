@@ -20,7 +20,8 @@ import javax.crypto.KeyGenerator
 import javax.crypto.SecretKey
 import javax.crypto.spec.GCMParameterSpec
 
-class MainActivity : FlutterFragmentActivity() {
+open class MainActivity : FlutterFragmentActivity() {
+    private var integration: IntegrationHost? = null
     private var channel: MethodChannel? = null
     private var pending: MethodChannel.Result? = null
     private var prompt: BiometricPrompt? = null
@@ -31,10 +32,12 @@ class MainActivity : FlutterFragmentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
         super.onCreate(savedInstanceState)
+        integration?.receive(intent)
     }
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        integration = IntegrationHost(this, flutterEngine)
         channel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, "com.yixia.yixia/security")
         channel!!.setMethodCallHandler { call, result ->
             try { handle(call, result) }
@@ -201,6 +204,14 @@ class MainActivity : FlutterFragmentActivity() {
         channel?.invokeMethod("lock", null)
         super.onStop()
     }
-    override fun onResume() { super.onResume(); updateScreenFlag() }
-    override fun onDestroy() { cancelPrompt(); super.onDestroy() }
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent); setIntent(intent); channel?.invokeMethod("lock", null)
+        integration?.receive(intent)
+    }
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: android.content.Intent?) {
+        super.onActivityResult(requestCode, resultCode, data)
+        integration?.onActivityResult(requestCode, resultCode, data)
+    }
+    override fun onResume() { super.onResume(); updateScreenFlag(); integration?.resume() }
+    override fun onDestroy() { cancelPrompt(); integration?.destroy(); super.onDestroy() }
 }

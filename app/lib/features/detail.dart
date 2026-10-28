@@ -213,9 +213,9 @@ class _DetailPageState extends State<DetailPage> {
           onPressed: () => showDialog<void>(
             context: context,
             builder: (ctx) => AlertDialog(
-              title: const Text('系统自动填写尚未接入'),
+              title: const Text('启用系统自动填写'),
               content: const Text(
-                '后续将通过 Android AutofillService 实现。阶段一不具备系统凭据访问权限，也不会模拟填写成功。',
+                '请在 Android 设置中选择忆匣作为自动填写服务，再回到目标 App 或网站的登录框。填写前需要解锁并核对目标。',
               ),
               actions: [
                 TextButton(

@@ -14,6 +14,7 @@ import 'features/centers.dart';
 import 'features/ai_page.dart';
 import 'features/mail_page.dart';
 import 'features/backup_page.dart';
+import 'features/autofill_page.dart';
 import 'platform/platform_bridge.dart';
 
 import 'dart:typed_data';
@@ -33,6 +34,8 @@ class _YixiaAppState extends State<YixiaApp> {
   String aiText = '';
   Uint8List? incomingImage, incomingBackup;
   String imageMime = 'image/jpeg';
+  Map<String, dynamic> fillTarget = {};
+  String? handoffMessage;
   final scroll = ScrollController();
   late String page;
   String itemId = '', query = '';
@@ -83,12 +86,34 @@ class _YixiaAppState extends State<YixiaApp> {
       incomingImage = pending['bytes'] as Uint8List?;
       imageMime = pending['mime'] as String? ?? 'image/jpeg';
       open('image');
+    } else if (pending['type'] == 'autofill') {
+      fillTarget = pending;
+      open('autofill');
+    } else if (pending['type'] == 'capture') {
+      review(
+        VaultItem(
+          id: vault.newId(),
+          title: (pending['domain'] as String? ?? '') != ''
+              ? pending['domain'] as String
+              : pending['package'] as String,
+          kind: ItemKind.account,
+          fields: {
+            '账号': pending['username'] as String,
+            '密码': pending['password'] as String,
+            '网站': pending['domain'] as String,
+            '应用包名': pending['package'] as String,
+          },
+        ),
+      );
+    } else if (pending['type'] == 'error') {
+      setState(() => handoffMessage = pending['text'] as String?);
     } else if (pending['type'] == 'backup') {
       incomingBackup = pending['bytes'] as Uint8List?;
       open('backup');
     } else if (pending['type'] == 'gmail') {
       open('security');
     } else if (pending['type'] == 'notice') {
+      handoffMessage = pending['text'] as String?;
       open('backup');
     } else if (pending['type'] == 'shortcut') {
       open(pending['page'] as String? ?? 'home');
@@ -97,7 +122,7 @@ class _YixiaAppState extends State<YixiaApp> {
 
   void review(VaultItem item) {
     draft = item;
-    open('new');
+    open('new', keepDraft: true);
   }
 
   void refresh() {
@@ -111,11 +136,16 @@ class _YixiaAppState extends State<YixiaApp> {
     vault.removeListener(refresh);
     preferences.removeListener(refresh);
     preferences.dispose();
+    incomingImage?.fillRange(0, incomingImage!.length, 0);
     scroll.dispose();
     super.dispose();
   }
 
-  void open(String value) {
+  void open(String value, {bool keepDraft = false}) {
+    if (value == 'new' && !keepDraft) draft = null;
+    if (page != value && ['assistant', 'image'].contains(page)) {
+      incomingImage = null;
+    }
     if (nav.any((n) => n.$1 == value)) {
       stack.clear();
     } else if (value != page) {
@@ -193,7 +223,20 @@ class _YixiaAppState extends State<YixiaApp> {
                                       key: ValueKey(
                                         '$page${page == 'detail' ? itemId : ''}',
                                       ),
-                                      child: _page(context),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          if (handoffMessage != null)
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                bottom: 16,
+                                              ),
+                                              child: Text(handoffMessage!),
+                                            ),
+                                          _page(context),
+                                        ],
+                                      ),
                                     ),
                                   ),
                                 ),
@@ -304,6 +347,7 @@ class _YixiaAppState extends State<YixiaApp> {
       review: review,
       tasksOnly: true,
     ),
+    'autofill' => AutofillPage(vault: vault, target: fillTarget),
     'backup' => BackupPage(vault: vault, incoming: incomingBackup),
     'models' => ModelPage(preferences: preferences),
     _ => SettingsPage(

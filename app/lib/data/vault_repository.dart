@@ -67,7 +67,22 @@ class VaultRepository extends ChangeNotifier {
     bool favorites = false,
   }) {
     _check();
-    final q = query.trim().toLowerCase();
+    var q = query.trim().toLowerCase();
+    if (RegExp(r'有哪些|列出|所有').hasMatch(q)) {
+      if (RegExp(r'银行卡|银行账户|金融').hasMatch(q)) {
+        kind = ItemKind.finance;
+        q = '';
+      } else if (RegExp(r'证件|身份证').hasMatch(q)) {
+        kind = ItemKind.identity;
+        q = '';
+      } else if (q.contains('账号')) {
+        kind = ItemKind.account;
+        q = '';
+      }
+    }
+    if (RegExp(r'是什么|是多少|哪里|找一下').hasMatch(q)) {
+      q = q.replaceAll(RegExp(r'我的|帮我|找一下|密码|是什么|是多少|在哪里|哪里|[？?]'), '').trim();
+    }
     return _state.items
         .where(
           (e) =>

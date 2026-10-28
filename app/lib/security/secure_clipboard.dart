@@ -1,12 +1,21 @@
 import 'dart:async';
 
 import 'package:flutter/services.dart';
+import 'package:flutter/foundation.dart';
+
+import '../platform/platform_bridge.dart';
 
 abstract final class SecureClipboard {
   static String? _owned;
   static Timer? _timer;
   static int _generation = 0;
   static Future<void> copy(String value) async {
+    if (defaultTargetPlatform == TargetPlatform.android && !kIsWeb) {
+      await PlatformBridge.channel.invokeMethod<void>('copySecure', {
+        'text': value,
+      });
+      return;
+    }
     final generation = _generation;
     _owned = value;
     await Clipboard.setData(ClipboardData(text: value));
@@ -24,6 +33,12 @@ abstract final class SecureClipboard {
   }
 
   static Future<void> clear() async {
+    if (defaultTargetPlatform == TargetPlatform.android && !kIsWeb) {
+      try {
+        await PlatformBridge.channel.invokeMethod<void>('clearClipboard');
+      } catch (_) {}
+      return;
+    }
     _generation++;
     _timer?.cancel();
     _timer = null;

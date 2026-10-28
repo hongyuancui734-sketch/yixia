@@ -48,6 +48,8 @@ class _VaultApplicationState extends State<VaultApplication>
   void _refresh() {
     if (controller.status != VaultStatus.unlocked) {
       unawaited(SecureClipboard.clear());
+      PaintingBinding.instance.imageCache.clear();
+      PaintingBinding.instance.imageCache.clearLiveImages();
     }
     if (mounted) setState(() {});
   }

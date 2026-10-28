@@ -6,6 +6,7 @@ import '../security/failure.dart';
 import '../data/vault_repository.dart';
 import '../services/ai_service.dart';
 import '../services/secure_http.dart';
+import '../platform/platform_bridge.dart';
 
 class ModelPreferences extends ChangeNotifier {
   ModelPreferences([this.vault]);
@@ -320,6 +321,28 @@ class SettingsPage extends StatelessWidget {
           label: const Text('立即锁定资料库'),
         ),
       ),
+      ListTile(
+        leading: const Icon(Icons.password),
+        title: const Text('更改主密码'),
+        onTap: () => changePasswordDialog(context, controller),
+      ),
+      const SectionTitle('Android 系统集成'),
+      ListTile(
+        leading: const Icon(Icons.auto_fix_high),
+        title: const Text('启用系统自动填写'),
+        onTap: () => systemAction(context, PlatformBridge.autofillSettings),
+      ),
+      ListTile(
+        leading: const Icon(Icons.shortcut),
+        title: const Text('添加桌面长按快捷方式'),
+        onTap: () => systemAction(context, PlatformBridge.shortcuts),
+      ),
+      ListTile(
+        leading: const Icon(Icons.notifications_none),
+        title: const Text('显示隐私状态通知'),
+        subtitle: const Text('只显示打开入口，不显示任何密码或验证码'),
+        onTap: () => systemAction(context, () => PlatformBridge.notify('')),
+      ),
       const SectionTitle('外观'),
       Surface(
         padding: const EdgeInsets.all(4),
@@ -358,4 +381,91 @@ class SettingsPage extends StatelessWidget {
       const PrivacyNotice(),
     ],
   );
+}
+
+Future<void> systemAction(
+  BuildContext context,
+  Future<void> Function() action,
+) async {
+  try {
+    await action();
+    if (context.mounted) feedback(context, '已请求系统操作');
+  } catch (_) {
+    if (context.mounted) feedback(context, '系统操作不可用，请在 Android 设置中检查。');
+  }
+}
+
+Future<void> changePasswordDialog(
+  BuildContext context,
+  VaultController controller,
+) async {
+  final old = TextEditingController(),
+      next = TextEditingController(),
+      repeat = TextEditingController();
+  final accepted = await showDialog<bool>(
+    context: context,
+    builder: (ctx) => AlertDialog(
+      title: const Text('更改主密码'),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              controller: old,
+              obscureText: true,
+              autocorrect: false,
+              enableSuggestions: false,
+              decoration: const InputDecoration(labelText: '当前主密码'),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: next,
+              obscureText: true,
+              autocorrect: false,
+              enableSuggestions: false,
+              decoration: const InputDecoration(labelText: '新主密码（至少 12 字符）'),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: repeat,
+              obscureText: true,
+              autocorrect: false,
+              enableSuggestions: false,
+              decoration: const InputDecoration(labelText: '再次输入新主密码'),
+            ),
+            const SizedBox(height: 12),
+            const Text('更改后需重新启用生物识别；已有备份仍使用各自的备份口令。'),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(ctx, false),
+          child: const Text('取消'),
+        ),
+        FilledButton(
+          onPressed: () {
+            if (next.text == repeat.text && next.text.runes.length >= 12) {
+              Navigator.pop(ctx, true);
+            } else {
+              feedback(ctx, '新密码至少 12 字符，且两次输入须一致');
+            }
+          },
+          child: const Text('确认更改'),
+        ),
+      ],
+    ),
+  );
+  try {
+    if (accepted == true) {
+      await controller.changePassword(old.text, next.text);
+      if (context.mounted) feedback(context, '主密码已更新');
+    }
+  } on VaultFailure catch (e) {
+    if (context.mounted) feedback(context, e.message);
+  } finally {
+    old.dispose();
+    next.dispose();
+    repeat.dispose();
+  }
 }
