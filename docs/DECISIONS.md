@@ -23,3 +23,4 @@
 - 最终 Android 9 集成测试通过：480×800、单核 TCG 软件模拟器，停止无关的 Google Play 首次 dex 优化后运行。真实 Keystore、SQLCipher、密码解锁、备份、密文检查和锁屏 UI 均通过；没有以测试替身替代 Android 边界。Gmail 授权和硬件生物识别仍须宏源验证。
 - 宏源在收尾时更新 backup.sh，停用本地 tar，改推送 GitHub 私有仓库；已通过 GitHub 元数据确认仓库 isPrivate=true。随后新增 REPO_HANDOFF_REQUIREMENT，补齐根 AGENTS/README/当前 REQUIREMENTS，保留历史原文，脚本改为从克隆目录定位文件。
 - 发布签名备份由宏源上传 signing-key-backup Release，OpenSSL AES-256-CBC/PBKDF2/600000 次。恢复脚本核验固定密文哈希和原发布证书，拒绝路径穿越、符号链接、覆盖已有签名，并自动改写路径；4 项虚构签名恢复测试通过。真实备份密码仍由宏源提供，不写入仓库。
+- 独立克隆验证发现宿主只在原目录的临时工具路径提供 GNU make；新克隆正确暴露缺失依赖。README 已列公开构建依赖，verify.sh 增加明确前置检查。验证时仅给新克隆提供已声明的工具链和原签名副本，不复用原 App 的 build/.dart_tool；真实签名解密仍需要宏源密码。

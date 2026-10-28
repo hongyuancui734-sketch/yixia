@@ -3,6 +3,17 @@ set -euo pipefail
 YIXIA_PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd "$YIXIA_PROJECT_ROOT"
 source scripts/env.sh
+for tool in flutter java keytool python3 make cc; do
+  command -v "$tool" >/dev/null || { printf 'Missing build tool: %s. Follow README environment setup.\n' "$tool" >&2; exit 1; }
+done
+if [[ -z "${ANDROID_HOME:-}" || ! -x "$ANDROID_HOME/build-tools/36.0.0/apksigner" ]]; then
+  printf '%s\n' 'Install Android build-tools 36.0.0 and set ANDROID_HOME; see README.' >&2
+  exit 1
+fi
+if [[ ! -f .local/signing/release.properties || ! -f .local/signing/yixia-release.jks ]]; then
+  printf '%s\n' 'Restore the existing release identity with scripts/restore-signing.sh before a full release verification.' >&2
+  exit 1
+fi
 mkdir -p deliver/logs
 YIXIA_VERSION=$(python3 -c "from pathlib import Path; print(next(s for s in Path('app/pubspec.yaml').read_text().splitlines() if s.startswith('version:')).split()[1].split('+')[0])")
 python3 -m unittest discover -s scripts/tests -v 2>&1 | tee deliver/logs/signing-restore-tests.log
