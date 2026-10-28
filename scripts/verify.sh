@@ -1,23 +1,23 @@
 #!/usr/bin/env bash
 set -euo pipefail
-PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
-source "$PROJECT_ROOT/scripts/env.sh"
-mkdir -p "$PROJECT_ROOT/deliver/logs"
-cd "$PROJECT_ROOT/app"
-flutter --version | tee ../deliver/logs/flutter-version.log
-flutter pub get | tee ../deliver/logs/pub-get.log
-dart format --output=none --set-exit-if-changed lib test | tee ../deliver/logs/format.log
-flutter analyze | tee ../deliver/logs/analyze.log
-# Compare reviewed golden baselines. Never update them during verification.
-flutter test --reporter expanded | tee ../deliver/logs/test.log
-flutter build apk --debug | tee ../deliver/logs/build-apk.log
-cp build/app/outputs/flutter-apk/app-debug.apk ../deliver/yixia-debug.apk
-"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose ../deliver/yixia-debug.apk | tee ../deliver/logs/apk-signature.log
-"$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging ../deliver/yixia-debug.apk > ../deliver/logs/apk-metadata.log
-flutter build apk --split-per-abi | tee ../deliver/logs/build-split-apk.log
-cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk ../deliver/yixia-arm64-v8a.apk
-"$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose ../deliver/yixia-arm64-v8a.apk | tee ../deliver/logs/arm64-signature.log
-"$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging ../deliver/yixia-arm64-v8a.apk > ../deliver/logs/arm64-metadata.log
-cd "$PROJECT_ROOT"
-sha256sum deliver/yixia-debug.apk > deliver/yixia-debug.apk.sha256
-sha256sum deliver/yixia-arm64-v8a.apk > deliver/yixia-arm64-v8a.apk.sha256
+cd /workspace/yixia-codex
+source scripts/env.sh
+mkdir -p deliver/logs
+cd app
+flutter --version > ../deliver/logs/flutter-version.log
+flutter pub get > ../deliver/logs/pub-get.log
+dart format --output=none --set-exit-if-changed lib test integration_test | tee ../deliver/logs/format.log
+flutter analyze | tee ../deliver/logs/analyze-final.log
+# Golden baselines are reviewed and committed, never updated in verification.
+flutter test --reporter expanded | tee ../deliver/logs/test-final.log
+flutter build apk --release --split-per-abi | tee ../deliver/logs/build-release.log
+cd ..
+for abi in arm64-v8a armeabi-v7a x86_64; do
+  cp "app/build/app/outputs/flutter-apk/app-$abi-release.apk" "deliver/yixia-1.0.0-$abi.apk"
+  "$ANDROID_HOME/build-tools/36.0.0/apksigner" verify --verbose --print-certs "deliver/yixia-1.0.0-$abi.apk" > "deliver/logs/signature-$abi.log"
+done
+cp deliver/logs/signature-arm64-v8a.log deliver/logs/release-signature.log
+"$ANDROID_HOME/build-tools/36.0.0/aapt" dump badging deliver/yixia-1.0.0-arm64-v8a.apk > deliver/logs/release-metadata.log
+sha256sum deliver/yixia-1.0.0-*.apk > deliver/SHA256SUMS
+python3 scripts/check-secrets.py | tee deliver/logs/secret-scan.log
+printf '%s\n' 'Verification completed. Live mail, biometric hardware and user WebDAV checks are listed in docs/TODO_宏源.md.'

@@ -14,3 +14,7 @@
 - 2026-10-28 接口更正：按宏源写入的 docs/AI_ENDPOINT_UPDATE.md，套餐密钥改用 https://ark.cn-beijing.volces.com/api/plan/v3；测试从 ark.env 运行时读取 ARK_BASE_URL。App 默认同步更正且仍可编辑；图片使用 base64 data URL。
 - 邮箱使用 Gmail AuthorizationClient（Google Play 服务保管授权，App 不落盘 access token）和 QQ IMAP EXAMINE + BODY.PEEK，只读最近 2 天最多 30 封；邮件不执行 HTML/脚本、不加载远端图片。验证码是启发式提取，多个候选不猜测。
 - 同步使用用户自己的 HTTPS WebDAV 文件，无专有服务器账号。仅已获同步口令的设备能解密；强 ETag 条件写入防覆盖，冲突保留副本，删除墓碑传播删除。同步不迁移邮箱和 AI 凭据，离线备份可显式包含。同步手动触发以避免后台保留解密密钥。
+- Android 最低 API 28，以支持原生自动填写保存的 IntentSender 回调；target/compile API 36。release 使用独立 RSA 3072 签名，禁止退回调试签名。
+- 备份恢复从锁屏可用，不要求旧主密码或旧 Keystore。恢复保留旧库加密归档；中断目录不会被误认成可静默重建的空库。
+- 截图由 Flutter renderer 生成并显式水印，不能充当真机截图。真实 Gmail/QQ、硬件强生物识别和服务器配置留待宏源测试。
+- 虚拟设备验证：宿主 KVM 在 KVM_CREATE_VCPU 时发生 SIGSEGV（已通过受限系统调用跟踪定位），另尝试软件模拟 Android 9。该环境问题与 App 编译通过分开记录，不伪称真机测试。
