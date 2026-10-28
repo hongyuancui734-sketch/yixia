@@ -111,7 +111,7 @@ flutter test integration_test/android_biometric_test.dart -d 设备ID --timeout 
 
 发新版本时：更新 `app/pubspec.yaml` 的版本及递增构建号；恢复同一签名；执行验证和相关 Android/真机测试；核验 `deliver/SHA256SUMS`；更新 FINAL_REPORT、TODO 和 Release 说明；提交并推送源码；把三个 APK、SHA256SUMS 和脱敏验证材料上传相应私有版本 Release。不要混入 `.local`、环境文件、签名明文或真实资料。
 
-测试截图在 `deliver/screenshots/`，24 张全部标注虚构资料，是 Flutter 渲染截图。原生集成测试使用随机别名和独立临时库。已知环境限制：本轮宿主 KVM 不可用，最终在 Android 9 软件模拟器验证；真机强生物识别、Gmail/QQ 授权、具体 WebDAV 和自动填写兼容性按 TODO 操作。
+测试截图在 `deliver/screenshots/`，24 张全部标注虚构资料，是 Flutter 渲染截图。原生集成测试使用随机别名和独立临时库。已知环境限制：本轮宿主 KVM 不可用，最终在 Android 9 软件模拟器通过真实 Keystore/SQLCipher 集成和完整系统指纹认证回归；真机强生物识别、Gmail/QQ 授权、具体 WebDAV 和自动填写兼容性按 TODO 操作。
 
 ## AI 开发配置
 

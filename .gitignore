@@ -18,6 +18,7 @@
 **/*secret*.json
 **/*.log
 deliver/*.apk
+deliver/*-validation.zip
 deliver/legacy/
 app/test/failures/
 

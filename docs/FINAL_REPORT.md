@@ -1,75 +1,34 @@
-# 忆匣 1.0.0 重建交付报告
+# 忆匣 1.0.1 · ROUND1 返工交付报告
 
-本轮按宏源的七阶段要求重建，使用 Flutter，仅发布 Android；默认深色，正式包首次启动为空库。复用了残存工程中适合保留的设计与代码，并补齐实际存储、云端接口和 Android 原生功能。旧文档在 `docs/archive/`，旧 APK 在 `deliver/legacy/`，不属于本轮版本。
+本报告只记录本轮新增改动和本轮验证。1.0.0 的七阶段历史报告保存在 [archive/FINAL_REPORT_1.0.0.md](archive/FINAL_REPORT_1.0.0.md)，其中旧测试数字不作为本轮证据。
 
-## 交付物
+## 修复内容
 
-- 推荐安装：[`yixia-1.0.0-arm64-v8a.apk`](../deliver/yixia-1.0.0-arm64-v8a.apk)。另有 armeabi-v7a、x86_64，最低 Android 9 / API 28，target SDK 36。
-- 校验值：[`deliver/SHA256SUMS`](../deliver/SHA256SUMS)，执行 `sha256sum -c deliver/SHA256SUMS`。
-- 24 张有虚构资料水印的截图：[`deliver/screenshots/`](../deliver/screenshots/)。由 Flutter 测试渲染器生成，不能作为真机验证证据。
-- 操作与授权步骤：[`TODO_宏源.md`](TODO_宏源.md)；实现取舍：[`DECISIONS.md`](DECISIONS.md)；实际安全边界：[`SECURITY.md`](SECURITY.md)。
+1. **生物识别授权顺序**：每次使用认证的 Keystore Cipher 先交给系统强生物识别 CryptoObject；认证成功后才执行 GCM `updateAAD` 与 `doFinal`。原代码在授权前调用 `updateAAD`，会提前触发 Keystore 操作。保留 API 30+ 的每次强认证参数及 API 28/29 的兼容路径，不强制 StrongBox，也不退化为弱人脸或无认证密钥。补齐 AndroidX 在 API 28/29 查询 FingerprintManager 所需的 USE_FINGERPRINT 权限范围。
+2. **错误与资料保护**：生物密钥暂不可用/失效分别提示使用主密码，避免误报主密码设备密钥损坏。取消或开启失败不修改原主密码包装，旧认证回调不能完成新的认证请求。生物特征变化或生物密钥失效后可用原主密码进入设置关闭并重新开启。
+3. **会话策略**：切后台不立即锁定，后台时间仍计入无操作 1/5/15 分钟。手动锁定、闲置超时、引擎销毁清理界面和密钥；进程终止或从最近任务划掉后重新进入需解锁。未将解锁状态或明文密钥持久化。系统相机、选图、文件、OAuth、分享返回通过通知/resume 接收，不依赖重新解锁重建页面。
+4. **界面精简**：删除助手模型设置链接、验证码页重复邮箱设置入口、首页设置捷径，以及宽屏侧栏模型/邮箱入口。配置集中在设置页，正常功能导航、手动锁定、锁屏备份恢复保留。更新锁定文案和侧栏版本号，检查更新后的截图。
+5. **兼容升级**：应用版本 `1.0.1+11`，包名仍为 `com.yixia.yixia`。三个 ABI 的 versionCode 为 1011 / 2011 / 4011，分别高于 1.0.0 的 1010 / 2010 / 4010。发布证书保持原 SHA-256 `9dee4eadb1e78caace5da248c96885d4644557519b77d26a5c13703f91efaaac`。数据库格式、主密码别名、KDF、AAD 和密钥信封均不变，不需要迁移或重建资料库。
 
-## 七阶段实现
+## 本轮验证
 
-| 阶段 | 实际功能 |
+| 检查 | 结果与证据 |
 | --- | --- |
-| 1 基础与界面 | 深色/浅色、五类资料、自定义敏感字段、标签分类、收藏、本地搜索、预览确认、历史比较与恢复、随机密码生成、窄屏与大字体适配。 |
-| 2 加密保险箱 | libsodium Argon2id 64 MiB/3 次、随机主密钥、XChaCha20-Poly1305、SQLCipher 整库加密、Keystore 包装、强生物识别 CryptoObject、主密码修改、后台/闲置锁定、30 秒剪贴板清理。 |
-| 3 AI | 可配置 URL/模型/Key/协议、独立或共用图片模型、可编辑空白提示词、连接测试、文字和图片资料提取、人工核对保存、无正文调用记录。 |
-| 4 验证码 | Gmail 官方 OAuth/API、QQ IMAP TLS 只读、多邮箱、验证码提取/复制/过期提示、安全邮件预览、链接检查、已处理标记、注册资料草稿。 |
-| 5 备份与同步 | 独立口令加密 .yxb、随机恢复码、锁屏恢复、历史和可选配置导入导出、WebDAV 端到端加密同步、ETag 防覆盖、冲突副本、删除传播。 |
-| 6 Android 集成 | 自动填写及保存建议、域名/包名核对、文字/图片分享、系统相机与文件选图、SAF 备份文件选择器、桌面快捷方式、无敏感内容通知。 |
-| 7 打磨与交付 | 自动化测试、界面截图、独立 release 签名、三架构 APK、哈希/密钥扫描、源码备份恢复核验；Android 模拟器最终结果在下方单列。 |
+| 完整发布检查 | `bash scripts/verify.sh` 通过；`deliver/logs/round1-verify.log`。首次构建 daemon 意外退出后，将 Gradle 堆上限调整为 3 GB、限制并发，再次完整验证通过。 |
+| 格式与静态分析 | 通过；`format.log`、`analyze-final.log`。 |
+| Flutter 测试 | **98 项通过**，含 24 张截图基线；`test-final.log`。新增/更新回归覆盖后台保留草稿、后台超时、引擎销毁、原主密码恢复、取消启用、失效生物密钥重新启用和平台错误分类。 |
+| 保留会话后的系统回传 | 分享连续更新、选图后保留文字及图片显示、OAuth 返回后重新获取授权回归通过；`round1-handoff-regression.log`。系统真实相机/OAuth 仍需宏源真机验证。 |
+| Android 原生集成 | **Android 9 / API 28 软件模拟器 1 项完整集成通过**，真实生物识别可用性查询、Keystore、libsodium、SQLCipher、错误密码拒绝、重新解锁、加密备份往返、密文检查及锁屏界面；`round1-android28-native-pass.log`。只使用随机别名、独立目录和虚构资料。 |
+| 强指纹完整认证 | **Android 9 / API 28 模拟器 1 项通过**：系统录入模拟指纹，真实 BiometricPrompt / CryptoObject 完成启用、指纹解锁、删除生物密钥后原主密码恢复、重新启用并再次解锁；主密码包装和虚构资料保持一致；`round1-android28-biometric.log`。 |
+| 签名恢复脚本 | **4 项虚构密钥测试通过**；`signing-restore-tests.log`。本轮使用本克隆已有原签名，未解密或改动 signing-key-backup。 |
+| 构建及覆盖安装静态条件 | 三架构 release 构建通过；证书、包名、递增版本号、16 KiB ZIP 对齐通过；`build-release.log`、`release-upgrade-check.log`、`signature-*.log`。 |
+| 实际覆盖安装 | **Android 9 / x86_64 通过**：正式签名 1.0.0 原位安装 1.0.1，4010 → 4011，应用 UID 及独立虚构 no_backup 标记保留，新版 Activity/进程启动正常；`round1-release-upgrade.log`。这是系统安装/数据目录保留检查，资料加密和主密码恢复另由上述集成及回归验证。 |
+| 密钥扫描 | 受版本控制文件、Git 历史、日志、APK 解包内容通过；`secret-scan.log`。AI Key 仅扫描时从指定外部文件运行时读取，没有注入源码或 APK。 |
 
-## 已执行的验证
+## 交付与真机边界
 
-| 验证 | 结果与证据 |
-| --- | --- |
-| Dart 格式与静态分析 | 通过，`deliver/logs/format.log`、`analyze-final.log`；分析无问题。 |
-| Flutter 自动化 | **92 项通过**，含 24 张截图基线、加密/存储/备份/同步、配置、布局和锁定竞态，`test-final.log`。 |
-| 真正的密码与数据库实现 | 测试调用真实 libsodium 和 SQLCipher；错误密码、密文篡改、无密钥读库、丢失设备密钥后从备份恢复、修改主密码均覆盖。桌面测试只替换 Android 平台边界。 |
-| 平台只读缓冲区回归 | Android 联调暴露只读平台消息清理异常；两个回归用例修复前失败、复制成自有缓冲区后通过，覆盖 Keystore、图片和备份导入。日志 `platform-buffer-regression-before.log` / `after.log`。 |
-| WebDAV 并发行为 | 用受控传输验证条件写入、412 拒绝、编辑/删除冲突和过时本地快照拒绝；未连接宏源的真实服务器。 |
-| 方舟真实接口 | 从指定 ark.env 运行时读取 Key；文字、base64 图片均 HTTP 200；按 App 的 JSON 约束进行两种结构化提取，虚构字段值正确。`ark-smoke-plan.log`、`ark-extraction.log`。 |
-| release 构建与签名 | 三架构构建成功，RSA 3072 私有发布证书，APK v2 验证通过。`build-release.log`、`signature-*.log`、`release-metadata.log`。 |
-| Android 16 KiB 对齐 | ARM64 的 Flutter、App、libsodium、SQLCipher 四个原生库 LOAD 段均至少 16 KiB 对齐，APK zipalign 16 KiB 检查通过；`elf-alignment.log`、`zipalign-arm64.log`。 |
-| 密钥扫描 | 当前受版本控制文件、Git 全历史 blob、日志和解包后的 release APK 均未发现开发 Ark Key 或签名口令。`secret-scan.log`。 |
-| 源码备份恢复 | 已把滚动 tar.gz 解压到隔离临时目录，核验必需文件和 Git fsck；`backup-restore.log`。 |
+APK、SHA256SUMS 在 `deliver/`；虚构资料截图在 `deliver/screenshots/`，是 Flutter 渲染截图，不能作为手机硬件验证证据。推荐 arm64-v8a。已安装 1.0.0 的手机应直接覆盖安装，不要卸载或清除数据。
 
-### Android 运行验证
+本轮没有连接宏源的真实手机，不能宣称已在其厂商固件、StrongBox 或人脸硬件上通过。Android 15 软件模拟器曾出现系统卡顿/ANR，未完成认证，不能计为通过。真实 Gmail/QQ、WebDAV 服务器、相机/文件选择器和厂商自动填写仍按 [TODO_宏源.md](TODO_宏源.md) 复测。新增 `app/integration_test/android_biometric_test.dart` 已在录入模拟强指纹的 Android 9 设备通过：实际执行认证包装、解封、生物密钥撤销后主密码恢复及重新启用；无生物硬件时明确失败，不把跳过计为成功。
 
-**Android 9 软件模拟器的 1 项完整集成测试通过**，日志 `deliver/logs/android-integration-lowres.log`。实际执行原生 Keystore 包装/解封、SQLCipher 建库/持久化、初始化自动解锁、错误密码拒绝、重新解锁、加密备份往返、密文文件检查，以及 Flutter 首页与锁定界面切换。没有替换 Android 平台实现，也没有使用真实敏感资料。
-
-该测试发现的 Flutter 平台消息只读缓冲区问题已修复，并经这次 Android 运行验证。环境方面，KVM 创建虚拟 CPU 崩溃、早先软件模拟器图形服务卡死、Google Play 服务首次优化阻塞安装；最终用低分辨率单核软件模拟器、停止无关 Google 后台任务后跑通。环境失败日志保留，未计作通过。此测试不验证 Google 授权、真机生物识别或各厂商自动填写兼容性。
-
-最终 x86_64 **release APK 已在同一 Android 模拟器安装并启动成功**，系统返回 `Status: ok`，进程存活，崩溃缓冲区为空，系统 UI 层读取到初始“设置主密码”页面。证据：`android-release-smoke.log`、`android-release-crashes.log`、`android-release-screen.txt`。清理测试包时系统报告旧包不存在（集成测试已清理），随后 release 安装与启动成功；未将该清理提示当作应用失败。
-
-## 需要宏源完成的配置与验证
-
-真实 Gmail/QQ 授权、自有 WebDAV、手机强生物识别、系统自动填写兼容性、后台剪贴板限制、文件选择器和相机流程，均需自己的账号或真机。已提供可填写的配置和实际调用实现，具体步骤、Google 包名/签名指纹、QQ 专用授权码、测试顺序均写在 TODO，未用演示成功状态代替。
-
-按宏源追加的接口说明，默认模型为 `doubao-seed-2-1-pro-260915`，默认地址为 `https://ark.cn-beijing.volces.com/api/plan/v3`，两者都能修改。开发 Key 没有打进 APK；请在手机设置中填写。云端 AI 会看到本次确认发送的资料；同步与离线备份的服务端只接收密文。
-
-## 备份与复现
-
-Git 已初始化，各检查点均提交。早期执行本地 tar 滚动备份并完成解压/Git fsck；收尾时宏源将 `backup.sh` 改为 **GitHub 私有仓库推送**，已经保留并改成支持任意克隆路径。旧本地 tar 不再自动更新。仓库隐私属性已通过 GitHub 查询确认。
-
-新增 `docs/REPO_HANDOFF_REQUIREMENT.md` 的要求已落实到根 `AGENTS.md`、`README.md`、当前 `REQUIREMENTS.md` 和可迁移脚本。历史需求原文保留在 archive。后续开发者只需克隆仓库、按 README 安装公开工具链和依赖，获得宏源提供的签名备份密码后即可恢复同一发布身份。
-
-宏源已经上传 `signing-key-backup` Release；本轮核验其加密资产哈希和加密参数，新增 `scripts/restore-signing.sh`，通过交互式密码解密、固定证书检查后恢复到 `.local/signing/`。**4 项虚构签名恢复测试通过**：移机路径重写、证书不匹配拒绝、禁止覆盖、路径穿越/符号链接拒绝。没有读取或猜测宏源的真实备份密码，真实密文解密需由密码持有人执行。签名明文和 API Key 均不进 Git。
-
-版本 `v1.0.0` 私有 Release 承载最终三个 APK、校验文件及精选验证日志；源码、文档、24 张截图和测试脚本保存在 Git。公开签名证书 SHA-256 为 `9dee4eadb1e78caace5da248c96885d4644557519b77d26a5c13703f91efaaac`。
-
-复现命令见 README 和 `scripts/verify.sh`。Android 原生集成测试为 `app/integration_test/android_vault_test.dart`，仅使用独立临时目录、随机 Keystore 别名和虚构数据。没有实施 iOS；Windows/macOS 的正式平台接入留待以后扩展。
-
-## 独立克隆验收
-
-已在全新克隆目录执行完整 `scripts/verify.sh`：92 项 Flutter 测试、4 项签名恢复测试、格式/静态分析、三架构 release 构建、签名及密钥扫描全部通过。没有拷贝原工程 build 或 .dart_tool，只提供 README 中声明的公开工具链，以及本机已有原签名的受保护副本来模拟签名恢复后的状态；真实加密签名备份仍需要宏源输入密码。
-
-对三个克隆构建 APK 与已进行 Android 启动测试的交付 APK 逐个解压比较，**所有文件内容完全一致**，发布证书相同；整体 APK 哈希不同，因此交付仍使用已安装验证过的文件及其对应 SHA256SUMS。证据为 `handoff-clone-verification.log`、`handoff-payload-comparison.log`。
-
-## 最终发布状态
-
-七阶段实现与交付均已完成，`docs/PHASE_1_DONE` 至 `docs/PHASE_7_DONE` 已创建。源码和交接文档已推送 GitHub 私有仓库；[v1.0.0 Release](https://github.com/hongyuancui734-sketch/yixia/releases/tag/v1.0.0) 的三个 APK、SHA256SUMS、验证材料均已上传，逐个核验 GitHub 返回的资产 SHA-256 与本机文件一致。根 `ALL_DONE` 按宏源要求，仅在这些推送完成后创建并同步。
-
-验证汇总：92 项 Flutter 测试、1 项 Android 原生集成、4 项签名恢复测试；真实方舟文字与图片结构化提取通过；release Android 安装启动通过；新克隆构建通过。真实邮箱授权、WebDAV 服务和手机硬件/厂商集成仍按 TODO 完成，不包含在上述通过项目中。
+源码每个检查点提交后运行 `bash backup.sh` 推送至私有仓库。本轮只发布最终 v1.0.1，不发布中间测试版本；新版上传校验成功后删除旧 v1.0.0 Release 和 tag，保留 signing-key-backup。最终发布核验结果在本报告末尾补充。
