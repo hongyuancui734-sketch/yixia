@@ -1,5 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:yixia/domain/bank_data.dart';
 import 'package:yixia/domain/templates.dart';
 import 'package:yixia/domain/vault_item.dart';
 import 'package:yixia/features/template_field.dart';
@@ -89,6 +90,23 @@ void main() {
       ]),
     );
     expect(ethnicities.toSet().length, 56);
+  });
+  test('bank list covers city banks and matches by pinyin', () {
+    expect(banks, contains('龙江银行'));
+    expect(banks, containsAll(['哈尔滨银行', '盛京银行', '吉林银行', '青岛银行']));
+    expect(banks.length, greaterThan(150));
+    expect(banks.toSet().length, banks.length);
+    expect(suggestionMatchesQuery('龙江银行', '龙江'), isTrue);
+    expect(suggestionMatchesQuery('龙江银行', 'longjiang'), isTrue);
+    expect(suggestionMatchesQuery('龙江银行', 'lj'), isTrue);
+    expect(suggestionMatchesQuery('龙江银行', 'gongshang'), isFalse);
+    expect(suggestionMatchesQuery('工商银行', 'gongshang'), isTrue);
+    expect(suggestionMatchesQuery('工商银行', 'gsyh'), isTrue);
+    expect(suggestionMatchesQuery('工商银行', 'gs'), isTrue);
+    expect(suggestionMatchesQuery('朝阳银行', 'chaoyang'), isTrue);
+    expect(suggestionMatchesQuery('汉族', '汉'), isTrue);
+    expect(suggestionMatchesQuery('汉族', 'han'), isFalse);
+    expect(suggestionMatchesQuery('汉族', ''), isTrue);
   });
   test(
     'legacy defaults keep generic identity and optional template serialization',

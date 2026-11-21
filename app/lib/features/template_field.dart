@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../domain/bank_data.dart';
 import '../domain/templates.dart';
 import '../localization.dart';
 import '../design/components.dart';
@@ -89,9 +90,8 @@ class _TemplateFieldState extends State<TemplateField> {
           controller: widget.controller,
           obscureText: secret && !visible,
           keyboardType: actualKeyboard,
-          autocorrect: false,
-          enableSuggestions: false,
-          enableIMEPersonalizedLearning: false,
+          autocorrect: !secret,
+          enableSuggestions: !secret,
           maxLines: secret ? 1 : (spec.type == FieldType.multiline ? 4 : 1),
           inputFormatters: [
             if ([
@@ -144,23 +144,15 @@ class _TemplateFieldState extends State<TemplateField> {
             icon: const Icon(Icons.arrow_drop_down),
             label: Text(copy.templateChooseValue),
             onPressed: () async {
+              final values = spec.suggestions.isNotEmpty
+                  ? spec.suggestions
+                  : spec.options;
               final value = await showModalBottomSheet<String>(
                 context: context,
                 showDragHandle: true,
                 useSafeArea: true,
-                builder: (context) => ListView(
-                  shrinkWrap: true,
-                  children: [
-                    for (final value
-                        in spec.suggestions.isNotEmpty
-                            ? spec.suggestions
-                            : spec.options)
-                      appListTile(
-                        title: Text(value),
-                        onTap: () => Navigator.pop(context, value),
-                      ),
-                  ],
-                ),
+                isScrollControlled: values.length > 12,
+                builder: (context) => _SuggestionSheet(values: values),
               );
               if (value != null && mounted) {
                 widget.controller.text = value;
@@ -169,6 +161,71 @@ class _TemplateFieldState extends State<TemplateField> {
             },
           ),
       ],
+    );
+  }
+}
+
+/// 常用选项选择表：短名单直接列全；长名单（如开户银行）带搜索框，
+/// 筛选支持中文子串，银行另支持全拼与拼音首字母（见 bank_data.dart）。
+class _SuggestionSheet extends StatefulWidget {
+  const _SuggestionSheet({required this.values});
+
+  final List<String> values;
+
+  @override
+  State<_SuggestionSheet> createState() => _SuggestionSheetState();
+}
+
+class _SuggestionSheetState extends State<_SuggestionSheet> {
+  var query = '';
+
+  @override
+  Widget build(BuildContext context) {
+    final searchable = widget.values.length > 12;
+    if (!searchable) {
+      return ListView(
+        shrinkWrap: true,
+        children: [
+          for (final value in widget.values)
+            appListTile(
+              title: Text(value),
+              onTap: () => Navigator.pop(context, value),
+            ),
+        ],
+      );
+    }
+    final filtered = [
+      for (final value in widget.values)
+        if (suggestionMatchesQuery(value, query)) value,
+    ];
+    return SizedBox(
+      height: MediaQuery.of(context).size.height * 0.72,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 4, 16, 8),
+            child: TextField(
+              decoration: InputDecoration(
+                prefixIcon: const Icon(Icons.search),
+                hintText: copy.suggestionSearchHint,
+              ),
+              onChanged: (value) => setState(() => query = value),
+            ),
+          ),
+          Expanded(
+            child: ListView.builder(
+              itemCount: filtered.length,
+              itemBuilder: (context, index) {
+                final value = filtered[index];
+                return appListTile(
+                  title: Text(value),
+                  onTap: () => Navigator.pop(context, value),
+                );
+              },
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

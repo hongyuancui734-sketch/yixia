@@ -2797,116 +2797,6 @@
       "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
     },
     {
-      "literal": "'工商银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'建设银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'农业银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'中国银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'交通银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'邮储银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'招商银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'中信银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'光大银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'华夏银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'民生银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'广发银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'平安银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'兴业银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'浦发银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'浙商银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'渤海银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'恒丰银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'北京银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'上海银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'江苏银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
-      "literal": "'宁波银行'",
-      "count": 1,
-      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
-    },
-    {
       "literal": "'汉族'",
       "count": 2,
       "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
@@ -5132,5 +5022,2182 @@
       "reason": "Credential Manager protocol identifiers, encrypted passkey schema fields or template identifiers; not UI copy"
     }
   ],
-  "app/lib/main.dart": []
+  "app/lib/main.dart": [],
+  "app/lib/domain/bank_data.dart": [
+    {
+      "literal": "'工商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'建设银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'农业银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'中国银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'交通银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'邮储银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'招商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'中信银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'光大银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'华夏银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'民生银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'广发银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'平安银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'兴业银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'浦发银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'浙商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'渤海银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'恒丰银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'北京银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'上海银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'江苏银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'宁波银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'国家开发银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'中国进出口银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'中国农业发展银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'天津银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'河北银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'张家口银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'承德银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'秦皇岛银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'唐山银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'廊坊银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'保定银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'沧州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'衡水银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'邯郸银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'邢台银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'山西银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'大同银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'阳泉银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'长治银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'晋城银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'晋中银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'内蒙古银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'鄂尔多斯银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'乌海银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'蒙商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'辽沈银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'盛京银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'大连银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'鞍山银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'抚顺银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'丹东银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'本溪银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'营口银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'阜新银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'铁岭银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'朝阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'盘锦银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'葫芦岛银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'吉林银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'哈尔滨银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'龙江银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'南京银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'苏州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'杭州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'温州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'绍兴银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'湖州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'嘉兴银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'台州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'金华银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'浙江泰隆商业银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'徽商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'福建海峡银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'泉州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'厦门银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'厦门国际银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'江西银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'九江银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'赣州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'上饶银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'齐鲁银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'青岛银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'齐商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'枣庄银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'东营银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'烟台银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'潍坊银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'济宁银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'泰安银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'威海市商业银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'日照银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'莱商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'临商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'德州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'聊城银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'郑州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'中原银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'开封银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'洛阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'平顶山银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'安阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'鹤壁银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'许昌银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'漯河银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'南阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'商丘银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'信阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'周口银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'驻马店银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'湖北银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'汉口银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'黄石银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'襄阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'宜昌银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'荆州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'孝感银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'长沙银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'湖南银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'衡阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'邵阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'岳阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'常德银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'郴州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'永州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'怀化银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'娄底银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'湘潭银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'益阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'广州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'广东南粤银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'东莞银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'珠海华润银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'广东华兴银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'湛江银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'汕头银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'海南银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'桂林银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'柳州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'广西北部湾银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'重庆银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'重庆三峡银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'成都银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'四川银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'泸州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'德阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'绵阳市商业银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'乐山市商业银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'宜宾市商业银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'南充市商业银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'遂宁银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'雅安银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'达州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'攀枝花银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'凉山银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'贵阳银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'贵州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'富滇银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'曲靖市商业银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'玉溪红塔银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'西藏银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'长安银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'西安银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'兰州银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'青海银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'宁夏银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'石嘴山银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'乌鲁木齐银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'昆仑银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'哈密银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'库尔勒银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'新疆汇和银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'新疆银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'微众银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'网商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'苏宁银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'金城银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'新安银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'亿联银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'蓝海银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'众邦银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'富民银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'振兴银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'华瑞银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'民商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'中关村银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'三湘银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'长城华西银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'客商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'裕民银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'锡商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'上海农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'北京农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'广州农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'深圳农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'重庆农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'天津农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'东莞农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'佛山农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'武汉农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'成都农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'苏州农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'常熟农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'无锡农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'江阴农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'昆山农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'张家港农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'太仓农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'江南农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'紫金农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'青岛农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'珠海农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'中山农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'顺德农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'秦农银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'贵阳农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'海南农商银行'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'gongshangyinhang gsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jiansheyinhang jsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'nongyeyinhang nyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhongguoyinhang zgyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jiaotongyinhang jtyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'youchuyinhang ycyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhaoshangyinhang zsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhongxinyinhang zxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guangdayinhang gdyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'huaxiayinhang hxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'minshengyinhang msyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guangfayinhang gfyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'pinganyinhang payh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xingyeyinhang xyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'pufayinhang pfyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zheshangyinhang zsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'bohaiyinhang bhyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hengfengyinhang hfyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'beijingyinhang bjyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shanghaiyinhang shyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jiangsuyinhang jsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'ningboyinhang nbyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guojiakaifayinhang gjkfyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhongguojinchukouyinhang zgjckyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhongguonongyefazhanyinhang zgnyfzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'tianjinyinhang tjyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hebeiyinhang hbyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhangjiakouyinhang zjkyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'chengdeyinhang cdyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'qinhuangdaoyinhang qhdyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'tangshanyinhang tsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'langfangyinhang lfyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'baodingyinhang bdyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'cangzhouyinhang czyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hengshuiyinhang hsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'handanyinhang hdyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xingtaiyinhang xtyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shanxiyinhang sxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'datongyinhang dtyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yangquanyinhang yqyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhangzhiyinhang zzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jinchengyinhang jcyh'",
+      "count": 2,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jinzhongyinhang jzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'neimengguyinhang nmgyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'eerduosiyinhang eedsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'wuhaiyinhang whyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'mengshangyinhang msyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'liaoshenyinhang lsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shengjingyinhang sjyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'dalianyinhang dlyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'anshanyinhang asyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'fushunyinhang fsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'dandongyinhang ddyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'benxiyinhang bxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yingkouyinhang ykyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'fuxinyinhang fxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'tielingyinhang tlyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'chaoyangyinhang cyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'panjinyinhang pjyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'huludaoyinhang hldyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jilinyinhang jlyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'haerbinyinhang hebyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'longjiangyinhang ljyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'nanjingyinhang njyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'suzhouyinhang szyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hangzhouyinhang hzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'wenzhouyinhang wzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shaoxingyinhang sxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'huzhouyinhang hzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jiaxingyinhang jxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'taizhouyinhang tzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jinhuayinhang jhyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhejiangtailongshangyeyinhang zjtlsyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'huishangyinhang hsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'fujianhaixiayinhang fjhxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'quanzhouyinhang qzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xiamenyinhang xmyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xiamenguojiyinhang xmgjyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jiangxiyinhang jxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jiujiangyinhang jjyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'ganzhouyinhang gzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shangraoyinhang sryh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'qiluyinhang qlyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'qingdaoyinhang qdyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'qishangyinhang qsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zaozhuangyinhang zzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'dongyingyinhang dyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yantaiyinhang ytyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'weifangyinhang wfyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jiningyinhang jnyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'taianyinhang tayh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'weihaishishangyeyinhang whssyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'rizhaoyinhang rzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'laishangyinhang lsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'linshangyinhang lsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'dezhouyinhang dzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'liaochengyinhang lcyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhengzhouyinhang zzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhongyuanyinhang zyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'kaifengyinhang kfyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'luoyangyinhang lyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'pingdingshanyinhang pdsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'anyangyinhang ayyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hebiyinhang hbyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xuchangyinhang xcyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'taheyinhang thyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'nanyangyinhang nyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shangqiuyinhang sqyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xinyangyinhang xyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhoukouyinhang zkyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhumadianyinhang zmdyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hubeiyinhang hbyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hankouyinhang hkyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'huangshiyinhang hsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xiangyangyinhang xyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yichangyinhang ycyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jingzhouyinhang jzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xiaoganyinhang xgyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'changshayinhang csyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hunanyinhang hnyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hengyangyinhang hyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shaoyangyinhang syyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yueyangyinhang yyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'changdeyinhang cdyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'chenzhouyinhang czyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yongzhouyinhang yzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'huaihuayinhang hhyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'loudiyinhang ldyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xiangtanyinhang xtyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yiyangyinhang yyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guangzhouyinhang gzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guangdongnanyueyinhang gdnyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'dongguanyinhang dgyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhuhaihuarunyinhang zhhryh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guangdonghuaxingyinhang gdhxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhanjiangyinhang zjyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shantouyinhang styh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hainanyinhang hnyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guilinyinhang glyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'liuzhouyinhang lzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guangxibeibuwanyinhang gxbbwyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'chongqingyinhang cqyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'chongqingsanxiayinhang cqsxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'chengduyinhang cdyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'sichuanyinhang scyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'luzhouyinhang lzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'deyangyinhang dyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'mianyangshishangyeyinhang myssyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'leshanshishangyeyinhang lsssyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yibinshishangyeyinhang ybssyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'nanchongshishangyeyinhang ncssyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'suiningyinhang snyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yaanyinhang yayh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'dazhouyinhang dzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'panzhihuayinhang pzhyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'liangshanyinhang lsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guiyangyinhang gyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guizhouyinhang gzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'fudianyinhang fdyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'qujingshishangyeyinhang qjssyyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yuxihongtayinhang yxhtyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xizangyinhang xzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'changanyinhang cayh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xianyinhang xayh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'lanzhouyinhang lzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'qinghaiyinhang qhyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'ningxiayinhang nxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shizuishanyinhang szsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'wulumuqiyinhang wlmqyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'kunlunyinhang klyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hamiyinhang hmyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'kuerleyinhang kleyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xinjianghuiheyinhang xjhhyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xinjiangyinhang xjyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'weizhongyinhang wzyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'wangshangyinhang wsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'suningyinhang snyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xinanyinhang xayh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yilianyinhang ylyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'lanhaiyinhang lhyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhongbangyinhang zbyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'fuminyinhang fmyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhenxingyinhang zxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'huaruiyinhang hryh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'minshangyinhang msyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhongguancunyinhang zgcyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'sanxiangyinhang sxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'changchenghuaxiyinhang cchxyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'keshangyinhang ksyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'yuminyinhang ymyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'xishangyinhang xsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shanghainongshangyinhang shnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'beijingnongshangyinhang bjnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guangzhounongshangyinhang gznsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shenzhennongshangyinhang sznsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'chongqingnongshangyinhang cqnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'tianjinnongshangyinhang tjnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'dongguannongshangyinhang dgnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'foshannongshangyinhang fsnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'wuhannongshangyinhang whnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'chengdunongshangyinhang cdnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'suzhounongshangyinhang sznsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'changshunongshangyinhang csnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'wuxinongshangyinhang wxnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jiangyinnongshangyinhang jynsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'kunshannongshangyinhang ksnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhangjiagangnongshangyinhang zjgnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'taicangnongshangyinhang tcnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'jiangnannongshangyinhang jnnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zijinnongshangyinhang zjnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'qingdaonongshangyinhang qdnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhuhainongshangyinhang zhnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'zhongshannongshangyinhang zsnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'shundenongshangyinhang sdnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'qinnongyinhang qnyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'guiyangnongshangyinhang gynsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    },
+    {
+      "literal": "'hainannongshangyinhang hnnsyh'",
+      "count": 1,
+      "reason": "Persisted template field key, contextual alias, finite field value / Mainland suggestion, template identifier, validation pattern or display-format token; prose is in ARB"
+    }
+  ]
 }

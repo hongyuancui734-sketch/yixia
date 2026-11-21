@@ -1800,6 +1800,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get templateChooseValue => '常用选项';
 
   @override
+  String get suggestionSearchHint => '输入名称或拼音搜索';
+
+  @override
   String get autofillReasonAssociated => '已关联此应用';
 
   @override

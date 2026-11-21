@@ -2609,6 +2609,10 @@
   "@templateChooseValue": {
     "description": "半开放字段的常用名单入口"
   },
+  "suggestionSearchHint": "输入名称或拼音搜索",
+  "@suggestionSearchHint": {
+    "description": "features/template_field.dart — suggestionSearchHint"
+  },
   "autofillReasonAssociated": "已关联此应用",
   "autofillReasonWebsite": "同网站",
   "autofillReasonFrequent": "常用",

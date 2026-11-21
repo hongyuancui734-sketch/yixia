@@ -3386,6 +3386,12 @@ abstract class AppLocalizations {
   /// **'常用选项'**
   String get templateChooseValue;
 
+  /// features/template_field.dart — suggestionSearchHint
+  ///
+  /// In zh, this message translates to:
+  /// **'输入名称或拼音搜索'**
+  String get suggestionSearchHint;
+
   /// No description provided for @autofillReasonAssociated.
   ///
   /// In zh, this message translates to:

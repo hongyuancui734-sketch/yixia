@@ -1,4 +1,5 @@
 import '../localization.dart';
+import 'bank_data.dart';
 import 'vault_item.dart';
 
 enum FieldType {
@@ -411,30 +412,8 @@ class ItemTemplate {
   }
 }
 
-const banks = [
-  '工商银行',
-  '建设银行',
-  '农业银行',
-  '中国银行',
-  '交通银行',
-  '邮储银行',
-  '招商银行',
-  '中信银行',
-  '光大银行',
-  '华夏银行',
-  '民生银行',
-  '广发银行',
-  '平安银行',
-  '兴业银行',
-  '浦发银行',
-  '浙商银行',
-  '渤海银行',
-  '恒丰银行',
-  '北京银行',
-  '上海银行',
-  '江苏银行',
-  '宁波银行',
-];
+// 完整名单与拼音检索键在 bank_data.dart（国有/股份制/政策性/城商行/民营/主要农商行）。
+const banks = bankNames;
 const ethnicities = [
   '汉族',
   '蒙古族',

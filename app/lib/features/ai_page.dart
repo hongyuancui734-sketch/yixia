@@ -266,8 +266,7 @@ class _AiPageState extends State<AiPage> with WidgetsBindingObserver {
         minLines: 4,
         maxLines: 9,
         maxLength: 30000,
-        autocorrect: false,
-        enableSuggestions: false,
+        keyboardType: TextInputType.multiline,
         decoration: InputDecoration(
           labelText: copy.aiInputLabel,
           hintText: copy.aiInputHint,
