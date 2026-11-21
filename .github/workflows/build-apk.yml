@@ -1,7 +1,9 @@
-name: build-apk
+name: build-release-apk
 
-# 手动触发的云端构建：本机环境跑不了 Gradle 守护进程，APK 在 GitHub 云端打。
-# 正式签名钥匙不进仓库、不进 CI，这里只出 debug 签名包（可安装、不可覆盖升级正式版）。
+# 正式签名云构建：签名材料只存在于一次性 runner 内。
+# 流程与 scripts/restore-signing.sh 一致：从 Release「signing-key-backup」取加密备份，
+# 先验备份 SHA-256，再用仓库 Secret 解密，最后由 scripts/signing_restore.py 验证书指纹并恢复。
+# 任一校验不过立即停。产物验签（证书指纹须与脚本写死值一致）后发到 v1.0.1 Release，可直接覆盖升级。
 
 on:
   workflow_dispatch:
@@ -26,19 +28,49 @@ jobs:
           channel: stable
           cache: true
 
-      - name: Build debug APK
+      - name: Restore signing from encrypted backup
+        env:
+          GH_TOKEN: ${{ github.token }}
+          YIXIA_SIGNING_ARCHIVE_PASSWORD: ${{ secrets.YIXIA_SIGNING_ARCHIVE_PASSWORD }}
+        run: |
+          set -euo pipefail
+          if [ -z "$YIXIA_SIGNING_ARCHIVE_PASSWORD" ]; then
+            echo "Secret YIXIA_SIGNING_ARCHIVE_PASSWORD is not set; aborting."
+            exit 1
+          fi
+          mkdir -p "$RUNNER_TEMP/signing"
+          gh release download signing-key-backup \
+            --pattern yixia-signing-key.tar.gz.enc --dir "$RUNNER_TEMP/signing"
+          python3 - "$RUNNER_TEMP/signing/yixia-signing-key.tar.gz.enc" <<'PY'
+          import hashlib, pathlib, sys
+          expected = '6a84e96c1c14231da079d0946ac4ba9ddede8a31907233a275193a047e3e8cca'
+          if hashlib.sha256(pathlib.Path(sys.argv[1]).read_bytes()).hexdigest() != expected:
+              raise SystemExit('Encrypted backup hash differs from the reviewed release; aborting.')
+          PY
+          openssl enc -d -aes-256-cbc -pbkdf2 -iter 600000 \
+            -in "$RUNNER_TEMP/signing/yixia-signing-key.tar.gz.enc" \
+            -out "$RUNNER_TEMP/signing/signing.tar.gz" \
+            -pass env:YIXIA_SIGNING_ARCHIVE_PASSWORD
+          python3 scripts/signing_restore.py "$RUNNER_TEMP/signing/signing.tar.gz"
+
+      - name: Build release APK
         working-directory: app
         run: |
           flutter pub get
-          flutter build apk --debug
+          flutter build apk --release
 
-      - name: Publish APK to Release
+      - name: Verify APK signature and publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="apk-1.0.1-11-$(date -u +%Y%m%d-%H%M)"
-          cp app/build/app/outputs/flutter-apk/app-debug.apk "yixia-1.0.1-debug.apk"
-          gh release create "$TAG" "yixia-1.0.1-debug.apk" \
-            --title "忆匣 1.0.1 云构建 APK（debug 签名）" \
-            --notes "GitHub 云端构建的 debug 签名安装包。正式版签名钥匙不在仓库内，此包不能覆盖升级已装的正式版；安装前请先在旧版导出加密备份，再卸载旧版、安装此包并恢复备份。"
-          echo "Release tag: $TAG"
+          set -euo pipefail
+          APK=app/build/app/outputs/flutter-apk/app-release.apk
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          DIGEST=$("$APKSIGNER" verify --print-certs "$APK" | grep -i "SHA-256 digest" | head -1 | sed 's/.*: *//' | tr -d ' :' | tr 'A-F' 'a-f')
+          echo "APK signer certificate SHA-256: $DIGEST"
+          if [ "$DIGEST" != "9dee4eadb1e78caace5da248c96885d4644557519b77d26a5c13703f91efaaac" ]; then
+            echo "APK signing certificate does not match the reviewed release; not publishing."
+            exit 1
+          fi
+          cp "$APK" yixia-1.0.1-release.apk
+          gh release upload v1.0.1 yixia-1.0.1-release.apk --clobber
