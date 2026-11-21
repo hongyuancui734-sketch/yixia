@@ -8,6 +8,7 @@ import 'package:yixia/features/editor.dart';
 import 'package:yixia/features/settings.dart';
 import 'package:yixia/design/theme.dart';
 import 'package:yixia/domain/vault_item.dart';
+import 'package:yixia/services/ai_prompts.dart';
 
 Future<void> launch(
   WidgetTester tester, {
@@ -90,6 +91,8 @@ void main() {
           ),
         ),
       );
+      await tester.tap(find.text('自定义'));
+      await tester.pumpAndSettle();
       await tester.tap(find.text('预览并确认保存'));
       await tester.pumpAndSettle();
       expect(find.text('请填写资料名称'), findsOneWidget);
@@ -106,6 +109,54 @@ void main() {
       await tester.tap(find.text('确认保存'));
       await tester.pumpAndSettle();
       expect(saved?.title, '测试资料');
+    },
+  );
+  testWidgets(
+    'bank template defaults groups and saves digits after confirmation',
+    (tester) async {
+      tester.view.physicalSize = const Size(600, 1800);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      VaultItem? saved;
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildTheme(Brightness.dark),
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: EditorPage(
+                save: (value) => saved = value,
+                back: () {},
+                newId: () => 'fictional-bank',
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('银行卡'));
+      await tester.pumpAndSettle();
+      expect(find.text('借记卡'), findsOneWidget);
+      expect(find.text('更多字段'), findsOneWidget);
+      Finder input(String label) => find.byWidgetPredicate(
+        (widget) =>
+            widget is TextField && widget.decoration?.labelText == label,
+      );
+      await tester.enterText(input('开户银行'), '虚构测试银行');
+      await tester.enterText(input('卡号'), '4111111111111111');
+      expect(
+        tester.widget<TextField>(input('卡号')).controller!.text,
+        '4111 1111 1111 1111',
+      );
+      await tester.ensureVisible(find.text('预览并确认保存'));
+      await tester.tap(find.text('预览并确认保存'));
+      await tester.pumpAndSettle();
+      expect(saved, isNull);
+      await tester.tap(find.text('确认保存'));
+      await tester.pumpAndSettle();
+      expect(saved?.template, 'bank_card');
+      expect(saved?.fields['卡号'], '4111111111111111');
+      expect(saved?.fields['卡种'], '借记卡');
+      expect(tester.takeException(), isNull);
     },
   );
   testWidgets('loading state can return to the intact library', (tester) async {
@@ -125,35 +176,37 @@ void main() {
     expect(find.text('Figma · 设计空间'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
-  testWidgets('model prompts start blank; configurations persist encrypted', (
-    tester,
-  ) async {
-    final fixture = (await tester.runAsync(() => makeTestVault()))!;
-    addTearDown(fixture.dispose);
-    final prefs = ModelPreferences(fixture.controller.repository);
-    expect(prefs.vault!.settings['textConfig'], isNull);
-    tester.view.physicalSize = const Size(800, 2200);
-    tester.view.devicePixelRatio = 1;
-    addTearDown(tester.view.resetPhysicalSize);
-    addTearDown(tester.view.resetDevicePixelRatio);
-    await tester.pumpWidget(
-      MaterialApp(
-        theme: buildTheme(Brightness.dark),
-        home: Scaffold(
-          body: SingleChildScrollView(child: ModelPage(preferences: prefs)),
+  testWidgets(
+    'model prompts are built in without editors; configurations persist encrypted',
+    (tester) async {
+      final fixture = (await tester.runAsync(() => makeTestVault()))!;
+      addTearDown(fixture.dispose);
+      final prefs = ModelPreferences(fixture.controller.repository);
+      expect(prefs.vault!.settings['textConfig'], isNull);
+      tester.view.physicalSize = const Size(800, 2200);
+      tester.view.devicePixelRatio = 1;
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: buildTheme(Brightness.dark),
+          home: Scaffold(
+            body: SingleChildScrollView(child: ModelPage(preferences: prefs)),
+          ),
         ),
-      ),
-    );
-    expect(find.text('图片识别模型'), findsNothing);
-    await tester.tap(find.byType(SwitchListTile));
-    await tester.pumpAndSettle();
-    expect(find.text('图片识别模型'), findsOneWidget);
-    await tester.tap(find.text('加密保存配置'));
-    await tester.pumpAndSettle();
-    expect(prefs.vault!.settings['separateVision'], isTrue);
-    expect(prefs.vault!.settings['textConfig']['prompt'], isEmpty);
-    expect(prefs.vault!.settings['visionConfig']['prompt'], isEmpty);
-  });
+      );
+      expect(find.text('图片识别模型'), findsNothing);
+      await tester.tap(find.byType(SwitchListTile));
+      await tester.pumpAndSettle();
+      expect(find.text('图片识别模型'), findsOneWidget);
+      await tester.tap(find.text('加密保存配置'));
+      await tester.pumpAndSettle();
+      expect(prefs.vault!.settings['separateVision'], isTrue);
+      expect(prefs.vault!.settings['textConfig']['prompt'], AiPrompts.text);
+      expect(prefs.vault!.settings['visionConfig']['prompt'], AiPrompts.vision);
+      expect(find.byType(TextField), findsNWidgets(6));
+    },
+  );
   testWidgets('light theme can be selected', (tester) async {
     await launch(tester, page: 'settings');
     await tester.ensureVisible(find.text('浅色外观'));
@@ -203,6 +256,8 @@ void main() {
   });
   testWidgets('custom field bottom sheet adds a usable input', (tester) async {
     await launch(tester, page: 'new', size: const Size(430, 1400));
+    await tester.tap(find.text('自定义'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('添加自定义字段'));
     await tester.pumpAndSettle();
     await tester.enterText(find.widgetWithText(TextField, '字段名称'), '备用说明');

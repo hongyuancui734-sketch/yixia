@@ -1,3 +1,5 @@
+import '../localization.dart';
+
 import 'dart:async';
 import 'dart:convert';
 
@@ -28,6 +30,14 @@ class MailAccount {
 }
 
 class SecurityMail {
+  String get categoryLabel => switch (category) {
+    '验证码' => copy.mailCategoryCode,
+    '密码重置' => copy.mailCategoryReset,
+    '注册成功' => copy.mailCategoryWelcome,
+    '安全提醒' => copy.mailCategoryNotice,
+    _ => category,
+  };
+
   const SecurityMail({
     required this.id,
     required this.account,
@@ -123,7 +133,7 @@ class MailService {
   final List<ImapClient> _imap = [];
   bool _closed = false;
   Future<List<SecurityMail>> gmail(MailAccount account, String token) async {
-    if (_closed) throw const ServiceFailure('邮箱会话已结束。');
+    if (_closed) throw ServiceFailure(copy.mailErrorSessionEnded);
     final headers = {'Authorization': 'Bearer $token'};
     final profile = await http.request(
       'GET',
@@ -133,7 +143,7 @@ class MailService {
     if (profile.status != 200 ||
         (profile.json()['emailAddress'] as String? ?? '').toLowerCase() !=
             account.email.toLowerCase()) {
-      throw const ServiceFailure('Gmail 授权账号与配置不一致，请重新选择账号。');
+      throw ServiceFailure(copy.mailErrorAccountMismatch);
     }
     final uri = Uri.https(
       'gmail.googleapis.com',
@@ -142,9 +152,7 @@ class MailService {
     );
     final list = await http.request('GET', uri, headers: headers);
     if (list.status != 200) {
-      throw ServiceFailure(
-        'Gmail 读取失败（${list.status}），请重新授权或检查 Gmail API 是否启用。',
-      );
+      throw ServiceFailure(copy.mailErrorGmailRead((list.status).toString()));
     }
     final result = <SecurityMail>[];
     for (final entry in list.json()['messages'] as List? ?? []) {
@@ -194,7 +202,7 @@ class MailService {
         id: id,
         account: account.email,
         sender: values['from'] ?? '',
-        subject: values['subject'] ?? '(无主题)',
+        subject: values['subject'] ?? copy.mailNoSubject,
         received: DateTime.fromMillisecondsSinceEpoch(
           int.parse(message['internalDate'] as String),
           isUtc: true,
@@ -207,7 +215,7 @@ class MailService {
   }
 
   Future<List<SecurityMail>> qq(MailAccount account) async {
-    if (_closed) throw const ServiceFailure('邮箱会话已结束。');
+    if (_closed) throw ServiceFailure(copy.mailErrorSessionEnded);
     final client = ImapClient(isLogEnabled: false);
     _imap.add(client);
     try {
@@ -244,7 +252,7 @@ class MailService {
             id: '${message.uid}',
             account: account.email,
             sender: message.from?.map((v) => v.email).join(', ') ?? '',
-            subject: message.decodeSubject() ?? '(无主题)',
+            subject: message.decodeSubject() ?? copy.mailNoSubject,
             received: received,
             body:
                 message.decodeTextPlainPart() ??
@@ -256,7 +264,7 @@ class MailService {
         return result;
       })().timeout(const Duration(seconds: 60));
     } catch (_) {
-      throw const ServiceFailure('QQ 邮箱连接失败，请检查网络、IMAP 开关和专用授权码。');
+      throw ServiceFailure(copy.mailErrorQqConnection);
     } finally {
       _imap.remove(client);
       try {

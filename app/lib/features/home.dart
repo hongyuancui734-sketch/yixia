@@ -1,3 +1,5 @@
+import '../localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../data/vault_repository.dart';
@@ -13,9 +15,11 @@ class HomePage extends StatefulWidget {
     required this.detail,
     required this.create,
     required this.search,
+    this.aiSearch,
   });
   final VaultRepository vault;
   final ValueChanged<String> open, search;
+  final ValueChanged<String>? aiSearch;
   final ValueChanged<VaultItem> detail;
   final VoidCallback create;
   @override
@@ -33,7 +37,7 @@ class _HomePageState extends State<HomePage> {
   void submit() {
     final q = input.text.trim();
     if (q.isEmpty) {
-      feedback(context, '输入资料名称，或点击下方快捷入口');
+      feedback(context, copy.homeSearchInputRequired);
       return;
     }
     widget.search(q);
@@ -41,139 +45,118 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    final wide = MediaQuery.sizeOf(context).width >= 1150;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Row(
           children: [
-            const Expanded(
+            Expanded(
               child: Align(
                 alignment: Alignment.centerLeft,
-                child: Pill('YOUR PRIVATE SPACE', icon: Icons.blur_on_rounded),
+                child: Pill(copy.homeEyebrow, icon: Icons.blur_on_rounded),
               ),
             ),
           ],
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: Space.xl),
         Text(
-          '把重要的事，\n安心放在这里。',
-          style: Theme.of(context).textTheme.headlineLarge
-              ?.copyWith(fontSize: wide ? 38 : 30, height: 1.5),
+          copy.homeHeading,
+          style: Theme.of(context).textTheme.headlineMedium,
         ),
-        const SizedBox(height: 10),
+        const SizedBox(height: Space.md),
         Text(
-          '少一点记忆负担，多一点从容。',
+          copy.homeSubtitle,
           style: Theme.of(context).textTheme.bodyMedium
               ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
         ),
-        const SizedBox(height: 28),
-        Container(
-          padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              colors: Theme.of(context).brightness == Brightness.dark
-                  ? [const Color(0xFF242D4E), const Color(0xFF18263A)]
-                  : [const Color(0xFFE9E5FF), const Color(0xFFE0F0F6)],
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-            ),
-            borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: Palette.accent.withValues(alpha: .3)),
-          ),
+        const SizedBox(height: Space.xl),
+        Surface(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Wrap(
+              Wrap(
                 alignment: WrapAlignment.spaceBetween,
                 crossAxisAlignment: WrapCrossAlignment.center,
-                spacing: 12,
-                runSpacing: 8,
+                spacing: Space.md,
+                runSpacing: Space.sm,
                 children: [
                   Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      Icon(
-                        Icons.auto_awesome_outlined,
-                        color: Palette.accent,
-                        size: 18,
-                      ),
-                      SizedBox(width: 8),
+                      Icon(Icons.auto_awesome_outlined, size: 18),
+                      SizedBox(width: Space.sm),
                       Flexible(
                         child: Text(
-                          '让忆匣帮你记得',
-                          style: TextStyle(
-                            fontSize: 13,
-                            fontWeight: FontWeight.w600,
-                          ),
+                          copy.homeInputHeading,
+                          style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ),
                     ],
                   ),
-                  Pill('本地搜索'),
+                  Pill(copy.homeLocalSearch),
                 ],
               ),
-              const SizedBox(height: 18),
-              TextField(
+              const SizedBox(height: Space.lg),
+              AppInputs.text(
                 controller: input,
                 onSubmitted: (_) => submit(),
                 decoration: InputDecoration(
-                  hintText: '查找资料，或记住一件事…',
-                  hintStyle: const TextStyle(fontSize: 14),
+                  hintText: copy.homeInputHint,
                   suffixIcon: IconButton(
-                    tooltip: '提交智能输入',
+                    tooltip: copy.homeSubmitInput,
                     onPressed: submit,
-                    icon: const Icon(
-                      Icons.arrow_upward_rounded,
-                      color: Palette.accent,
-                    ),
+                    icon: Icon(Icons.arrow_upward_rounded),
                   ),
                 ),
               ),
-              const SizedBox(height: 13),
+              const SizedBox(height: Space.md),
+              if (widget.aiSearch != null)
+                AppButtons.text(
+                  onPressed: () => widget.aiSearch!(input.text),
+                  child: Text(copy.aiModeSearch),
+                ),
               Text(
-                '输入名称本地查找，或用「记住…」整理新资料',
+                copy.homeInputHelp,
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
           ),
         ),
-        const SizedBox(height: 18),
+        const SizedBox(height: Space.lg),
         LayoutBuilder(
           builder: (context, constraints) {
             // Keep labels readable at the user's chosen text size, allowing
             // fewer columns instead of shrinking or clipping enlarged text.
             final textScale = MediaQuery.textScalerOf(context).scale(13) / 13;
             final columns =
-                ((constraints.maxWidth + 10) / (80 * textScale + 10))
+                ((constraints.maxWidth + Space.md) /
+                        (112 * textScale + Space.md))
                     .floor()
                     .clamp(1, 3);
-            final width = (constraints.maxWidth - (columns - 1) * 10) / columns;
+            final width =
+                (constraints.maxWidth - (columns - 1) * Space.md) / columns;
             return Wrap(
-              spacing: 10,
-              runSpacing: 10,
+              spacing: Space.md,
+              runSpacing: Space.md,
               children: [
-                _Quick(
+                QuickAction(
                   icon: Icons.add_rounded,
-                  label: '快速记录',
-                  hint: '留住重要信息',
-                  color: Palette.accent,
+                  label: copy.homeQuickRecord,
+                  hint: copy.homeQuickRecordHint,
                   width: width,
                   tap: widget.create,
                 ),
-                _Quick(
+                QuickAction(
                   icon: Icons.document_scanner_outlined,
-                  label: '图片识别',
-                  hint: '提取图片信息',
-                  color: const Color(0xFF78BAD5),
+                  label: copy.homeImageRecognition,
+                  hint: copy.homeImageRecognitionHint,
                   width: width,
                   tap: () => widget.open('image'),
                 ),
-                _Quick(
+                QuickAction(
                   icon: Icons.pin_outlined,
-                  label: '验证码',
-                  hint: '集中查看',
-                  color: Palette.mint,
+                  label: copy.homeSecurityCodes,
+                  hint: copy.homeSecurityCodesHint,
                   width: width,
                   tap: () => widget.open('security'),
                 ),
@@ -181,65 +164,42 @@ class _HomePageState extends State<HomePage> {
             );
           },
         ),
+        ActionCard(
+          icon: Icons.auto_awesome_outlined,
+          title: copy.aiModeOrganize,
+          subtitle: copy.aiTaskIntroduction,
+          onTap: () => widget.open('ai-organize'),
+        ),
+        ActionCard(
+          icon: Icons.fact_check_outlined,
+          title: copy.aiModeMaintain,
+          subtitle: copy.aiMaintenanceCount(
+            widget.vault.items
+                .where(
+                  (item) => item.templateSpec.fields.any(
+                    (field) =>
+                        field.required &&
+                        (item.displayFields[field.label] ?? '').trim().isEmpty,
+                  ),
+                )
+                .length,
+          ),
+          onTap: () => widget.open('ai-maintain'),
+        ),
         SectionTitle(
-          '待你确认',
-          action: '查看全部  →',
+          copy.homePendingHeading,
+          action: copy.homeViewAll,
           onTap: () => widget.open('tasks'),
         ),
-        Material(
-          color: Colors.transparent,
-          child: InkWell(
-            borderRadius: BorderRadius.circular(18),
-            onTap: () => widget.open('tasks'),
-            child: Surface(
-              padding: const EdgeInsets.all(16),
-              child: Row(
-                children: [
-                  Container(
-                    padding: const EdgeInsets.all(11),
-                    decoration: BoxDecoration(
-                      color: Palette.accent.withValues(alpha: .12),
-                      borderRadius: BorderRadius.circular(12),
-                    ),
-                    child: const Icon(
-                      Icons.auto_awesome_outlined,
-                      size: 22,
-                      color: Palette.accent,
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        const Text(
-                          '查看待处理事项',
-                          style: TextStyle(
-                            fontWeight: FontWeight.w600,
-                            fontSize: 13,
-                          ),
-                        ),
-                        const SizedBox(height: 3),
-                        Text(
-                          '在验证码中心读取并检查安全邮件',
-                          style: Theme.of(context).textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
-                  ),
-                  const Icon(
-                    Icons.chevron_right_rounded,
-                    color: Palette.muted,
-                    size: 20,
-                  ),
-                ],
-              ),
-            ),
-          ),
+        ActionCard(
+          icon: Icons.auto_awesome_outlined,
+          title: copy.homeTasksTitle,
+          subtitle: copy.homeTasksHint,
+          onTap: () => widget.open('tasks'),
         ),
         SectionTitle(
-          '最近使用',
-          action: '打开资料库  →',
+          copy.homeRecentHeading,
+          action: copy.homeOpenLibrary,
           onTap: () => widget.open('library'),
         ),
         ...widget.vault.items
@@ -248,65 +208,13 @@ class _HomePageState extends State<HomePage> {
         if (widget.vault.items.isEmpty)
           StatePanel(
             icon: Icons.inventory_2_outlined,
-            title: '从第一份资料开始',
-            message: '这里没有预置数据。手动记录后即可离线查找。',
-            action: '记录第一份资料',
+            title: copy.homeEmptyTitle,
+            message: copy.homeEmptyMessage,
+            action: copy.homeCreateFirstItem,
             onAction: widget.create,
           ),
         const PrivacyNotice(),
       ],
     );
   }
-}
-
-class _Quick extends StatelessWidget {
-  const _Quick({
-    required this.icon,
-    required this.label,
-    required this.hint,
-    required this.color,
-    required this.width,
-    required this.tap,
-  });
-  final IconData icon;
-  final String label, hint;
-  final Color color;
-  final double width;
-  final VoidCallback tap;
-  @override
-  Widget build(BuildContext context) => SizedBox(
-    width: width,
-    child: Material(
-      color: Theme.of(context).colorScheme.surface,
-      borderRadius: BorderRadius.circular(18),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: tap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(vertical: 18, horizontal: 10),
-          child: Column(
-            children: [
-              Icon(icon, size: 25, color: color),
-              const SizedBox(height: 11),
-              Text(
-                label,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 13,
-                  fontWeight: FontWeight.w600,
-                ),
-              ),
-              const SizedBox(height: 4),
-              Text(
-                hint,
-                textAlign: TextAlign.center,
-                style: Theme.of(context).textTheme.bodySmall
-                    ?.copyWith(fontSize: 9),
-              ),
-            ],
-          ),
-        ),
-      ),
-    ),
-  );
 }

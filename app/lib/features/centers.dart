@@ -1,3 +1,5 @@
+import '../localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../data/vault_repository.dart';
@@ -25,12 +27,12 @@ class HistoryPage extends StatelessWidget {
           children: [
             IconButton(
               onPressed: back,
-              tooltip: '返回详情',
+              tooltip: copy.centersBackDetail,
               icon: const Icon(Icons.arrow_back_rounded),
             ),
             Expanded(
               child: Text(
-                '修改历史与恢复',
+                copy.centersTitle,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
@@ -41,7 +43,7 @@ class HistoryPage extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const Pill('当前版本', color: Palette.mint),
+              Pill(copy.centersCurrentVersion, color: Palette.mint),
               const SizedBox(height: 12),
               Text(
                 current.title,
@@ -49,18 +51,21 @@ class HistoryPage extends StatelessWidget {
               ),
               const SizedBox(height: 8),
               Text(
-                'v${current.revision} · ${current.fields.length} 个字段',
+                copy.historyVersionFields(
+                  (current.revision).toString(),
+                  (current.fields.length).toString(),
+                ),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
             ],
           ),
         ),
-        const SectionTitle('历史版本'),
+        SectionTitle(copy.centersVersionsSection),
         if (versions.isEmpty)
-          const StatePanel(
+          StatePanel(
             icon: Icons.history_rounded,
-            title: '还没有历史版本',
-            message: '编辑并确认保存后，旧版本会加密保存在此设备。',
+            title: copy.centersEmptyTitle,
+            message: copy.centersEmptyMessage,
           ),
         ...versions.map(
           (v) => Padding(
@@ -70,12 +75,12 @@ class HistoryPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'v${v.revision} · ${v.title}',
+                    copy.historyVersionTitle(v.revision.toString(), v.title),
                     style: Theme.of(context).textTheme.titleMedium,
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '对比：${_difference(current, v)}',
+                    copy.centersDifferenceSummary((_difference(current, v)).toString()),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   const SizedBox(height: 12),
@@ -86,26 +91,26 @@ class HistoryPage extends StatelessWidget {
                           _VersionComparison(current: current, previous: v),
                     ),
                     icon: const Icon(Icons.compare_arrows_rounded),
-                    label: const Text('查看字段对比'),
+                    label: Text(copy.centersCompareFields),
                   ),
                   OutlinedButton(
                     onPressed: () async {
                       if (await confirmAction(
                             context,
-                            title: '恢复到 v${v.revision}？',
-                            message: '将生成新的当前版本，并保留恢复前的版本。恢复后会作为当前资料用于查找。',
-                            action: '确认恢复',
+                            title: copy.centersRestoreTitle((v.revision).toString()),
+                            message: copy.centersRestoreDisclosure,
+                            action: copy.centersConfirmRestore,
                           ) &&
                           context.mounted) {
                         if (runVaultAction(
                           context,
                           () => vault.restore(id, v),
                         )) {
-                          feedback(context, '历史版本已恢复并加密保存');
+                          feedback(context, copy.centersRestored);
                         }
                       }
                     },
-                    child: const Text('确认恢复此版本'),
+                    child: Text(copy.centersRestoreVersion),
                   ),
                 ],
               ),
@@ -117,16 +122,16 @@ class HistoryPage extends StatelessWidget {
             onPressed: () async {
               if (await confirmAction(
                     context,
-                    title: '永久清除历史？',
-                    message: '删除后无法从此资料库恢复历史；当前资料保持不变。',
-                    action: '清除历史',
+                    title: copy.centersClearTitle,
+                    message: copy.centersClearDisclosure,
+                    action: copy.centersClearAction,
                     destructive: true,
                   ) &&
                   context.mounted) {
                 runVaultAction(context, () => vault.clearHistory(id));
               }
             },
-            child: const Text('永久删除历史'),
+            child: Text(copy.centersClearHistory),
           ),
         const PrivacyNotice(),
       ],
@@ -135,13 +140,15 @@ class HistoryPage extends StatelessWidget {
 
   String _difference(VaultItem a, VaultItem b) {
     final labels = {
-      if (a.title != b.title) '名称',
-      if (a.kind != b.kind) '类型',
-      if (a.tags.join() != b.tags.join()) '标签',
+      if (a.title != b.title) copy.centersNameChanged,
+      if (a.kind != b.kind) copy.centersKindChanged,
+      if (a.tags.join() != b.tags.join()) copy.centersTagsChanged,
       for (final k in {...a.fields.keys, ...b.fields.keys})
         if (a.fields[k] != b.fields[k]) k,
     };
-    return labels.isEmpty ? '内容相同' : '${labels.join('、')} 有变化（敏感原值隐藏）';
+    return labels.isEmpty
+        ? copy.centersIdentical
+        : copy.historyChanges((labels.join('、')).toString());
   }
 }
 
@@ -158,19 +165,21 @@ class _VersionComparisonState extends State<_VersionComparison> {
   Widget build(BuildContext context) {
     final a = widget.previous, b = widget.current;
     final before = {
-      '名称': a.title,
-      '类型': a.kind.label,
-      '标签': a.tags.join('，'),
+      copy.centersNameChanged: a.title,
+      copy.centersKindChanged: a.kind.label,
+      copy.centersTagsChanged: a.tags.join('，'),
       ...a.fields,
     };
     final after = {
-      '名称': b.title,
-      '类型': b.kind.label,
-      '标签': b.tags.join('，'),
+      copy.centersNameChanged: b.title,
+      copy.centersKindChanged: b.kind.label,
+      copy.centersTagsChanged: b.tags.join('，'),
       ...b.fields,
     };
     return AlertDialog(
-      title: Text('v${a.revision} → v${b.revision}'),
+      title: Text(
+        copy.historyCompareTitle(a.revision.toString(), b.revision.toString()),
+      ),
       content: SizedBox(
         width: 440,
         child: SingleChildScrollView(
@@ -179,23 +188,37 @@ class _VersionComparisonState extends State<_VersionComparison> {
             children: [
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: const Text('显示敏感字段'),
+                title: Text(copy.centersRevealSensitive),
                 value: reveal,
                 onChanged: (value) => setState(() => reveal = value),
               ),
               for (final label in {...before.keys, ...after.keys}) ...[
                 const Divider(),
                 Text(
-                  '$label${before[label] != after[label] ? ' · 已变化' : ''}',
+                  copy.centersFieldChange(
+                    (label).toString(),
+                    (before[label] != after[label] ? copy.centersChangedIndicator : '')
+                        .toString(),
+                  ),
                   style: Theme.of(context).textTheme.titleSmall,
                 ),
                 const SizedBox(height: 6),
                 SelectableText(
-                  '历史：${!reveal && (a.isSensitive(label) || b.isSensitive(label)) ? '••••••' : before[label] ?? '（无此字段）'}',
+                  copy.centersBeforeValue(
+                    (!reveal && (a.isSensitive(label) || b.isSensitive(label))
+                            ? '••••••'
+                            : before[label] ?? copy.centersMissingBefore)
+                        .toString(),
+                  ),
                 ),
                 const SizedBox(height: 6),
                 SelectableText(
-                  '当前：${!reveal && (a.isSensitive(label) || b.isSensitive(label)) ? '••••••' : after[label] ?? '（无此字段）'}',
+                  copy.centersAfterValue(
+                    (!reveal && (a.isSensitive(label) || b.isSensitive(label))
+                            ? '••••••'
+                            : after[label] ?? copy.centersMissingBefore)
+                        .toString(),
+                  ),
                 ),
               ],
             ],
@@ -205,7 +228,7 @@ class _VersionComparisonState extends State<_VersionComparison> {
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(context),
-          child: const Text('关闭对比'),
+          child: Text(copy.centersCloseCompare),
         ),
       ],
     );

@@ -1,3 +1,5 @@
+import '../localization.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart';
 
@@ -6,6 +8,15 @@ import '../design/components.dart';
 import '../design/theme.dart';
 import '../domain/vault_item.dart';
 
+enum LibrarySort { recent, title, oldest }
+
+class LibraryViewState {
+  String query = '';
+  ItemKind? kind;
+  bool favorites = false;
+  LibrarySort sort = LibrarySort.recent;
+}
+
 class LibraryPage extends StatefulWidget {
   const LibraryPage({
     super.key,
@@ -13,24 +24,36 @@ class LibraryPage extends StatefulWidget {
     required this.detail,
     required this.create,
     this.initialQuery = '',
+    this.viewState,
+    this.aiSearch,
+    this.openTrash,
   });
   final VaultRepository vault;
   final ValueChanged<VaultItem> detail;
   final VoidCallback create;
+  final VoidCallback? openTrash;
   final String initialQuery;
+  final LibraryViewState? viewState;
+  final ValueChanged<String>? aiSearch;
   @override
   State<LibraryPage> createState() => _LibraryPageState();
 }
 
 class _LibraryPageState extends State<LibraryPage> {
   late final TextEditingController query;
-  ItemKind? kind;
-  bool favorites = false;
+  late final view = widget.viewState ?? LibraryViewState();
+  ItemKind? get kind => view.kind;
+  set kind(ItemKind? value) => view.kind = value;
+  bool get favorites => view.favorites;
+  set favorites(bool value) => view.favorites = value;
   String state = 'ready';
   @override
   void initState() {
     super.initState();
-    query = TextEditingController(text: widget.initialQuery);
+    query = TextEditingController(
+      text: widget.viewState?.query ?? widget.initialQuery,
+    );
+    query.addListener(() => view.query = query.text);
   }
 
   @override
@@ -46,91 +69,96 @@ class _LibraryPageState extends State<LibraryPage> {
       kind: kind,
       favorites: favorites,
     );
+    result.sort(
+      (a, b) => switch (view.sort) {
+        LibrarySort.title => a.title.compareTo(b.title),
+        LibrarySort.oldest => a.updated.compareTo(b.updated),
+        LibrarySort.recent => b.updated.compareTo(a.updated),
+      },
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          children: [
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    '私人资料库',
-                    style: Theme.of(context).textTheme.headlineMedium,
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    '妥善收纳，每一份重要。',
-                    style: Theme.of(context).textTheme.bodySmall,
-                  ),
-                ],
+        PageHeading(
+          copy.libraryTitle,
+          subtitle: copy.librarySubtitle,
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (widget.openTrash != null)
+                IconButton(
+                  tooltip: copy.trashTitle,
+                  onPressed: widget.openTrash,
+                  icon: const Icon(Icons.delete_outline),
+                ),
+              IconButton(
+                tooltip: copy.libraryCreateTooltip,
+                onPressed: widget.create,
+                icon: const Icon(Icons.add_rounded),
               ),
-            ),
-            IconButton(
-              tooltip: '新建资料',
-              onPressed: widget.create,
-              style: IconButton.styleFrom(
-                backgroundColor: Palette.accent.withValues(alpha: .15),
-                foregroundColor: Palette.accent,
-              ),
-              icon: const Icon(Icons.add_rounded),
-            ),
-          ],
+            ],
+          ),
         ),
-        const SizedBox(height: 24),
+        const SizedBox(height: Space.xl),
         Surface(
           child: Row(
             children: [
-              const Icon(
+              Icon(
                 Icons.inventory_2_outlined,
-                color: Palette.accent,
+                color: Theme.of(context).colorScheme.primary,
                 size: 30,
               ),
-              const SizedBox(width: 16),
+              const SizedBox(width: Space.lg),
               Expanded(
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      '${widget.vault.items.length.toString().padLeft(2, '0')}  份资料',
+                      copy.libraryItemCount(
+                        (widget.vault.items.length).toString(),
+                      ),
                       style: Theme.of(context).textTheme.titleLarge,
                     ),
                     Text(
-                      '仅保存在此设备',
+                      copy.libraryLocalOnly,
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],
                 ),
               ),
-              const Pill('已加密'),
+              Pill(copy.libraryEncrypted),
             ],
           ),
         ),
-        const SizedBox(height: 22),
-        TextField(
+        const SizedBox(height: Space.xl),
+        AppInputs.text(
           controller: query,
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             prefixIcon: const Icon(Icons.search_rounded, size: 21),
-            hintText: '搜索名称、账号或标签',
-            hintStyle: const TextStyle(fontSize: 13),
+            hintText: copy.librarySearchHint,
+            hintStyle: Theme.of(context).textTheme.bodySmall,
             suffixIcon: query.text.isEmpty
                 ? null
                 : IconButton(
-                    tooltip: '清除搜索',
+                    tooltip: copy.libraryClearSearch,
                     onPressed: () => setState(query.clear),
                     icon: const Icon(Icons.close_rounded),
                   ),
           ),
         ),
-        const SizedBox(height: 18),
+        if (widget.aiSearch != null)
+          AppButtons.text(
+            onPressed: () => widget.aiSearch!(query.text),
+            child: Text(copy.aiModeSearch),
+          ),
+        const SizedBox(height: Space.lg),
         SingleChildScrollView(
           scrollDirection: Axis.horizontal,
           child: Row(
             children: [
               _chip(
-                '全部资料',
+                copy.libraryAllItems,
                 kind == null && !favorites,
                 () => setState(() {
                   kind = null;
@@ -138,7 +166,7 @@ class _LibraryPageState extends State<LibraryPage> {
                 }),
               ),
               _chip(
-                '星标',
+                copy.libraryFavorites,
                 favorites,
                 () => setState(() {
                   favorites = !favorites;
@@ -157,50 +185,76 @@ class _LibraryPageState extends State<LibraryPage> {
           ),
         ),
         SectionTitle(
-          '资料  /  ${result.length.toString().padLeft(2, '0')}',
-          action: '最近更新',
-          onTap: () => feedback(context, '按最近修改顺序展示'),
+          copy.libraryResultCount((result.length).toString()),
+          action: switch (view.sort) {
+            LibrarySort.recent => copy.librarySortRecent,
+            LibrarySort.title => copy.librarySortTitle,
+            LibrarySort.oldest => copy.librarySortOldest,
+          },
+          onTap: () async {
+            final value = await showDialog<LibrarySort>(
+              context: context,
+              builder: (ctx) => SimpleDialog(
+                title: Text(copy.librarySortLabel),
+                children: [
+                  for (final sort in LibrarySort.values)
+                    SimpleDialogOption(
+                      onPressed: () => Navigator.pop(ctx, sort),
+                      child: Text(switch (sort) {
+                        LibrarySort.recent => copy.librarySortRecent,
+                        LibrarySort.title => copy.librarySortTitle,
+                        LibrarySort.oldest => copy.librarySortOldest,
+                      }),
+                    ),
+                ],
+              ),
+            );
+            if (value != null && mounted) setState(() => view.sort = value);
+          },
         ),
         if (state == 'loading')
-          const StatePanel(
+          StatePanel(
             icon: Icons.hourglass_empty,
-            title: '正在读取资料',
-            message: '演示加载状态 · 可在下方切换',
+            title: copy.libraryLoadingTitle,
+            message: copy.libraryLoadingMessage,
             loading: true,
           )
         else if (state == 'error')
           StatePanel(
             icon: Icons.cloud_off_outlined,
-            title: '暂时无法读取资料',
-            message: '界面预览状态，已保存的加密资料不受影响。',
-            action: '重新加载',
+            title: copy.libraryErrorTitle,
+            message: copy.libraryErrorMessage,
+            action: copy.libraryReload,
             onAction: () => setState(() => state = 'ready'),
           )
         else if (state == 'empty' || result.isEmpty)
           StatePanel(
             icon: Icons.folder_open_outlined,
-            title: '还没有找到资料',
-            message: '试试其他关键词，或记录一份新资料。',
-            action: '新建资料',
+            title: copy.libraryEmptyTitle,
+            message: copy.libraryEmptyMessage,
+            action: copy.libraryCreateTooltip,
             onAction: widget.create,
           )
         else
           ...result.map((e) => ItemTile(e, onTap: () => widget.detail(e))),
-        const SizedBox(height: 18),
+        const SizedBox(height: Space.lg),
         if (!kReleaseMode)
           ExpansionTile(
             tilePadding: EdgeInsets.zero,
-            title: Text('界面状态预览', style: Theme.of(context).textTheme.bodySmall),
+            title: Text(
+              copy.libraryPreviewTitle,
+              style: Theme.of(context).textTheme.bodySmall,
+            ),
             children: [
               Wrap(
-                spacing: 8,
-                runSpacing: 8,
+                spacing: Space.sm,
+                runSpacing: Space.sm,
                 children: [
                   for (final entry in {
-                    'ready': '正常',
-                    'loading': '加载',
-                    'empty': '空状态',
-                    'error': '错误',
+                    'ready': copy.libraryReadyState,
+                    'loading': copy.libraryLoadingState,
+                    'empty': copy.libraryEmptyState,
+                    'error': copy.libraryErrorState,
                   }.entries)
                     ChoiceChip(
                       label: Text(entry.value),
@@ -217,9 +271,9 @@ class _LibraryPageState extends State<LibraryPage> {
   }
 
   Widget _chip(String title, bool selected, VoidCallback tap) => Padding(
-    padding: const EdgeInsets.only(right: 8),
+    padding: const EdgeInsets.only(right: Space.sm),
     child: ChoiceChip(
-      label: Text(title, style: const TextStyle(fontSize: 12)),
+      label: Text(title, style: Theme.of(context).textTheme.bodySmall),
       selected: selected,
       onSelected: (_) => tap(),
       showCheckmark: false,

@@ -6,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:yixia/application/vault_controller.dart';
 import 'package:yixia/vault_application.dart';
 import 'package:yixia/platform/platform_bridge.dart';
+import 'package:yixia/platform/credential_bridge.dart';
 
 import 'support/test_vault.dart';
 
@@ -24,10 +25,57 @@ Future<TestVault> mountVault(
     VaultApplication(controller: fixture.controller, initialPage: page),
   );
   await tester.pumpAndSettle();
+  if (page == 'new') {
+    await tester.tap(find.text('网站/应用账号'));
+    await tester.pumpAndSettle();
+  }
   return fixture;
 }
 
 void main() {
+  setUp(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(CredentialBridge.channel, (_) async => null);
+  });
+  tearDown(() {
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(CredentialBridge.channel, null);
+  });
+  testWidgets(
+    'CM request waits for unlock and opens its confirmation instead of share picker',
+    (tester) async {
+      var reads = 0;
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(CredentialBridge.channel, (call) async {
+            if (call.method != 'pending') return null;
+            reads++;
+            return {
+              'mode': 'create',
+              'options': [
+                {
+                  'id': 'FICTIONAL-cm',
+                  'type': 'public-key',
+                  'rpId': 'fictional.example',
+                  'username': 'FICTIONAL-user',
+                  'credentialIds': <String>[],
+                },
+              ],
+            };
+          });
+      final fixture = (await tester.runAsync(() => makeTestVault()))!;
+      addTearDown(fixture.dispose);
+      fixture.controller.lock();
+      await tester.pumpWidget(VaultApplication(controller: fixture.controller));
+      await tester.pumpAndSettle();
+      expect(reads, 0);
+      await tester.runAsync(() => fixture.controller.unlock(testPassword));
+      await tester.pumpAndSettle();
+      expect(reads, 1);
+      expect(find.text('创建通行密钥'), findsNWidgets(2));
+      await tester.pumpWidget(const SizedBox());
+    },
+  );
+
   testWidgets(
     'password setup requires matching password and recovery acknowledgment',
     (tester) async {
@@ -148,6 +196,50 @@ void main() {
     },
   );
 
+  testWidgets('cold pending survives lock and is acknowledged after unlock', (
+    tester,
+  ) async {
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    Map<String, Object>? pending = {
+      'handoffId': 'cold',
+      'type': 'capture',
+      'username': 'FICTIONAL-COLD',
+      'password': 'DEMO-ONLY',
+      'package': 'invalid.fixture',
+    };
+    var reads = 0;
+    messenger.setMockMethodCallHandler(PlatformBridge.channel, (call) async {
+      if (call.method == 'consumePending') {
+        reads++;
+        return pending;
+      }
+      if (call.method == 'acknowledgePending') {
+        if ((call.arguments as Map)['handoffId'] == pending?['handoffId']) {
+          pending = null;
+        }
+        return pending != null;
+      }
+      return null;
+    });
+    addTearDown(
+      () => messenger.setMockMethodCallHandler(PlatformBridge.channel, null),
+    );
+    final fixture = (await tester.runAsync(() => makeTestVault()))!;
+    addTearDown(fixture.dispose);
+    fixture.controller.lock();
+    await tester.pumpWidget(VaultApplication(controller: fixture.controller));
+    await tester.pumpAndSettle();
+    expect(reads, 0);
+    expect(pending, isNotNull);
+    await tester.runAsync(() => fixture.controller.unlock(testPassword));
+    await tester.pumpAndSettle();
+    expect(find.text('FICTIONAL-COLD'), findsOneWidget);
+    expect(pending, isNull);
+    expect(fixture.controller.repository!.search('FICTIONAL-COLD'), isEmpty);
+    await tester.pumpWidget(const SizedBox());
+  });
+
   testWidgets('external handoffs arrive in the existing unlocked session', (
     tester,
   ) async {
@@ -157,9 +249,13 @@ void main() {
     var authorizationCalls = 0;
     messenger.setMockMethodCallHandler(PlatformBridge.channel, (call) async {
       if (call.method == 'consumePending') {
-        final value = pending;
-        pending = null;
-        return value;
+        return pending;
+      }
+      if (call.method == 'acknowledgePending') {
+        if ((call.arguments as Map)['handoffId'] == pending?['handoffId']) {
+          pending = null;
+        }
+        return pending != null;
       }
       if (call.method == 'gmailAuthorize') {
         authorizationCalls++;
@@ -175,14 +271,22 @@ void main() {
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
-    pending = {'type': 'text', 'text': 'FICTIONAL-SHARE-ONE'};
+    pending = {
+      'handoffId': 'hot-one',
+      'type': 'text',
+      'text': 'FICTIONAL-SHARE-ONE',
+    };
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
     tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
     await tester.pumpAndSettle();
-    expect(find.text('FICTIONAL-SHARE-ONE'), findsOneWidget);
-    // A second intent while already resumed must refresh the same assistant route.
-    pending = {'type': 'text', 'text': 'FICTIONAL-SHARE-TWO'};
+    expect(find.text('FICTIONAL-SHARE-ONE'), findsNWidgets(2));
+    // A second intent waits until the current editable draft is closed.
+    pending = {
+      'handoffId': 'hot-two',
+      'type': 'text',
+      'text': 'FICTIONAL-SHARE-TWO',
+    };
     await messenger.handlePlatformMessage(
       PlatformBridge.channel.name,
       const StandardMethodCodec().encodeMethodCall(
@@ -191,11 +295,19 @@ void main() {
       (_) {},
     );
     await tester.pumpAndSettle();
-    expect(find.text('FICTIONAL-SHARE-TWO'), findsOneWidget);
-    expect(find.text('FICTIONAL-SHARE-ONE'), findsNothing);
+    expect(find.text('FICTIONAL-SHARE-TWO'), findsNothing);
+    expect(find.text('FICTIONAL-SHARE-ONE'), findsNWidgets(2));
+    expect(pending?['handoffId'], 'hot-two');
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    expect(find.text('FICTIONAL-SHARE-TWO'), findsNWidgets(2));
+    expect(pending, isNull);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
     expect(fixture.controller.repository, same(repository));
     expect(find.text('模型、密钥与提示词设置'), findsNothing);
     pending = {
+      'handoffId': 'hot-image',
       'type': 'image',
       'mime': 'image/png',
       'bytes': base64Decode(
@@ -211,8 +323,10 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(find.byType(Image), findsOneWidget);
-    expect(find.text('FICTIONAL-SHARE-TWO'), findsOneWidget);
+    expect(find.text('FICTIONAL-SHARE-TWO'), findsNothing);
     expect(fixture.controller.repository, same(repository));
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
     repository!.updateSettings({
       'mailAccounts': [
         {
@@ -230,7 +344,7 @@ void main() {
     // OAuth can return while the mail page is already mounted. Recreate that
     // page to obtain the newly authorized token, without locking the vault.
     for (var i = 1; i <= 2; i++) {
-      pending = {'type': 'gmail'};
+      pending = {'handoffId': 'gmail-$i', 'type': 'gmail'};
       await messenger.handlePlatformMessage(
         PlatformBridge.channel.name,
         const StandardMethodCodec().encodeMethodCall(
@@ -244,6 +358,63 @@ void main() {
     }
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'new intent during acknowledgement is drained without losing the notification',
+    (tester) async {
+      final messenger =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      Map<String, Object>? pending;
+      messenger.setMockMethodCallHandler(PlatformBridge.channel, (call) async {
+        if (call.method == 'consumePending') return pending;
+        if (call.method == 'acknowledgePending') {
+          if ((call.arguments as Map)['handoffId'] == 'first') {
+            pending = {
+              'handoffId': 'second',
+              'type': 'capture',
+              'username': 'FICTIONAL-RACE-TWO',
+            };
+            await messenger.handlePlatformMessage(
+              PlatformBridge.channel.name,
+              const StandardMethodCodec().encodeMethodCall(
+                const MethodCall('pendingAvailable'),
+              ),
+              (_) {},
+            );
+            // The reply was computed before the next intent arrived.
+            return false;
+          }
+          pending = null;
+          return false;
+        }
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(PlatformBridge.channel, null),
+      );
+      await mountVault(tester);
+      pending = {
+        'handoffId': 'first',
+        'type': 'capture',
+        'username': 'FICTIONAL-RACE-ONE',
+      };
+      await messenger.handlePlatformMessage(
+        PlatformBridge.channel.name,
+        const StandardMethodCodec().encodeMethodCall(
+          const MethodCall('pendingAvailable'),
+        ),
+        (_) {},
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('FICTIONAL-RACE-ONE'), findsOneWidget);
+      expect(find.text('FICTIONAL-RACE-TWO'), findsNothing);
+      expect(pending?['handoffId'], 'second');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('FICTIONAL-RACE-TWO'), findsOneWidget);
+      expect(pending, isNull);
+    },
+  );
 
   testWidgets('manual lock discards unsaved editor inputs', (tester) async {
     final fixture = await mountVault(tester, page: 'new');

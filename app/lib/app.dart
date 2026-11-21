@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 
 import 'data/vault_repository.dart';
@@ -5,8 +7,11 @@ import 'application/vault_controller.dart';
 import 'design/components.dart';
 import 'design/theme.dart';
 import 'domain/vault_item.dart';
+import 'domain/templates.dart';
+import 'domain/draft_mapping.dart';
 import 'features/home.dart';
 import 'features/library.dart';
+import 'features/trash_page.dart';
 import 'features/detail.dart';
 import 'features/editor.dart';
 import 'features/settings.dart';
@@ -15,7 +20,14 @@ import 'features/ai_page.dart';
 import 'features/mail_page.dart';
 import 'features/backup_page.dart';
 import 'features/autofill_page.dart';
+import 'features/credential_page.dart';
+import 'platform/credential_bridge.dart';
+import 'features/autofill_confirmation.dart';
+import 'domain/autofill.dart';
 import 'platform/platform_bridge.dart';
+import 'localization.dart';
+import 'services/ai_service.dart';
+import 'services/ai_workspace.dart';
 
 import 'dart:typed_data';
 
@@ -32,9 +44,18 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
   late final ModelPreferences preferences;
   VaultItem? draft;
   String aiText = '';
+  AiTask aiTask = AiTask.extract;
+  AiWorkspaceResult? aiResult;
+  bool aiBusy = false;
+  VaultItem? aiSource;
+  bool editorDirty = false, confirmingLeave = false, incomingBusy = false;
+  final navigator = GlobalKey<NavigatorState>();
+  final libraryView = LibraryViewState();
+  final offsets = <String, double>{};
+  String aiDay = '';
   int aiInputRevision = 0;
   int mailAuthorizationRevision = 0;
-  bool receivingPending = false;
+  bool receivingPending = false, pendingAgain = false;
   Uint8List? incomingImage, incomingBackup;
   String imageMime = 'image/jpeg';
   Map<String, dynamic> fillTarget = {};
@@ -44,12 +65,12 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
   String itemId = '', query = '';
   bool light = false;
   final List<String> stack = [];
-  static const nav = [
-    ('home', '首页', Icons.grid_view_rounded),
-    ('library', '私人资料库', Icons.folder_outlined),
-    ('assistant', 'AI 智能助手', Icons.auto_awesome_outlined),
-    ('security', '验证码中心', Icons.shield_outlined),
-    ('settings', '设置', Icons.tune_rounded),
+  static final nav = [
+    ('home', copy.appNavHome, Icons.grid_view_rounded),
+    ('library', copy.appNavLibrary, Icons.folder_outlined),
+    ('assistant', copy.appNavAssistant, Icons.auto_awesome_outlined),
+    ('security', copy.appNavSecurity, Icons.shield_outlined),
+    ('settings', copy.appNavSettings, Icons.tune_rounded),
   ];
   @override
   void initState() {
@@ -60,6 +81,10 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
     });
     vault = widget.controller.repository!;
     preferences = ModelPreferences(vault);
+    final service = AiService();
+    final workspace = AiWorkspace(vault, service)..prepare();
+    aiDay = workspace.day;
+    service.close();
     WidgetsBinding.instance.addPostFrameCallback((_) => receivePending());
     itemId = vault.items.firstOrNull?.id ?? '';
     light = vault.settings['light'] as bool? ?? false;
@@ -78,6 +103,7 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
       'history',
       'backup',
       'autofill',
+      'trash',
     ];
     final start = widget.initialPage ?? 'home';
     page = allowed.contains(start) ? start : 'home';
@@ -86,58 +112,132 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
   }
 
   Future<void> receivePending() async {
-    widget.controller.checkDeadline();
-    if (!mounted ||
-        receivingPending ||
-        widget.controller.status != VaultStatus.unlocked ||
-        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
+    if (receivingPending) {
+      pendingAgain = true;
       return;
     }
     receivingPending = true;
-    final Map<String, dynamic>? pending;
     try {
-      pending = await PlatformBridge.pending();
+      do {
+        pendingAgain = false;
+        await processPending();
+      } while (mounted && pendingAgain);
     } finally {
       receivingPending = false;
     }
+  }
+
+  Future<void> processPending() async {
+    widget.controller.checkDeadline();
+    if (!mounted ||
+        widget.controller.status != VaultStatus.unlocked ||
+        (WidgetsBinding.instance.lifecycleState != null &&
+            WidgetsBinding.instance.lifecycleState !=
+                AppLifecycleState.resumed)) {
+      return;
+    }
+    Map<String, dynamic>? credential;
+    try {
+      credential = await CredentialBridge.pending();
+    } catch (_) {
+      if (mounted && widget.controller.status == VaultStatus.unlocked) {
+        await showDialog<void>(
+          context: navigator.currentState!.overlay!.context,
+          barrierDismissible: false,
+          builder: (ctx) => AlertDialog(
+            title: Text(copy.credentialFailed),
+            actions: [
+              AppButtons.text(
+                onPressed: CredentialBridge.cancel,
+                child: Text(copy.commonCancel),
+              ),
+            ],
+          ),
+        );
+      }
+      return;
+    }
+    if (!mounted || widget.controller.status != VaultStatus.unlocked) return;
+    if (credential != null) {
+      await navigator.currentState!.push<void>(
+        MaterialPageRoute(
+          builder: (_) => CredentialPage(vault: vault, request: credential!),
+        ),
+      );
+      return;
+    }
+    final pending = await PlatformBridge.pending();
     if (pending == null) return;
     if (!mounted || widget.controller.status != VaultStatus.unlocked) {
       final bytes = pending['bytes'];
       if (bytes is Uint8List) bytes.fillRange(0, bytes.length, 0);
       return;
     }
+    if (pending['type'] == 'autofillConfirmation') {
+      // Consume before presenting: dismissing, locking or navigating away must
+      // not cause this question to appear a second time.
+      final more = await PlatformBridge.acknowledgePending(pending);
+      pendingAgain = pendingAgain || more;
+      if (!mounted || widget.controller.status != VaultStatus.unlocked) return;
+      final links = (pending['links'] as List? ?? [])
+          .map(
+            (value) => AutofillAssociation.fromJson(
+              Map<String, dynamic>.from(value as Map),
+            ),
+          )
+          .map(
+            (link) => AutofillAssociation(
+              packageAppId: link.packageAppId,
+              domain: registrableDomain(link.domain),
+              role: link.role,
+              itemId: link.itemId,
+              fieldKey: link.fieldKey,
+            ),
+          )
+          .toList();
+      if (links.isNotEmpty) {
+        await confirmReturnedAutofill(
+          navigator.currentState!.overlay!.context,
+          vault,
+          AutofillLoginAttempt(links),
+        );
+      }
+      return;
+    }
+    if (['new', 'edit'].contains(page) ||
+        (['assistant', 'image'].contains(page) &&
+            !(pending['type'] == 'image' &&
+                pending['requested'] == true &&
+                !aiBusy) &&
+            (aiBusy ||
+                aiText.trim().isNotEmpty ||
+                aiResult != null ||
+                aiSource != null ||
+                incomingImage != null))) {
+      final bytes = pending['bytes'];
+      if (bytes is Uint8List) bytes.fillRange(0, bytes.length, 0);
+      setState(() => handoffMessage = copy.handoffWaiting);
+      return;
+    }
     if (pending['type'] == 'text') {
-      aiInputRevision++;
-      aiText = pending['text'] as String? ?? '';
-      open('assistant');
+      await receiveDraft(pending);
     } else if (pending['type'] == 'image') {
       aiInputRevision++;
       incomingImage = pending['bytes'] as Uint8List?;
       imageMime = pending['mime'] as String? ?? 'image/jpeg';
-      open('image', keepImage: true);
+      aiResult = null;
+      open('image', keepImage: true, keepDraft: pending['requested'] == true);
     } else if (pending['type'] == 'autofill') {
       fillTarget = pending;
       open('autofill');
     } else if (pending['type'] == 'capture') {
-      review(
-        VaultItem(
-          id: vault.newId(),
-          title: (pending['domain'] as String? ?? '') != ''
-              ? pending['domain'] as String
-              : pending['package'] as String,
-          kind: ItemKind.account,
-          fields: {
-            '账号': pending['username'] as String,
-            '密码': pending['password'] as String,
-            '网站': pending['domain'] as String,
-            '应用包名': pending['package'] as String,
-          },
-        ),
-      );
+      handoffMessage = copy.autofillNewLogin;
+      await receiveDraft(pending);
     } else if (pending['type'] == 'error') {
       final message = pending['text'] as String?;
       setState(() => handoffMessage = message);
     } else if (pending['type'] == 'backup') {
+      incomingBackup?.fillRange(0, incomingBackup!.length, 0);
       incomingBackup = pending['bytes'] as Uint8List?;
       open('backup');
     } else if (pending['type'] == 'gmail') {
@@ -149,6 +249,60 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
     } else if (pending['type'] == 'shortcut') {
       open(pending['page'] as String? ?? 'home');
     }
+    if (mounted && widget.controller.status == VaultStatus.unlocked) {
+      final hasMore = await PlatformBridge.acknowledgePending(pending);
+      pendingAgain = pendingAgain || hasMore;
+    }
+  }
+
+  Future<void> receiveDraft(Map<String, dynamic> source) async {
+    var item = buildIncomingDraft(source, vault.newId());
+    if (incomingNeedsAi(source, item)) {
+      final service = AiService();
+      final config = AiConfig.fromJson(
+        Map<String, dynamic>.from(vault.settings['textConfig'] as Map? ?? {}),
+      );
+      setState(() {
+        incomingBusy = true;
+        handoffMessage = copy.aiExtracting;
+      });
+      try {
+        final workspace = AiWorkspace(vault, service)..prepare();
+        final extracted = await service.extract(config, jsonEncode(source));
+        if (!mounted || widget.controller.status != VaultStatus.unlocked) {
+          return;
+        }
+        workspace.record('incoming');
+        item = mergeAiDraft(
+          item,
+          extracted.item(item.id),
+          raw: source['text'] as String? ?? '',
+        );
+        handoffMessage = copy.aiReviewNotice;
+      } catch (_) {
+        if (!mounted || widget.controller.status != VaultStatus.unlocked) {
+          return;
+        }
+        handoffMessage = copy.aiUnavailableKeptDraft;
+      } finally {
+        service.close();
+        if (mounted) setState(() => incomingBusy = false);
+      }
+    }
+    if (mounted && widget.controller.status == VaultStatus.unlocked) {
+      review(item);
+    }
+  }
+
+  void startAi(AiTask task, {String text = '', VaultItem? source}) {
+    aiTask = task;
+    aiResult = null;
+    aiSource = source;
+    aiText = text;
+    if (source != null && ['new', 'edit'].contains(page)) draft = source;
+    editorDirty = false;
+    aiInputRevision++;
+    open('assistant', keepDraft: true);
   }
 
   @override
@@ -157,8 +311,20 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
   }
 
   void review(VaultItem item) {
-    draft = item;
-    open('new', keepDraft: true);
+    final template = item.template == null
+        ? Templates.infer(item.kind, item.fields)
+        : item.templateSpec;
+    draft = item.copy(
+      template: template.id,
+      fields: template.canonicalFields(item.fields),
+    );
+    editorDirty = false;
+    if (vault.items.any((value) => value.id == item.id)) {
+      itemId = item.id;
+      open('edit', keepDraft: true);
+    } else {
+      open('new', keepDraft: true);
+    }
   }
 
   void refresh() {
@@ -175,32 +341,105 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
     preferences.removeListener(refresh);
     preferences.dispose();
     incomingImage?.fillRange(0, incomingImage!.length, 0);
+    incomingBackup?.fillRange(0, incomingBackup!.length, 0);
     scroll.dispose();
     super.dispose();
   }
 
-  void open(String value, {bool keepDraft = false, bool keepImage = false}) {
-    if (value == 'new' && !keepDraft) draft = null;
+  Future<bool> mayLeave() async {
+    if (incomingBusy || confirmingLeave) return false;
+    if (!editorDirty || !['new', 'edit'].contains(page)) return true;
+    final context = navigator.currentState?.overlay?.context;
+    if (context == null) return false;
+    confirmingLeave = true;
+    try {
+      final accepted = await confirmAction(
+        context,
+        title: copy.editorLeaveTitle,
+        message: copy.editorLeaveMessage,
+        action: copy.editorLeaveAction,
+      );
+      if (!mounted) return false;
+      if (accepted) editorDirty = false;
+      return accepted;
+    } finally {
+      confirmingLeave = false;
+    }
+  }
+
+  void restoreScroll(String target) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && scroll.hasClients && page == target) {
+        scroll.jumpTo(
+          (offsets[target] ?? 0).clamp(0, scroll.position.maxScrollExtent),
+        );
+      }
+    });
+  }
+
+  void open(
+    String value, {
+    bool keepDraft = false,
+    bool keepImage = false,
+  }) async {
+    if (value == 'ai-organize' || value == 'ai-maintain') {
+      if (!await mayLeave()) return;
+      startAi(value == 'ai-organize' ? AiTask.organize : AiTask.maintain);
+      return;
+    }
+    if (!await mayLeave() || !mounted) return;
+    if (scroll.hasClients) offsets[page] = scroll.offset;
+    if (['new', 'edit'].contains(value) && !keepDraft) draft = null;
+    if (['assistant', 'image'].contains(value) && !keepDraft) {
+      aiTask = AiTask.extract;
+      aiSource = null;
+      aiResult = null;
+      aiInputRevision++;
+    }
     if (!keepImage && page != value && ['assistant', 'image'].contains(page)) {
       incomingImage = null;
     }
-    if (nav.any((n) => n.$1 == value)) {
+    if (nav.any((n) => n.$1 == value) && !keepDraft) {
       stack.clear();
     } else if (value != page) {
       stack.add(page);
     }
-    setState(() => page = value);
-    if (scroll.hasClients) {
-      scroll.jumpTo(0);
+    if (value == 'assistant' || value == 'image' || value == 'models') {
+      final service = AiService();
+      final workspace = AiWorkspace(vault, service)..prepare();
+      if (aiDay != workspace.day) {
+        aiText = '';
+        aiResult = null;
+        aiDay = workspace.day;
+        aiInputRevision++;
+      }
+      service.close();
+    }
+    setState(() {
+      page = value;
+      aiBusy = false;
+      editorDirty = false;
+    });
+    restoreScroll(value);
+    if (!['new', 'edit'].contains(value)) {
+      WidgetsBinding.instance.addPostFrameCallback((_) => receivePending());
     }
   }
 
-  void back() {
+  void back() async {
+    if (!await mayLeave() || !mounted) return;
+    if (scroll.hasClients) offsets[page] = scroll.offset;
     final target = stack.isEmpty ? 'home' : stack.removeLast();
-    setState(() => page = target);
-    if (scroll.hasClients) {
-      scroll.jumpTo(0);
+    if (['assistant', 'image'].contains(page) && target != page) {
+      incomingImage = null;
     }
+    setState(() {
+      page = target;
+      aiBusy = false;
+      editorDirty = ['new', 'edit'].contains(target) && draft != null;
+    });
+    restoreScroll(target);
+    if (!['new', 'edit'].contains(target)) receivePending();
   }
 
   void showDetail(VaultItem item) {
@@ -218,7 +457,11 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
       : page;
   @override
   Widget build(BuildContext context) => MaterialApp(
-    title: '忆匣 · 私人信息保险箱',
+    locale: AppLocalization.locale,
+    localizationsDelegates: AppLocalization.localizationsDelegates,
+    supportedLocales: AppLocalization.supportedLocales,
+    navigatorKey: navigator,
+    title: copy.appTitle,
     debugShowCheckedModeBanner: false,
     theme: buildTheme(Brightness.light),
     darkTheme: buildTheme(Brightness.dark),
@@ -248,8 +491,8 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
                             child: SingleChildScrollView(
                               controller: scroll,
                               padding: EdgeInsets.symmetric(
-                                horizontal: desktop ? 36 : 22,
-                                vertical: desktop ? 28 : 20,
+                                horizontal: Space.page,
+                                vertical: Space.xl,
                               ),
                               child: Center(
                                 child: ConstrainedBox(
@@ -273,7 +516,12 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
                                               ),
                                               child: Text(handoffMessage!),
                                             ),
-                                          _page(context),
+                                          if (incomingBusy)
+                                            const LinearProgressIndicator(),
+                                          AbsorbPointer(
+                                            absorbing: incomingBusy,
+                                            child: _page(context),
+                                          ),
                                         ],
                                       ),
                                     ),
@@ -306,11 +554,11 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
                             (n) => NavigationDestination(
                               icon: Icon(n.$3, size: 22),
                               label: n.$1 == 'library'
-                                  ? '资料库'
+                                  ? copy.appShortLibrary
                                   : n.$1 == 'assistant'
-                                  ? '助手'
+                                  ? copy.appShortAssistant
                                   : n.$1 == 'security'
-                                  ? '验证码'
+                                  ? copy.appShortSecurity
                                   : n.$2,
                             ),
                           )
@@ -328,52 +576,82 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
       open: open,
       detail: showDetail,
       create: () => open('new'),
+      aiSearch: (text) => startAi(AiTask.search, text: text),
       search: (q) {
-        if (q.startsWith('记住') || q.contains('整理')) {
-          aiText = q;
-          open('assistant');
-          return;
-        }
         query = q;
+        libraryView.query = q;
         open('library');
       },
     ),
+    'trash' => TrashPage(vault: vault),
     'library' => LibraryPage(
       vault: vault,
       detail: showDetail,
       create: () => open('new'),
       initialQuery: query,
+      viewState: libraryView,
+      openTrash: () => open('trash'),
+      aiSearch: (text) => startAi(AiTask.search, text: text),
     ),
     'detail' => DetailPage(
       vault: vault,
       id: itemId,
       edit: () => open('edit'),
-      back: () => open('library'),
+      back: back,
+      assist: () => startAi(AiTask.maintain, source: vault.byId(itemId)),
       history: () => open('history'),
+      createRelated: (duplicate) => review(
+        relatedDraft(vault.byId(itemId), vault.newId(), duplicate: duplicate),
+      ),
     ),
     'new' || 'edit' => EditorPage(
-      item: page == 'edit' ? vault.byId(itemId) : draft,
+      key: ValueKey('$page:${page == 'edit' ? itemId : draft?.id}'),
+      generatorSettings: Map<String, dynamic>.from(
+        vault.settings['passwordGenerator'] as Map? ?? const {},
+      ),
+      rememberGenerator: (value) =>
+          vault.updateSettings({'passwordGenerator': value}),
+      isDraft: page == 'new',
+      item: page == 'edit'
+          ? (draft?.id == itemId ? draft : vault.byId(itemId))
+          : draft,
+      onDirty: () => editorDirty = true,
+      assist: (source) => startAi(
+        AiTask.extract,
+        source: source,
+        text: jsonEncode(source.toJson()),
+      ),
       newId: vault.newId,
-      back: back,
+      back: () {
+        editorDirty = false;
+        back();
+      },
       save: (item) {
         if (!runVaultAction(context, () => vault.save(item))) return;
+        editorDirty = false;
         stack.clear();
         page = 'library';
         showDetail(vault.byId(item.id));
         draft = null;
-        feedback(context, '资料已加密保存');
+        feedback(context, copy.appSaved);
       },
     ),
-    'history' => HistoryPage(
-      vault: vault,
-      id: itemId,
-      back: () => open('detail'),
-    ),
+    'history' => HistoryPage(vault: vault, id: itemId, back: back),
     'assistant' || 'image' => AiPage(
       key: ValueKey(aiInputRevision),
       vault: vault,
-      review: review,
+      review: (item) {
+        handoffMessage = copy.aiReviewNotice;
+        review(item);
+      },
       initialText: aiText,
+      initialTask: aiTask,
+      initialResult: aiResult,
+      resultsChanged: (value) => aiResult = value,
+      taskChanged: (value) => aiTask = value,
+      busyChanged: (value) => aiBusy = value,
+      sourceDraft: aiSource,
+      selectItem: showDetail,
       rememberText: (value) => aiText = value,
       imageMode: page == 'image',
       image: incomingImage,
@@ -384,12 +662,22 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
       vault: vault,
       open: open,
       review: review,
+      search: (text) {
+        libraryView.query = text;
+        query = text;
+        open('library');
+      },
     ),
     'mail' => MailPage(vault: vault),
     'tasks' => SecurityPage(
       vault: vault,
       open: open,
       review: review,
+      search: (text) {
+        libraryView.query = text;
+        query = text;
+        open('library');
+      },
       tasksOnly: true,
     ),
     'autofill' => AutofillPage(vault: vault, target: fillTarget),
@@ -412,7 +700,7 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
   };
   Widget _topbar(BuildContext context, bool desktop) => Container(
     height: 68,
-    padding: EdgeInsets.symmetric(horizontal: desktop ? 36 : 22),
+    padding: EdgeInsets.symmetric(horizontal: Space.page),
     decoration: BoxDecoration(
       border: Border(
         bottom: BorderSide(
@@ -426,23 +714,27 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
         if (!desktop) ...[
           const _BrandIcon(size: 32),
           const SizedBox(width: 9),
-          Text('忆匣', style: Theme.of(context).textTheme.titleLarge),
+          Text(copy.appName, style: Theme.of(context).textTheme.titleLarge),
         ],
         if (desktop)
           Text(
-            '个人空间  /  ${nav.where((n) => n.$1 == active).firstOrNull?.$2 ?? '首页'}',
+            copy.appSpaceBreadcrumb(
+              (nav.where((n) => n.$1 == active).firstOrNull?.$2 ??
+                      copy.appNavHome)
+                  .toString(),
+            ),
             style: Theme.of(context).textTheme.bodySmall,
           ),
         const Spacer(),
-        const Pill(
-          '已加密',
+        Pill(
+          copy.appEncrypted,
           color: Palette.mint,
           icon: Icons.lock_outline_rounded,
         ),
         if (desktop || MediaQuery.sizeOf(context).width >= 360) ...[
           const SizedBox(width: 12),
           IconButton(
-            tooltip: '立即锁定',
+            tooltip: copy.appLockNow,
             onPressed: widget.controller.lock,
             icon: const Icon(Icons.lock_outline_rounded, size: 20),
           ),
@@ -470,9 +762,12 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('忆匣', style: Theme.of(context).textTheme.titleLarge),
-                  const Text(
-                    'Y I X I A',
+                  Text(
+                    copy.appName,
+                    style: Theme.of(context).textTheme.titleLarge,
+                  ),
+                  Text(
+                    copy.appRomanizedBrand,
                     style: TextStyle(
                       fontSize: 9,
                       color: Palette.muted,
@@ -487,13 +782,16 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
         const SizedBox(height: 44),
         Padding(
           padding: const EdgeInsets.only(left: 14, bottom: 14),
-          child: Text('我的空间', style: Theme.of(context).textTheme.bodySmall),
+          child: Text(
+            copy.appMySpace,
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
         ),
         ...nav.take(4).map((n) => _navTile(context, n.$1, n.$2, n.$3)),
         const SizedBox(height: 24),
         const Divider(),
         const SizedBox(height: 14),
-        _navTile(context, 'tasks', '待处理事项', Icons.fact_check_outlined),
+        _navTile(context, 'tasks', copy.appTasks, Icons.fact_check_outlined),
         const Spacer(),
         Surface(
           padding: const EdgeInsets.all(14),
@@ -506,13 +804,13 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
                 color: Palette.mint,
               ),
               const SizedBox(height: 10),
-              const Text(
-                '隐私，从边界开始',
+              Text(
+                copy.appPrivacyHeading,
                 style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600),
               ),
               const SizedBox(height: 6),
               Text(
-                '本地加密保存\n闲置超时自动锁定',
+                copy.appPrivacySummary,
                 style: Theme.of(context).textTheme.bodySmall
                     ?.copyWith(fontSize: 10),
               ),
@@ -520,11 +818,16 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
           ),
         ),
         const SizedBox(height: 18),
-        _navTile(context, 'settings', '安全与同步', Icons.tune_rounded),
+        _navTile(
+          context,
+          'settings',
+          copy.appSecuritySettings,
+          Icons.tune_rounded,
+        ),
         const SizedBox(height: 8),
         Center(
           child: Text(
-            '忆匣  1.0.1  ·  LOCAL VAULT',
+            copy.appVersion,
             style: Theme.of(context).textTheme.bodySmall?.copyWith(fontSize: 9),
           ),
         ),
@@ -582,12 +885,12 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
     child: _RailColumn(
       children: [
         const SizedBox(height: 13),
-        const Row(
+        Row(
           children: [
             Icon(Icons.bubble_chart_outlined, size: 18, color: Palette.accent),
             SizedBox(width: 9),
             Text(
-              '空间概览',
+              copy.appOverview,
               style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
             ),
           ],
@@ -597,7 +900,10 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('收好生活的每一面', style: Theme.of(context).textTheme.titleMedium),
+              Text(
+                copy.appOverviewSubtitle,
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
               const SizedBox(height: 18),
               for (final kind in ItemKind.values)
                 Padding(
@@ -626,24 +932,25 @@ class _YixiaAppState extends State<YixiaApp> with WidgetsBindingObserver {
           ),
         ),
         const SizedBox(height: 28),
-        const Text(
-          '使用小贴士',
+        Text(
+          copy.appTipsHeading,
           style: TextStyle(fontSize: 13, fontWeight: FontWeight.w600),
         ),
         const SizedBox(height: 12),
-        Text(
-          '给资料加上标签，下次寻找时会更轻松。\n\n每一次修改与恢复，都需要经过你的确认。',
-          style: Theme.of(context).textTheme.bodySmall,
-        ),
+        Text(copy.appTips, style: Theme.of(context).textTheme.bodySmall),
         const Spacer(),
         const Divider(),
         const SizedBox(height: 18),
-        const Pill('离线可用', color: Palette.mint, icon: Icons.laptop_outlined),
+        Pill(
+          copy.appOfflineAvailable,
+          color: Palette.mint,
+          icon: Icons.laptop_outlined,
+        ),
         const SizedBox(height: 12),
         Text(
           vault.settings['syncConfig'] == null
-              ? '本地加密已启用\n可在设置中连接同步'
-              : '本地加密已启用\nWebDAV 手动同步已配置',
+              ? copy.appSyncUnconfigured
+              : copy.appSyncConfigured,
           style: Theme.of(context).textTheme.bodySmall,
         ),
       ],
@@ -692,3 +999,9 @@ class _RailColumn extends StatelessWidget {
     ),
   );
 }
+
+/// Pure mapping; no database write until the user confirms in the editor.
+VaultItem buildAutofillSuggestionDraft(
+  Map<String, dynamic> source,
+  String id,
+) => buildIncomingDraft(source, id);

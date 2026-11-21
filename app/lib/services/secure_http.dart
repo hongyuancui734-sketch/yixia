@@ -1,3 +1,5 @@
+import '../localization.dart';
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -19,7 +21,7 @@ class HttpResult {
     try {
       return jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
     } catch (_) {
-      throw const ServiceFailure('服务返回的内容格式不正确。');
+      throw ServiceFailure(copy.networkInvalidContent);
     }
   }
 }
@@ -37,7 +39,7 @@ class SecureHttp {
         uri.host.isEmpty ||
         uri.userInfo.isNotEmpty ||
         uri.hasFragment) {
-      throw const ServiceFailure('请输入不含用户名、密码或片段的 HTTPS 地址。');
+      throw ServiceFailure(copy.networkInvalidEndpoint);
     }
     return uri;
   }
@@ -50,7 +52,7 @@ class SecureHttp {
     int maxBytes = 4 * 1024 * 1024,
   }) async {
     endpoint(uri.toString());
-    if (_closed) throw const ServiceFailure('会话已结束，请重新操作。');
+    if (_closed) throw ServiceFailure(copy.networkSessionEnded);
     try {
       return await (() async {
         final request = await _client.openUrl(method, uri);
@@ -59,12 +61,12 @@ class SecureHttp {
         if (body != null) request.add(body);
         final response = await request.close();
         if (response.contentLength > maxBytes) {
-          throw const ServiceFailure('响应过大，已停止读取。');
+          throw ServiceFailure(copy.networkResponseTooLarge);
         }
         final builder = BytesBuilder(copy: false);
         await for (final chunk in response) {
           if (builder.length + chunk.length > maxBytes) {
-            throw const ServiceFailure('响应过大，已停止读取。');
+            throw ServiceFailure(copy.networkResponseTooLarge);
           }
           builder.add(chunk);
         }
@@ -78,9 +80,9 @@ class SecureHttp {
       rethrow;
     } on TimeoutException {
       close();
-      throw const ServiceFailure('连接超时，请检查网络后重试。');
+      throw ServiceFailure(copy.networkTimeout);
     } catch (_) {
-      throw const ServiceFailure('网络连接失败，请检查地址、网络或授权。');
+      throw ServiceFailure(copy.networkConnectionFailed);
     }
   }
 

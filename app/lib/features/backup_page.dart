@@ -1,9 +1,12 @@
+import '../localization.dart';
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 
 import '../data/vault_repository.dart';
 import '../design/components.dart';
+import '../utils/time_format.dart';
 import '../platform/platform_bridge.dart';
 import '../services/backup_service.dart';
 import '../services/sync_service.dart';
@@ -56,7 +59,7 @@ class _BackupPageState extends State<BackupPage> {
     } on ServiceFailure catch (e) {
       if (mounted) setState(() => status = e.message);
     } catch (_) {
-      if (mounted) setState(() => status = '操作未完成，请检查密码长度、网络和解锁状态。');
+      if (mounted) setState(() => status = copy.backupOperationFailed);
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -67,7 +70,7 @@ class _BackupPageState extends State<BackupPage> {
     final encrypted = await backup.encrypt(snapshot, password.text);
     if (!mounted) return;
     await PlatformBridge.exportFile(encrypted);
-    if (mounted) setState(() => status = '请在系统文件选择器中选择保存位置。');
+    if (mounted) setState(() => status = copy.backupChooseExportLocation);
   }
 
   Future<void> restore() async {
@@ -84,23 +87,26 @@ class _BackupPageState extends State<BackupPage> {
     );
     if (!await confirmAction(
       context,
-      title: '导入预览',
-      message:
-          '${plan.summary}\n冲突保留副本。${restoreSettings ? '同时导入模型与邮箱配置。' : '保留本机配置。'}',
-      action: '确认导入',
+      title: copy.backupImportPreview,
+      message: copy.backupImportDisclosure(
+        (plan.summary).toString(),
+        (restoreSettings ? copy.backupImportSettings : copy.backupKeepLocalSettings)
+            .toString(),
+      ),
+      action: copy.backupConfirmImport,
     )) {
       return;
     }
     if (!mounted) return;
     widget.vault.applySnapshot(plan.snapshot, expectedGeneration: generation);
-    setState(() => status = '导入完成。${plan.summary}');
+    setState(() => status = copy.backupImportCompleted((plan.summary).toString()));
   }
 
   void saveSync() {
     try {
       SecureHttp.endpoint(url.text);
       if (syncPassword.text.runes.length < 12) {
-        throw const ServiceFailure('同步加密口令至少 12 个字符。');
+        throw ServiceFailure(copy.backupSyncPasswordTooShort);
       }
       widget.vault.updateSettings({
         'syncConfig': {
@@ -110,7 +116,7 @@ class _BackupPageState extends State<BackupPage> {
           'passphrase': syncPassword.text,
         },
       });
-      feedback(context, '同步配置已加密保存');
+      feedback(context, copy.backupSyncConfigSaved);
     } on ServiceFailure catch (e) {
       feedback(context, e.message);
     }
@@ -122,7 +128,7 @@ class _BackupPageState extends State<BackupPage> {
         credential = token.text,
         secret = syncPassword.text;
     if (secret.runes.length < 12) {
-      throw const ServiceFailure('请填写至少 12 字符的同步加密口令。');
+      throw ServiceFailure(copy.backupSyncPasswordRequired);
     }
     final generation = widget.vault.generation;
     final local = widget.vault.snapshot(credentials: false);
@@ -133,10 +139,12 @@ class _BackupPageState extends State<BackupPage> {
         : mergeSnapshots(widget.vault.crypto, local, remote.snapshot!);
     if (!await confirmAction(
       context,
-      title: remote.snapshot == null ? '创建远端加密副本？' : '同步预览',
-      message:
-          '${plan.summary}\n远端：${SecureHttp.endpoint(address).host}\n服务器仅接收加密文件；AI Key、邮箱授权码和本机设置不随同步迁移。',
-      action: '确认同步',
+      title: remote.snapshot == null ? copy.backupCreateRemoteTitle : copy.backupSyncPreview,
+      message: copy.backupSyncDisclosure(
+        (plan.summary).toString(),
+        (SecureHttp.endpoint(address).host).toString(),
+      ),
+      action: copy.backupConfirmSync,
     )) {
       return;
     }
@@ -150,7 +158,7 @@ class _BackupPageState extends State<BackupPage> {
     );
     if (!mounted) return;
     if (widget.vault.generation != generation) {
-      throw const ServiceFailure('预览后资料发生变化，请重新同步。');
+      throw ServiceFailure(copy.backupPreviewChanged);
     }
     await sync.push(address, username, credential, bytes, remote.etag);
     if (!mounted) return;
@@ -158,23 +166,30 @@ class _BackupPageState extends State<BackupPage> {
     widget.vault.updateSettings({
       'lastSync': DateTime.now().toUtc().toIso8601String(),
     });
-    setState(() => status = '同步成功。${plan.summary}');
+    setState(() => status = copy.backupSyncCompleted((plan.summary).toString()));
   }
 
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text('加密备份与同步', style: Theme.of(context).textTheme.headlineMedium),
+      Text(
+        copy.backupTitle,
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
       const SizedBox(height: 10),
-      const Text('换设备时先创建新保险箱，再导入备份。备份口令独立于主密码，丢失后无法解密。'),
-      const SectionTitle('离线备份'),
+      Text(copy.backupIntroduction),
+      SectionTitle(copy.backupOfflineSection),
       TextField(
         controller: password,
         obscureText: true,
         autocorrect: false,
         enableSuggestions: false,
-        decoration: const InputDecoration(labelText: '备份口令 / 恢复码（至少 12 字符）'),
+        decoration: InputDecoration(
+          labelText: copy.backupPasswordLabel,
+          helperText: copy.backupPasswordHelp,
+          helperMaxLines: 3,
+        ),
       ),
       TextButton.icon(
         onPressed: busy
@@ -185,25 +200,26 @@ class _BackupPageState extends State<BackupPage> {
                 await showDialog<void>(
                   context: context,
                   builder: (ctx) => AlertDialog(
-                    title: const Text('离线保管这份恢复码'),
+                    title: Text(copy.backupRecoveryCodeTitle),
                     content: SelectableText(
-                      '$code\n\n此码只解密使用它导出的备份。请抄写或保存到独立安全位置，不要仅放在本保险箱中。',
+                      copy.backupRecoveryCodeDisclosure((code).toString()),
                     ),
                     actions: [
                       TextButton(
                         onPressed: () => Navigator.pop(ctx),
-                        child: const Text('已妥善保管'),
+                        child: Text(copy.backupRecoveryCodeAcknowledged),
                       ),
                     ],
                   ),
                 );
               },
         icon: const Icon(Icons.password),
-        label: const Text('生成随机恢复码'),
+        label: Text(copy.backupGenerateRecoveryCode),
       ),
       CheckboxListTile(
         contentPadding: EdgeInsets.zero,
-        title: const Text('备份包含模型和邮箱凭据'),
+        title: Text(copy.backupIncludeCredentials),
+        subtitle: Text(copy.backupCredentialsHelp),
         value: includeCredentials,
         onChanged: (v) => setState(() => includeCredentials = v!),
       ),
@@ -213,42 +229,49 @@ class _BackupPageState extends State<BackupPage> {
         children: [
           FilledButton(
             onPressed: busy ? null : () => run(export),
-            child: const Text('导出加密备份'),
+            child: Text(copy.backupExport),
           ),
           OutlinedButton(
             onPressed: busy ? null : () => run(PlatformBridge.importFile),
-            child: const Text('选择备份文件'),
+            child: Text(copy.backupSelectFile),
           ),
         ],
       ),
       if (widget.incoming != null) ...[
         const SizedBox(height: 16),
-        Text('已读取加密备份 · ${widget.incoming!.length} 字节'),
+        Text(copy.backupSelectedBytes((widget.incoming!.length).toString())),
         CheckboxListTile(
           contentPadding: EdgeInsets.zero,
-          title: const Text('同时导入备份中的设置和凭据'),
+          title: Text(copy.backupImportCredentials),
+          subtitle: Text(copy.backupImportCredentialsHelp),
           value: restoreSettings,
           onChanged: (v) => setState(() => restoreSettings = v!),
         ),
         FilledButton(
           onPressed: busy ? null : () => run(restore),
-          child: const Text('解密并预览导入'),
+          child: Text(copy.backupDecryptPreview),
         ),
       ],
-      const SectionTitle('端到端加密同步 · WebDAV'),
-      const Text('先在服务器创建目录，再填写完整文件 URL。所有设备使用相同的 URL 和同步口令。同步是手动触发，离线编辑不受影响。'),
+      SectionTitle(copy.backupWebdavSection),
+      Text(copy.backupWebdavIntroduction),
       const SizedBox(height: 16),
       TextField(
         controller: url,
-        decoration: const InputDecoration(
-          labelText: 'HTTPS 文件 URL',
-          hintText: 'https://dav.example.com/vault/yixia.yxb',
+        decoration: InputDecoration(
+          labelText: copy.backupAddressLabel,
+          helperText: copy.backupAddressHelp,
+          helperMaxLines: 3,
+          hintText: copy.backupFileAddressExample,
         ),
       ),
       const SizedBox(height: 16),
       TextField(
         controller: user,
-        decoration: const InputDecoration(labelText: 'WebDAV 用户名'),
+        decoration: InputDecoration(
+          labelText: copy.backupUsernameLabel,
+          helperText: copy.backupUsernameHelp,
+          helperMaxLines: 3,
+        ),
       ),
       const SizedBox(height: 16),
       TextField(
@@ -256,7 +279,11 @@ class _BackupPageState extends State<BackupPage> {
         obscureText: true,
         autocorrect: false,
         enableSuggestions: false,
-        decoration: const InputDecoration(labelText: 'WebDAV 应用密码 / 授权码'),
+        decoration: InputDecoration(
+          labelText: copy.backupAuthorizationLabel,
+          helperText: copy.backupAuthorizationHelp,
+          helperMaxLines: 3,
+        ),
       ),
       const SizedBox(height: 16),
       TextField(
@@ -264,7 +291,11 @@ class _BackupPageState extends State<BackupPage> {
         obscureText: true,
         autocorrect: false,
         enableSuggestions: false,
-        decoration: const InputDecoration(labelText: '同步加密口令（与服务器密码不同）'),
+        decoration: InputDecoration(
+          labelText: copy.backupSyncPasswordLabel,
+          helperText: copy.backupSyncPasswordHelp,
+          helperMaxLines: 3,
+        ),
       ),
       const SizedBox(height: 16),
       Wrap(
@@ -273,18 +304,23 @@ class _BackupPageState extends State<BackupPage> {
         children: [
           OutlinedButton(
             onPressed: busy ? null : saveSync,
-            child: const Text('保存同步配置'),
+            child: Text(copy.backupSaveSyncConfig),
           ),
           FilledButton(
             onPressed: busy ? null : () => run(synchronize),
-            child: const Text('预览并同步'),
+            child: Text(copy.backupPreviewSync),
           ),
         ],
       ),
       if (widget.vault.settings['lastSync'] != null)
         Padding(
           padding: const EdgeInsets.only(top: 12),
-          child: Text('上次同步：${widget.vault.settings['lastSync']}'),
+          child: Text(
+            copy.backupLastSync(
+              (formatStoredTime(widget.vault.settings['lastSync'] as String))
+                  .toString(),
+            ),
+          ),
         ),
       if (busy)
         const Padding(

@@ -62,6 +62,8 @@ flutter {
 }
 
 dependencies {
+    // Provider APIs are shipped in credentials; no credentials-provider artifact exists.
+    implementation("androidx.credentials:credentials:1.6.0")
     implementation("androidx.biometric:biometric:1.1.0")
     implementation("com.google.android.gms:play-services-auth:22.0.0")
 }

@@ -1,8 +1,12 @@
+import '../localization.dart';
+
 import 'dart:convert';
 import 'dart:typed_data';
 
 import '../domain/vault_item.dart';
+import '../domain/draft_mapping.dart';
 import 'secure_http.dart';
+import 'ai_prompts.dart';
 
 class AiConfig {
   const AiConfig({
@@ -10,7 +14,7 @@ class AiConfig {
     this.model = 'doubao-seed-2-1-pro-260915',
     this.apiKey = '',
     this.protocol = 'OpenAI 兼容',
-    this.prompt = '',
+    this.prompt = AiPrompts.text,
   });
   final String baseUrl, model, apiKey, protocol, prompt;
   factory AiConfig.fromJson(Map<String, dynamic> json) => AiConfig(
@@ -20,14 +24,14 @@ class AiConfig {
     model: json['model'] as String? ?? 'doubao-seed-2-1-pro-260915',
     apiKey: json['apiKey'] as String? ?? '',
     protocol: json['protocol'] as String? ?? 'OpenAI 兼容',
-    prompt: json['prompt'] as String? ?? '',
+    prompt: AiPrompts.text,
   );
   Map<String, dynamic> toJson() => {
     'baseUrl': baseUrl,
     'model': model,
     'apiKey': apiKey,
     'protocol': protocol,
-    'prompt': prompt,
+    'prompt': AiPrompts.text,
   };
   void validate() {
     final endpoint = SecureHttp.endpoint(baseUrl);
@@ -35,7 +39,7 @@ class AiConfig {
         model.trim().isEmpty ||
         apiKey.trim().isEmpty ||
         !['OpenAI 兼容', 'Anthropic'].contains(protocol)) {
-      throw const ServiceFailure('请填写有效的 Base URL、模型 ID 和 API Key。');
+      throw ServiceFailure(copy.aiErrorConfig);
     }
   }
 }
@@ -72,12 +76,47 @@ class AiDraft {
       }
       return AiDraft(title, kind, fields, tags);
     } catch (_) {
-      throw const ServiceFailure('模型未返回可用的结构化资料。请调整提示词或手动录入。');
+      throw ServiceFailure(copy.aiErrorStructuredResponse);
     }
   }
 
-  VaultItem item(String id) =>
-      VaultItem(id: id, title: title, kind: kind, fields: fields, tags: tags);
+  VaultItem item(String id) {
+    final item = mappedDraft(
+      id: id,
+      title: title,
+      fallback: kind,
+      fields: fields,
+      tags: tags,
+    );
+    final issues = <String>[];
+    final unknown = <String>{};
+    for (final entry in item.displayFields.entries) {
+      final spec = item.templateSpec.field(entry.key);
+      if (spec == null) unknown.add(entry.key);
+      if ((spec == null && !{'备注', '来源应用', '应用包名'}.contains(entry.key)) ||
+          (spec != null &&
+              (spec.validate(entry.value) != null ||
+                  spec.warning(entry.value) != null))) {
+        issues.add(copy.aiFieldReview(entry.key));
+      }
+    }
+    for (final spec in item.templateSpec.fields) {
+      if (spec.required &&
+          (item.displayFields[spec.label] ?? '').trim().isEmpty) {
+        issues.add(copy.aiFieldReview(spec.label));
+      }
+    }
+    if (issues.isEmpty) {
+      return item.copy(sensitiveFields: {...item.sensitiveFields, ...unknown});
+    }
+    return item.copy(
+      sensitiveFields: {...item.sensitiveFields, ...unknown},
+      fields: {
+        ...item.fields,
+        '备注': [?item.fields['备注'], ...issues].join('\n'),
+      },
+    );
+  }
 }
 
 class AiService {
@@ -92,7 +131,7 @@ class AiService {
     config.validate();
     if (text.length > 30000 ||
         (image != null && image.length > 8 * 1024 * 1024)) {
-      throw const ServiceFailure('单次文字最多 30000 字符，图片最多 8 MB。');
+      throw ServiceFailure(copy.aiErrorInputLimit);
     }
     final anthropic = config.protocol == 'Anthropic';
     final url =
@@ -122,11 +161,15 @@ class AiService {
       'model': config.model,
       'max_tokens': 4096,
       'messages': [
-        if (!anthropic && config.prompt.trim().isNotEmpty)
-          {'role': 'system', 'content': config.prompt},
+        if (!anthropic)
+          {
+            'role': 'system',
+            'content': image == null ? AiPrompts.text : AiPrompts.vision,
+          },
         {'role': 'user', 'content': content},
       ],
-      if (anthropic && config.prompt.trim().isNotEmpty) 'system': config.prompt,
+      if (anthropic)
+        'system': image == null ? AiPrompts.text : AiPrompts.vision,
     };
     final response = await http.request(
       'POST',
@@ -143,9 +186,9 @@ class AiService {
     );
     if (response.status != 200) {
       throw ServiceFailure(switch (response.status) {
-        401 || 403 => '模型授权失败（${response.status}），请检查 Key 和模型权限。',
-        429 => '请求过于频繁或额度不足，请稍后重试。',
-        _ => '模型请求失败（${response.status}），请检查模型 ID 和服务地址。',
+        401 || 403 => copy.aiErrorAuthorization((response.status).toString()),
+        429 => copy.aiErrorRateLimit,
+        _ => copy.aiErrorRequest((response.status).toString()),
       });
     }
     try {
@@ -158,7 +201,7 @@ class AiService {
       }
       return data['choices'][0]['message']['content'] as String;
     } catch (_) {
-      throw const ServiceFailure('模型响应缺少文本内容。');
+      throw ServiceFailure(copy.aiErrorMissingText);
     }
   }
 

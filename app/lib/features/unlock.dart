@@ -1,3 +1,5 @@
+import '../localization.dart';
+
 import 'package:flutter/material.dart';
 
 import '../application/vault_controller.dart';
@@ -49,7 +51,10 @@ class _UnlockPageState extends State<UnlockPage> {
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.symmetric(horizontal: 26, vertical: 32),
+            padding: const EdgeInsets.symmetric(
+              horizontal: Space.xl,
+              vertical: Space.xxl,
+            ),
             child: ConstrainedBox(
               constraints: const BoxConstraints(maxWidth: 440),
               child: Form(
@@ -57,33 +62,33 @@ class _UnlockPageState extends State<UnlockPage> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    const Pill('忆匣 · 私人资料库', icon: Icons.all_inbox_outlined),
-                    const SizedBox(height: 38),
+                    Pill(copy.unlockBrand, icon: Icons.all_inbox_outlined),
+                    const SizedBox(height: Space.xxl),
                     Icon(
                       setup ? Icons.key_rounded : Icons.lock_outline_rounded,
                       size: 52,
-                      color: Palette.accent,
+                      color: Theme.of(context).colorScheme.primary,
                     ),
-                    const SizedBox(height: 22),
+                    const SizedBox(height: Space.xl),
                     Text(
                       failure
-                          ? '资料库暂不可用'
+                          ? copy.unlockUnavailable
                           : setup
-                          ? '为重要的事，\n设置一把钥匙。'
-                          : '欢迎回来。\n解锁你的私人空间。',
-                      style: Theme.of(context).textTheme.headlineLarge,
+                          ? copy.unlockSetupGreeting
+                          : copy.unlockGreeting,
+                      style: Theme.of(context).textTheme.headlineMedium,
                     ),
-                    const SizedBox(height: 12),
+                    const SizedBox(height: Space.md),
                     Text(
-                      setup ? '设置主密码' : '主密码解锁',
+                      setup ? copy.unlockSetupTitle : copy.unlockPasswordTitle,
                       style: Theme.of(context).textTheme.titleMedium,
                     ),
-                    const SizedBox(height: 8),
+                    const SizedBox(height: Space.sm),
                     Text(
-                      '本地解锁 · 无需联网',
+                      copy.unlockOfflineNotice,
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
-                    TextButton.icon(
+                    AppButtons.textIcon(
                       onPressed: controller.busy
                           ? null
                           : () => Navigator.of(context).push(
@@ -93,13 +98,13 @@ class _UnlockPageState extends State<UnlockPage> {
                               ),
                             ),
                       icon: const Icon(Icons.restore),
-                      label: const Text('从加密备份恢复'),
+                      label: Text(copy.unlockRecoverBackup),
                     ),
-                    const SizedBox(height: 28),
+                    const SizedBox(height: Space.xl),
                     if (controller.status == VaultStatus.loading)
                       const Center(child: CircularProgressIndicator())
                     else if (!failure) ...[
-                      TextFormField(
+                      AppInputs.form(
                         controller: password,
                         enabled: !controller.busy,
                         obscureText: !visible,
@@ -107,10 +112,12 @@ class _UnlockPageState extends State<UnlockPage> {
                         enableSuggestions: false,
                         enableIMEPersonalizedLearning: false,
                         decoration: InputDecoration(
-                          labelText: '主密码',
-                          helperText: setup ? '至少 12 个字符，建议使用较长的独有词组' : null,
+                          labelText: copy.unlockMasterPassword,
+                          helperText: setup ? copy.unlockPasswordHelp : null,
                           suffixIcon: IconButton(
-                            tooltip: visible ? '隐藏主密码' : '显示主密码',
+                            tooltip: visible
+                                ? copy.unlockHidePassword
+                                : copy.unlockShowPassword,
                             onPressed: () => setState(() => visible = !visible),
                             icon: Icon(
                               visible
@@ -120,42 +127,43 @@ class _UnlockPageState extends State<UnlockPage> {
                           ),
                         ),
                         validator: (value) => (value ?? '').isEmpty
-                            ? '请输入主密码'
+                            ? copy.unlockPasswordRequired
                             : setup && value!.runes.length < 12
-                            ? '主密码至少 12 个字符'
+                            ? copy.unlockPasswordTooShort
                             : null,
                         onFieldSubmitted: (_) {
                           if (!setup) submit();
                         },
                       ),
                       if (setup) ...[
-                        const SizedBox(height: 18),
-                        TextFormField(
+                        const SizedBox(height: Space.lg),
+                        AppInputs.form(
                           controller: repeat,
                           enabled: !controller.busy,
                           obscureText: true,
                           autocorrect: false,
                           enableSuggestions: false,
                           enableIMEPersonalizedLearning: false,
-                          decoration: const InputDecoration(
-                            labelText: '再次输入主密码',
+                          decoration: InputDecoration(
+                            labelText: copy.unlockRepeatPassword,
                           ),
-                          validator: (value) =>
-                              value == password.text ? null : '两次输入不一致',
+                          validator: (value) => value == password.text
+                              ? null
+                              : copy.unlockPasswordMismatch,
                         ),
-                        const SizedBox(height: 20),
+                        const SizedBox(height: Space.xl),
                         Surface(
                           child: Text(
-                            '请妥善记住主密码，并及时导出加密备份、单独保管恢复码。忘记主密码后可用备份恢复；没有备份、可用主密码或生物识别时，无法找回资料。',
+                            copy.unlockRecoveryWarning,
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ),
                         CheckboxListTile(
                           contentPadding: EdgeInsets.zero,
                           controlAffinity: ListTileControlAffinity.leading,
-                          title: const Text(
-                            '我已理解本地存储与无法找回的风险',
-                            style: TextStyle(fontSize: 12),
+                          title: Text(
+                            copy.unlockAcknowledgeRisk,
+                            style: Theme.of(context).textTheme.bodySmall,
                           ),
                           value: acknowledged,
                           onChanged: controller.busy
@@ -164,10 +172,10 @@ class _UnlockPageState extends State<UnlockPage> {
                                     setState(() => acknowledged = v ?? false),
                         ),
                       ],
-                      const SizedBox(height: 22),
+                      const SizedBox(height: Space.xl),
                       SizedBox(
                         width: double.infinity,
-                        child: FilledButton.icon(
+                        child: AppButtons.primaryIcon(
                           onPressed: controller.busy || (setup && !acknowledged)
                               ? null
                               : submit,
@@ -187,30 +195,30 @@ class _UnlockPageState extends State<UnlockPage> {
                                 ),
                           label: Text(
                             controller.busy
-                                ? '正在安全处理…'
+                                ? copy.unlockProcessing
                                 : setup
-                                ? '创建加密资料库'
-                                : '解锁资料库',
+                                ? copy.unlockCreateVault
+                                : copy.unlockUnlockVault,
                           ),
                         ),
                       ),
                       if (!setup && controller.biometricEnabled) ...[
-                        const SizedBox(height: 12),
+                        const SizedBox(height: Space.md),
                         SizedBox(
                           width: double.infinity,
-                          child: OutlinedButton.icon(
+                          child: AppButtons.secondaryIcon(
                             onPressed: controller.busy
                                 ? null
                                 : controller.unlockBiometric,
                             icon: const Icon(Icons.fingerprint_rounded),
-                            label: const Text('使用指纹 / 人脸解锁'),
+                            label: Text(copy.unlockBiometric),
                           ),
                         ),
                       ],
                     ],
                     if (controller.error != null)
                       Padding(
-                        padding: const EdgeInsets.only(top: 20),
+                        padding: const EdgeInsets.only(top: Space.xl),
                         child: Semantics(
                           liveRegion: true,
                           child: Text(
@@ -223,15 +231,15 @@ class _UnlockPageState extends State<UnlockPage> {
                       ),
                     if (failure)
                       Padding(
-                        padding: const EdgeInsets.only(top: 16),
-                        child: OutlinedButton(
+                        padding: const EdgeInsets.only(top: Space.lg),
+                        child: AppButtons.secondary(
                           onPressed: controller.initialize,
-                          child: const Text('重新检查原文件'),
+                          child: Text(copy.unlockRecheckFile),
                         ),
                       ),
-                    const SizedBox(height: 32),
+                    const SizedBox(height: Space.xxl),
                     Text(
-                      '本地加密保存\n仅在解锁期间访问资料',
+                      copy.unlockPrivacyNotice,
                       style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],

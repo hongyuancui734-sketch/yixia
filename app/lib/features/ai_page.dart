@@ -1,3 +1,5 @@
+import '../localization.dart';
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -7,6 +9,8 @@ import '../domain/vault_item.dart';
 import '../design/components.dart';
 import '../platform/platform_bridge.dart';
 import '../services/ai_service.dart';
+import '../services/ai_workspace.dart';
+import '../domain/draft_mapping.dart';
 import '../services/secure_http.dart';
 
 class AiPage extends StatefulWidget {
@@ -19,6 +23,15 @@ class AiPage extends StatefulWidget {
     this.initialText = '',
     this.image,
     this.mime = 'image/jpeg',
+    this.initialTask = AiTask.extract,
+    this.sourceDraft,
+    this.selectItem,
+    this.service,
+    this.initialResult,
+    this.resultsChanged,
+    this.taskChanged,
+    this.busyChanged,
+    this.now,
   });
   final VaultRepository vault;
   final ValueChanged<VaultItem> review;
@@ -26,24 +39,69 @@ class AiPage extends StatefulWidget {
   final bool imageMode;
   final String initialText, mime;
   final Uint8List? image;
+  final AiTask initialTask;
+  final VaultItem? sourceDraft;
+  final ValueChanged<VaultItem>? selectItem;
+  final AiService? service;
+  final AiWorkspaceResult? initialResult;
+  final ValueChanged<AiWorkspaceResult?>? resultsChanged;
+  final ValueChanged<AiTask>? taskChanged;
+  final ValueChanged<bool>? busyChanged;
+  final DateTime Function()? now;
   @override
   State<AiPage> createState() => _AiPageState();
 }
 
-class _AiPageState extends State<AiPage> {
+class _AiPageState extends State<AiPage> with WidgetsBindingObserver {
   late final input = TextEditingController(text: widget.initialText);
-  final service = AiService();
+  late final service = widget.service ?? AiService();
+  late final workspace = AiWorkspace(widget.vault, service, now: widget.now);
+  late AiTask task = widget.initialTask;
+  late String inputDay;
+  late AiWorkspaceResult? result = widget.initialResult;
+
+  @override
+  void initState() {
+    super.initState();
+    inputDay = workspace.day;
+    WidgetsBinding.instance.addObserver(this);
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) workspace.prepare();
+    });
+  }
+
   bool busy = false;
   String? error;
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     service.close();
     input.dispose();
     widget.image?.fillRange(0, widget.image!.length, 0);
     super.dispose();
   }
 
+  bool clearPreviousDay({bool preserveInput = false}) {
+    workspace.prepare();
+    if (inputDay == workspace.day) return false;
+    inputDay = workspace.day;
+    if (!preserveInput) input.clear();
+    widget.rememberText(input.text);
+    setState(() => result = null);
+    widget.resultsChanged?.call(null);
+    return true;
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) clearPreviousDay();
+  }
+
   Future<void> extract() async {
+    if (clearPreviousDay()) {
+      feedback(context, copy.aiDailyCleared);
+      return;
+    }
     final settings = widget.vault.settings;
     final vision = widget.image != null;
     final name = vision && settings['separateVision'] == true
@@ -58,50 +116,65 @@ class _AiPageState extends State<AiPage> {
       feedback(context, e.message);
       return;
     }
-    if (input.text.trim().isEmpty && widget.image == null) {
-      feedback(context, '请输入资料或选择图片。');
+    if (task == AiTask.extract &&
+        input.text.trim().isEmpty &&
+        widget.image == null) {
+      feedback(context, copy.aiInputRequired);
       return;
     }
     if (!await confirmAction(
       context,
-      title: '发送本次资料给 AI？',
-      message:
-          '接收方：${Uri.parse(config.baseUrl).host}\n仅发送下方文字${vision ? '和这张图片' : ''}。云端会看到明文，本地删除图片不等于服务商删除。提取后仍需你核对保存。',
-      action: '发送并提取',
+      title: copy.aiSendTitle,
+      message: task != AiTask.extract
+          ? copy.aiVaultDisclosure
+          : copy.aiSendDisclosure(
+              (Uri.parse(config.baseUrl).host).toString(),
+              (vision ? copy.aiImageIncluded : '').toString(),
+            ),
+      action: copy.aiSendAction,
     )) {
       return;
     }
     if (!mounted) return;
+    widget.busyChanged?.call(true);
     setState(() {
       busy = true;
       error = null;
     });
     try {
-      final result = await service.extract(
-        config,
-        input.text,
-        image: widget.image,
-        mime: widget.mime,
-      );
-      if (!mounted) return;
-      final audit = List<Map<String, dynamic>>.from(
-        (widget.vault.settings['aiAudit'] as List? ?? []).map(
-          (v) => Map<String, dynamic>.from(v as Map),
-        ),
-      );
-      audit.insert(0, {
-        'at': DateTime.now().toUtc().toIso8601String(),
-        'type': vision ? 'image' : 'text',
-        'status': 'success',
-      });
-      widget.vault.updateSettings({'aiAudit': audit.take(30).toList()});
-      widget.review(result.item(widget.vault.newId()));
+      if (task == AiTask.extract) {
+        final extracted = await service.extract(
+          config,
+          input.text,
+          image: widget.image,
+          mime: widget.mime,
+        );
+        if (!mounted) return;
+        workspace.record(vision ? 'image' : 'text');
+        final source = widget.sourceDraft;
+        final item = extracted.item(source?.id ?? widget.vault.newId());
+        widget.review(
+          source == null ? item : mergeAiDraft(source, item, raw: input.text),
+        );
+      } else {
+        final scope = widget.sourceDraft == null
+            ? widget.vault.items
+            : [widget.sourceDraft!];
+        final value = await workspace.run(config, task, input.text, scope);
+        if (mounted) {
+          setState(() => result = value);
+          widget.resultsChanged?.call(value);
+        }
+      }
     } on ServiceFailure catch (e) {
       if (mounted) setState(() => error = e.message);
     } catch (_) {
-      if (mounted) setState(() => error = '提取未完成，请重新解锁或重试。');
+      if (mounted) setState(() => error = copy.aiExtractionFailed);
     } finally {
-      if (mounted) setState(() => busy = false);
+      if (mounted) {
+        setState(() => busy = false);
+        widget.busyChanged?.call(false);
+      }
     }
   }
 
@@ -109,7 +182,7 @@ class _AiPageState extends State<AiPage> {
     try {
       await PlatformBridge.pickImage(camera: camera);
     } catch (_) {
-      if (mounted) feedback(context, '无法打开图片入口，请检查系统相机或文件选择器。');
+      if (mounted) feedback(context, copy.aiImagePickerFailed);
     }
   }
 
@@ -118,12 +191,39 @@ class _AiPageState extends State<AiPage> {
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       Text(
-        widget.imageMode ? '图片识别' : 'AI 智能助手',
+        widget.imageMode ? copy.aiImageTitle : copy.aiAssistantTitle,
         style: Theme.of(context).textTheme.headlineMedium,
       ),
       const SizedBox(height: 10),
-      const Text('把零散资料整理成字段。识别结果由你检查、修改和保存。'),
+      Text(copy.aiTaskIntroduction),
+      const SizedBox(height: 16),
+      if (!widget.imageMode)
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final mode in AiTask.values)
+              ChoiceChip(
+                label: Text(switch (mode) {
+                  AiTask.extract => copy.aiModeExtract,
+                  AiTask.search => copy.aiModeSearch,
+                  AiTask.organize => copy.aiModeOrganize,
+                  AiTask.maintain => copy.aiModeMaintain,
+                }),
+                selected: task == mode,
+                onSelected: busy
+                    ? null
+                    : (_) => setState(() {
+                        task = mode;
+                        result = null;
+                        widget.resultsChanged?.call(null);
+                        widget.taskChanged?.call(mode);
+                      }),
+              ),
+          ],
+        ),
       const SizedBox(height: 24),
+      if (widget.sourceDraft != null) Text(copy.aiReviewNotice),
       if (widget.image != null) ...[
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
@@ -135,7 +235,7 @@ class _AiPageState extends State<AiPage> {
           ),
         ),
         const SizedBox(height: 10),
-        const Text('图片仅在本次解锁会话内保留。'),
+        Text(copy.aiImageSessionNotice),
       ],
       Wrap(
         spacing: 10,
@@ -144,27 +244,33 @@ class _AiPageState extends State<AiPage> {
           OutlinedButton.icon(
             onPressed: busy ? null : () => pick(false),
             icon: const Icon(Icons.photo_library_outlined),
-            label: const Text('选择图片'),
+            label: Text(copy.aiPickImage),
           ),
           OutlinedButton.icon(
             onPressed: busy ? null : () => pick(true),
             icon: const Icon(Icons.camera_alt_outlined),
-            label: const Text('拍照识别'),
+            label: Text(copy.aiTakePhoto),
           ),
         ],
       ),
       const SizedBox(height: 16),
       TextField(
         controller: input,
-        onChanged: widget.rememberText,
+        onTap: () => clearPreviousDay(),
+        onChanged: (value) {
+          // Accessibility/IME edits may arrive without a pointer tap. Keep
+          // this new input while discarding yesterday's results and history.
+          clearPreviousDay(preserveInput: true);
+          widget.rememberText(value);
+        },
         minLines: 4,
         maxLines: 9,
         maxLength: 30000,
         autocorrect: false,
         enableSuggestions: false,
-        decoration: const InputDecoration(
-          labelText: '本次要整理的资料',
-          hintText: '例如：记住家里的 Wi-Fi 名称和密码…',
+        decoration: InputDecoration(
+          labelText: copy.aiInputLabel,
+          hintText: copy.aiInputHint,
           alignLabelWithHint: true,
         ),
       ),
@@ -188,9 +294,40 @@ class _AiPageState extends State<AiPage> {
                   child: CircularProgressIndicator(strokeWidth: 2),
                 )
               : const Icon(Icons.auto_awesome_outlined),
-          label: Text(busy ? '正在提取…' : '提取并预览字段'),
+          label: Text(
+            busy
+                ? copy.aiExtracting
+                : task == AiTask.extract
+                ? copy.aiExtractPreview
+                : copy.aiRunTask,
+          ),
         ),
       ),
+      if (result case final value?) ...[
+        const SizedBox(height: 16),
+        Text(copy.aiReviewNotice),
+        if (value.matches.isEmpty && value.proposals.isEmpty)
+          Text(copy.aiNoResults),
+        for (final item in value.matches)
+          ItemTile(item, onTap: () => widget.selectItem?.call(item)),
+        for (final proposal in value.proposals)
+          Surface(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  proposal.item.title,
+                  style: Theme.of(context).textTheme.titleMedium,
+                ),
+                Text(proposal.reason),
+                OutlinedButton(
+                  onPressed: () => widget.review(proposal.item),
+                  child: Text(copy.aiReviewProposal),
+                ),
+              ],
+            ),
+          ),
+      ],
       const PrivacyNotice(),
     ],
   );

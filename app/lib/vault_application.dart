@@ -7,6 +7,7 @@ import 'app.dart';
 import 'application/vault_controller.dart';
 import 'design/theme.dart';
 import 'features/unlock.dart';
+import 'localization.dart';
 import 'security/device_security.dart';
 import 'security/secure_clipboard.dart';
 
@@ -89,8 +90,11 @@ class _VaultApplicationState extends State<VaultApplication>
             initialPage: widget.initialPage,
           )
         : MaterialApp(
+            locale: AppLocalization.locale,
+            localizationsDelegates: AppLocalization.localizationsDelegates,
+            supportedLocales: AppLocalization.supportedLocales,
             key: const ValueKey('locked-navigator'),
-            title: '忆匣',
+            title: copy.appName,
             debugShowCheckedModeBanner: false,
             theme: buildTheme(Brightness.dark),
             home: UnlockPage(controller: controller),

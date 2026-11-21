@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 
 import 'application/vault_controller.dart';
 import 'design/theme.dart';
+import 'localization.dart';
+import 'platform/credential_bridge.dart';
 import 'security/failure.dart';
 import 'vault_application.dart';
 
@@ -12,8 +14,10 @@ Future<void> main() async {
     SafeLog.record(SecurityEvent.frameworkError);
     return true;
   };
-  ErrorWidget.builder = (_) => const Center(child: Text('界面暂时不可用，请锁定后重试。'));
+  ErrorWidget.builder = (_) =>
+      Center(child: Text(copy.startupFrameworkFailure));
   try {
+    await CredentialBridge.acquire();
     final controller = await VaultController.android();
     await controller.initialize();
     runApp(VaultApplication(controller: controller));
@@ -21,13 +25,16 @@ Future<void> main() async {
     SafeLog.record(SecurityEvent.operationFailed, FailureCode.deviceKey);
     runApp(
       MaterialApp(
+        locale: AppLocalization.locale,
+        localizationsDelegates: AppLocalization.localizationsDelegates,
+        supportedLocales: AppLocalization.supportedLocales,
         theme: buildTheme(Brightness.dark),
-        home: const Scaffold(
+        home: Scaffold(
           body: SafeArea(
             child: Center(
               child: Padding(
                 padding: EdgeInsets.all(24),
-                child: Text('设备安全组件暂不可用。请重新启动应用，勿卸载或清除数据。'),
+                child: Text(copy.startupSecurityFailure),
               ),
             ),
           ),

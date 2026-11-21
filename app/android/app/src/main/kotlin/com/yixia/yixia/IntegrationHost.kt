@@ -44,8 +44,13 @@ import java.util.UUID
 class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine) {
     private val channel = MethodChannel(engine.dartExecutor.binaryMessenger, "com.yixia.yixia/integration")
     private val handler = Handler(Looper.getMainLooper())
-    private var pending: Map<String, Any?>? = null
-    private var expires = 0L
+    private data class Handoff(val value: Map<String, Any?>, val expires: Long)
+    private val pending = java.util.ArrayDeque<Handoff>()
+    companion object {
+        // Process memory only, references only. A process restart drops an
+        // unanswered question; delivery must never become a success signal.
+        private var loginReceipt: Handoff? = null
+    }
     private var exportBytes: ByteArray? = null
     private var cameraFile: File? = null
     private var loadReply: MethodChannel.Result? = null
@@ -60,23 +65,57 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
         File(activity.cacheDir, "capture").listFiles()?.forEach { it.delete() }
         channel.setMethodCallHandler { call, result ->
             try { handle(call, result) }
-            catch (_: Exception) { result.error("integration", "System operation unavailable", null) }
+            catch (_: Exception) { result.error("integration", activity.getString(R.string.integration_unavailable), null) }
+        }
+    }
+    private fun expirePending() {
+        loginReceipt?.let {
+            if (it.expires > System.currentTimeMillis()) pending.addLast(it)
+        }
+        loginReceipt = null
+        while (pending.isNotEmpty() && pending.first().expires <= System.currentTimeMillis()) {
+            (pending.removeFirst().value["bytes"] as? ByteArray)?.fill(0)
         }
     }
     private fun queue(value: Map<String, Any?>) {
-        (pending?.get("bytes") as? ByteArray)?.fill(0)
-        pending = value
-        expires = System.currentTimeMillis() + 5 * 60_000
+        expirePending()
+        // Keep the active handoff intact; never silently replace another draft.
+        if (pending.size >= 8) {
+            (value["bytes"] as? ByteArray)?.fill(0)
+            android.widget.Toast.makeText(activity, R.string.handoff_queue_full, android.widget.Toast.LENGTH_LONG).show()
+            return
+        }
+        pending.addLast(Handoff(value + ("handoffId" to UUID.randomUUID().toString()), System.currentTimeMillis() + 5 * 60_000))
         channel.invokeMethod("pendingAvailable", null)
-        handler.postDelayed({ if (System.currentTimeMillis() >= expires) clearPending() }, 5 * 60_000)
+        handler.postDelayed({ expirePending() }, 5 * 60_000)
     }
-    private fun clearPending() { (pending?.get("bytes") as? ByteArray)?.fill(0); pending = null }
+    private fun clearPending() {
+        while (pending.isNotEmpty()) (pending.removeFirst().value["bytes"] as? ByteArray)?.fill(0)
+    }
     private fun handle(call: MethodCall, result: MethodChannel.Result) {
         when (call.method) {
+            "dial" -> {
+                val phone = (call.argument<String>("phone") ?: throw IllegalArgumentException()).replace(Regex("[\\s()-]"), "")
+                require(Regex("\\+?[0-9]{3,20}").matches(phone))
+                activity.startActivity(Intent(Intent.ACTION_DIAL, Uri.fromParts("tel", phone, null)))
+                result.success(null)
+            }
+            "openWebsite" -> {
+                val uri = Uri.parse(call.argument<String>("url") ?: throw IllegalArgumentException())
+                require(uri.scheme in listOf("http", "https") && !uri.host.isNullOrBlank() && uri.userInfo == null)
+                activity.startActivity(Intent(Intent.ACTION_VIEW, uri).addCategory(Intent.CATEGORY_BROWSABLE))
+                result.success(null)
+            }
             "consumePending" -> {
-                if (System.currentTimeMillis() > expires) clearPending()
-                result.success(pending)
-                clearPending()
+                expirePending()
+                result.success(pending.peekFirst()?.value)
+            }
+            "acknowledgePending" -> {
+                expirePending()
+                if (pending.peekFirst()?.value?.get("handoffId") == call.argument<String>("handoffId")) {
+                    (pending.removeFirst().value["bytes"] as? ByteArray)?.fill(0)
+                }
+                result.success(pending.isNotEmpty())
             }
             "pickImage" -> {
                 if (call.argument<Boolean>("camera") == true) {
@@ -94,7 +133,7 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
                 result.success(null)
             }
             "importFile", "loadBackup" -> {
-                if (loadReply != null) { result.error("busy", "File selection active", null); return }
+                if (loadReply != null) { result.error("busy", activity.getString(R.string.file_selection_active), null); return }
                 activity.startActivityForResult(Intent(Intent.ACTION_OPEN_DOCUMENT).setType("*/*")
                     .addCategory(Intent.CATEGORY_OPENABLE), 7203)
                 if (call.method == "loadBackup") loadReply = result else result.success(null)
@@ -112,7 +151,7 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
             }
             "shortcuts" -> {
                 val manager = activity.getSystemService(ShortcutManager::class.java)
-                manager.dynamicShortcuts = listOf("new" to "记录资料", "security" to "验证码", "image" to "图片识别").map { (page, title) ->
+                manager.dynamicShortcuts = listOf("new" to activity.getString(R.string.shortcut_new), "security" to activity.getString(R.string.shortcut_security), "image" to activity.getString(R.string.shortcut_image)).map { (page, title) ->
                     ShortcutInfo.Builder(activity, page).setShortLabel(title).setIcon(Icon.createWithResource(activity, R.drawable.ic_yixia))
                         .setIntent(Intent(activity, MainActivity::class.java).setAction("com.yixia.SHORTCUT").putExtra("page", page)).build()
                 }
@@ -124,24 +163,44 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
                     result.success(null); return
                 }
                 val manager = activity.getSystemService(NotificationManager::class.java)
-                manager.createNotificationChannel(NotificationChannel("vault-status", "忆匣状态", NotificationManager.IMPORTANCE_LOW))
+                manager.createNotificationChannel(NotificationChannel("vault-status", activity.getString(R.string.notification_channel_status), NotificationManager.IMPORTANCE_LOW))
                 val intent = PendingIntent.getActivity(activity, 20, Intent(activity, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
                 manager.notify(1, NotificationCompat.Builder(activity, "vault-status").setSmallIcon(R.drawable.ic_yixia)
-                    .setContentTitle("忆匣 · 私人信息保险箱").setContentText("点击打开；资料需解锁后查看。")
+                    .setContentTitle(activity.getString(R.string.notification_title)).setContentText(activity.getString(R.string.notification_open))
                     .setVisibility(NotificationCompat.VISIBILITY_SECRET).setContentIntent(intent).setAutoCancel(true).build())
                 result.success(null)
             }
             "fill" -> {
                 val session = AutofillSessions.take(fillToken ?: "") ?: throw IllegalStateException()
-                val presentation = RemoteViews(activity.packageName, android.R.layout.simple_list_item_1).apply { setTextViewText(android.R.id.text1, "忆匣账号") }
+                val presentation = RemoteViews(activity.packageName, android.R.layout.simple_list_item_1).apply { setTextViewText(android.R.id.text1, activity.getString(R.string.autofill_account)) }
                 @Suppress("DEPRECATION") val builder = Dataset.Builder(presentation)
-                session.username?.let { builder.setValue(it, AutofillValue.forText(call.argument<String>("username") ?: "")) }
-                builder.setValue(session.password, AutofillValue.forText(call.argument<String>("password") ?: ""))
-                val ids = listOfNotNull(session.username, session.password).toTypedArray()
-                val response = FillResponse.Builder().addDataset(builder.build())
-                    .setSaveInfo(android.service.autofill.SaveInfo.Builder(android.service.autofill.SaveInfo.SAVE_DATA_TYPE_PASSWORD, ids).build()).build()
+                val values = call.argument<Map<String, String>>("fields") ?: emptyMap()
+                require(values.isNotEmpty() && values.size <= 12 && values.values.all { it.length <= 4096 })
+                var count = 0
+                for ((role, id) in session.fields) {
+                    val value = values[role] ?: continue
+                    if (value.isEmpty()) continue
+                    builder.setValue(id, AutofillValue.forText(value))
+                    count++
+                }
+                require(count > 0)
+                val responseBuilder = FillResponse.Builder().addDataset(builder.build())
+                loginSaveInfo(session.fields)?.let { responseBuilder.setSaveInfo(it) }
+                val response = responseBuilder.build()
                 activity.setResult(Activity.RESULT_OK, Intent().putExtra(AutofillManager.EXTRA_AUTHENTICATION_RESULT, response))
-                result.success(null)
+                val refs = call.argument<Map<String, Any?>>("references")
+                val itemId = refs?.get("itemId") as? String
+                val fields = refs?.get("fields") as? Map<*, *>
+                val links = session.fields.keys.mapNotNull { role ->
+                    val field = fields?.get(role) as? String
+                    if (values[role].isNullOrEmpty() || field.isNullOrEmpty() || field.length > 100) null
+                    else mapOf("itemId" to itemId, "fieldKey" to field, "role" to role,
+                        "packageAppId" to session.packageName, "domain" to session.domain)
+                }
+                loginReceipt = if (itemId != null && Regex("[a-f0-9]{32}").matches(itemId) && links.isNotEmpty())
+                    Handoff(mapOf("type" to "autofillConfirmation", "handoffId" to UUID.randomUUID().toString(), "links" to links), System.currentTimeMillis() + 5 * 60_000)
+                    else null
+                result.success(mapOf("status" to "delivered"))
                 activity.finish()
             }
             "copySecure" -> {
@@ -170,14 +229,14 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
                             require(auth.grantedScopes.contains(scope) && !auth.accessToken.isNullOrEmpty())
                             result.success(mapOf("token" to auth.accessToken))
                         }
-                    } catch (_: Exception) { result.error("oauth", "Authorization incomplete", null) }
-                }.addOnFailureListener { result.error("oauth", "Authorization unavailable", null) }
+                    } catch (_: Exception) { result.error("oauth", activity.getString(R.string.gmail_authorization_incomplete), null) }
+                }.addOnFailureListener { result.error("oauth", activity.getString(R.string.gmail_authorization_unavailable), null) }
             }
             "gmailRevoke" -> {
                 val email = call.argument<String>("email") ?: throw IllegalArgumentException()
                 val request = RevokeAccessRequest.builder().setAccount(Account(email, "com.google")).setScopes(listOf(Scope(scope))).build()
                 Identity.getAuthorizationClient(activity).revokeAccess(request).addOnSuccessListener { result.success(null) }
-                    .addOnFailureListener { result.error("oauth", "Revocation failed", null) }
+                    .addOnFailureListener { result.error("oauth", activity.getString(R.string.gmail_revocation_failed), null) }
             }
             else -> result.notImplemented()
         }
@@ -189,28 +248,44 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
                 val token = intent.getStringExtra("session") ?: return
                 val session = AutofillSessions.peek(token) ?: return
                 fillToken = token
-                queue(mapOf("type" to "autofill", "package" to session.packageName, "domain" to session.domain))
+                queue(mapOf("type" to "autofill", "package" to session.packageName, "domain" to session.domain, "roles" to session.fields.keys.toList()))
             }
             "com.yixia.SAVE" -> {
                 val capture = AutofillSessions.capture(intent.getStringExtra("session") ?: "") ?: return
-                queue(capture)
+                queue(capture + ("sourceApp" to applicationName(capture["package"] as? String ?: "")))
             }
             "com.yixia.SHORTCUT" -> {
                 val page = intent.getStringExtra("page")
                 if (page in listOf("new", "security", "image")) queue(mapOf("type" to "shortcut", "page" to page))
+            }
+            Intent.ACTION_PROCESS_TEXT -> {
+                val text = intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)?.toString() ?: return
+                if (text.length <= 30000) queue(sharedText(intent, text))
             }
             Intent.ACTION_SEND -> {
                 if (intent.type?.startsWith("image/") == true) {
                     @Suppress("DEPRECATION") val uri = intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
                     if (uri != null && uri.scheme == "content") readImage(uri)
                 } else if (intent.type == "text/plain") {
-                    val text = intent.getStringExtra(Intent.EXTRA_TEXT) ?: return
-                    if (text.length <= 30000) queue(mapOf("type" to "text", "text" to text))
+                    val text = intent.getCharSequenceExtra(Intent.EXTRA_TEXT)?.toString() ?: return
+                    if (text.length <= 30000) queue(sharedText(intent, text))
                 }
             }
         }
         intent.removeExtra(Intent.EXTRA_TEXT); intent.removeExtra(Intent.EXTRA_STREAM)
+        intent.removeExtra(Intent.EXTRA_PROCESS_TEXT)
     }
+    private fun sharedText(intent: Intent, text: String): Map<String, Any?> {
+        // Source is a user-visible suggestion, not an authenticated domain claim.
+        val source = activity.callingPackage ?: activity.referrer?.takeIf { it.scheme == "android-app" }?.host ?: ""
+        val name = applicationName(source)
+        return mapOf("type" to "text", "text" to text, "package" to source, "sourceApp" to name,
+            "title" to intent.getCharSequenceExtra(Intent.EXTRA_SUBJECT)?.toString())
+    }
+    private fun applicationName(source: String): String = if (source.isEmpty()) "" else try {
+            @Suppress("DEPRECATION")
+            activity.packageManager.getApplicationLabel(activity.packageManager.getApplicationInfo(source, 0)).toString()
+        } catch (_: Exception) { source }
     private fun readBytes(uri: Uri, limit: Int): ByteArray {
         require(uri.scheme == "content" || (uri.scheme == "file" && uri.path == cameraFile?.absolutePath))
         return activity.contentResolver.openInputStream(uri)!!.use { stream ->
@@ -224,22 +299,22 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
             output.toByteArray()
         }
     }
-    private fun readImage(uri: Uri) {
+    private fun readImage(uri: Uri, requested: Boolean = false) {
         val bytes = readBytes(uri, 8 * 1024 * 1024)
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
         if (options.outWidth <= 0 || options.outHeight <= 0 || options.outWidth.toLong() * options.outHeight > 32_000_000 || options.outMimeType !in listOf("image/jpeg", "image/png", "image/webp")) {
             bytes.fill(0); throw IllegalArgumentException()
         }
-        queue(mapOf("type" to "image", "bytes" to bytes, "mime" to options.outMimeType))
+        queue(mapOf("type" to "image", "bytes" to bytes, "mime" to options.outMimeType, "requested" to requested))
     }
     fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
         if (requestCode !in 7201..7205) return
         try {
             if (resultCode != Activity.RESULT_OK) { loadReply?.success(null); return }
             when (requestCode) {
-                7201 -> cameraFile?.let { readImage(Uri.fromFile(it)) }
-                7202 -> data?.data?.let { readImage(it) }
+                7201 -> cameraFile?.let { readImage(Uri.fromFile(it), requested = true) }
+                7202 -> data?.data?.let { readImage(it, requested = true) }
                 7203 -> data?.data?.let {
                     val bytes = readBytes(it, 24 * 1024 * 1024)
                     if (loadReply != null) { loadReply!!.success(bytes); bytes.fill(0) }
@@ -248,7 +323,7 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
                 7204 -> data?.data?.let { uri ->
                     val bytes = exportBytes ?: throw IllegalStateException()
                     activity.contentResolver.openOutputStream(uri, "wt")!!.use { it.write(bytes); it.flush() }
-                    queue(mapOf("type" to "notice", "text" to "加密备份已保存"))
+                    queue(mapOf("type" to "notice", "text" to activity.getString(R.string.backup_saved)))
                 }
                 7205 -> {
                     val auth = Identity.getAuthorizationClient(activity).getAuthorizationResultFromIntent(data)
@@ -257,8 +332,8 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
                 }
             }
         } catch (_: Exception) {
-            if (loadReply != null) loadReply!!.error("file", "Cannot read backup", null)
-            else queue(mapOf("type" to "error", "text" to "操作未完成。图片限 8 MB、3200 万像素，备份限 24 MB；请检查文件或授权。"))
+            if (loadReply != null) loadReply!!.error("file", activity.getString(R.string.backup_read_failed), null)
+            else queue(mapOf("type" to "error", "text" to activity.getString(R.string.integration_file_failed)))
         } finally {
             if (requestCode == 7203) loadReply = null
             if (requestCode == 7204) { exportBytes?.fill(0); exportBytes = null }
@@ -276,7 +351,7 @@ class IntegrationHost(private val activity: MainActivity, engine: FlutterEngine)
     fun resume() { if (System.currentTimeMillis() >= clipExpiry) clearClipboard() }
     fun destroy() {
         clearClipboard(); clearPending(); exportBytes?.fill(0); cameraFile?.delete()
-        loadReply?.error("cancelled", "Activity closed", null); loadReply = null
+        loadReply?.error("cancelled", activity.getString(R.string.activity_closed), null); loadReply = null
         handler.removeCallbacksAndMessages(null); channel.setMethodCallHandler(null)
     }
 }

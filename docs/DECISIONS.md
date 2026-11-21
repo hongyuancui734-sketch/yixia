@@ -34,3 +34,5 @@
 - ROUND1 兼容性复核：AndroidX BiometricManager 在 API 28/29 仍会调用 FingerprintManager，因此移除 USE_FINGERPRINT 的错误 maxSdkVersion=27 限制，保留与 USE_BIOMETRIC 并行声明。原生集成测试新增未录入时可用性查询不会抛权限异常的检查。依据 [AndroidX 实现](https://android.googlesource.com/platform/frameworks/support/+/f2e05c341382db64d127118a13451dcaa554b702/biometric/biometric/src/main/java/androidx/biometric/BiometricManager.java)。
 
 - ROUND1 系统回传回归补充：同一验证码页面在 Gmail OAuth 返回后重建并重新获取 token，不再要求重新解锁；多邮箱一次仅发起一个系统授权窗口，返回后继续其余账号；保留助手文字以承接选图。带邮箱配置的窄屏回归发现筛选下拉框溢出，同时设置 isExpanded 让长邮箱省略显示。
+- 2026-11-21 用户决定（覆盖上文阶段 3「不给模型工具或资料库写权限」旧口径）：忆匣内置 AI 授予全部权限，可接触保险库全部数据，用于录入解析、整理、查找、维护等主流程，把 AI 的存在感提上来当核心工具用；内置 AI 的提示词按场景逐个写好，结构化输出、全中文、字段口径对齐模板注册表与术语表，拿不准的信息标注交用户确认、不编造。豆包通道配置与加密存储设计不变。
+- 2026-11-21 用户补充（内置提示词的人设与来源）：内置 AI 的提示词由开发方**提前写好、随 App 内置**，不再用「提示词编辑器初始为空」的默认；AI 的人设是用户的管家，在与用户的文字交互中称呼用户为 **Boss**，系统提示词里写死这一定位与称呼。随后用户再定：提示词写死内置、自动生效，软件内不再开放提示词编辑接口（设置里的提示词编辑框撤掉）；AI 的对话上下文与历史记录每天固定删除一次，不长期累积。提示词定稿见 docs/AI_PROMPTS.md。

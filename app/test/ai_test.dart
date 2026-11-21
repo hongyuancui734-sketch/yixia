@@ -56,7 +56,7 @@ void main() {
         'https://ark.cn-beijing.volces.com/api/plan/v3/chat/completions',
       );
       expect(http.sent!['model'], 'doubao-seed-2-1-pro-260915');
-      expect(http.sent!['messages'], hasLength(1));
+      expect(http.sent!['messages'], hasLength(2));
       expect(jsonEncode(http.sent).contains('FICTIONAL-TEST-KEY'), isFalse);
     },
   );
@@ -72,7 +72,7 @@ void main() {
     );
     expect(http.sent!['model'], 'configured-vision');
     expect(
-      http.sent!['messages'][0]['content'][1]['image_url']['url'],
+      http.sent!['messages'][1]['content'][1]['image_url']['url'],
       'data:image/png;base64,AQID',
     );
   });

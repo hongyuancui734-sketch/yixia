@@ -1,10 +1,17 @@
+import '../localization.dart';
+import 'credential_page.dart';
+import '../design/theme.dart';
+
 import 'package:flutter/material.dart';
 
 import '../design/components.dart';
+import '../utils/time_format.dart';
 import '../application/vault_controller.dart';
 import '../security/failure.dart';
 import '../data/vault_repository.dart';
 import '../services/ai_service.dart';
+import '../services/ai_prompts.dart';
+import '../services/ai_workspace.dart';
 import '../services/secure_http.dart';
 import '../platform/platform_bridge.dart';
 
@@ -21,8 +28,8 @@ class ModelPage extends StatefulWidget {
 }
 
 class _ModelPageState extends State<ModelPage> {
-  final text = List.generate(4, (_) => TextEditingController());
-  final vision = List.generate(4, (_) => TextEditingController());
+  final text = List.generate(3, (_) => TextEditingController());
+  final vision = List.generate(3, (_) => TextEditingController());
   final service = AiService();
   bool separate = false, busy = false;
   String protocol = 'OpenAI 兼容', visionProtocol = 'OpenAI 兼容';
@@ -35,8 +42,8 @@ class _ModelPageState extends State<ModelPage> {
       final c = AiConfig.fromJson(
         Map<String, dynamic>.from(settings[name] as Map? ?? {}),
       );
-      final values = [c.baseUrl, c.model, c.apiKey, c.prompt];
-      for (var i = 0; i < 4; i++) {
+      final values = [c.baseUrl, c.model, c.apiKey];
+      for (var i = 0; i < 3; i++) {
         fields[i].text = values[i];
       }
       if (name == 'textConfig') {
@@ -54,7 +61,6 @@ class _ModelPageState extends State<ModelPage> {
     baseUrl: f[0].text.trim(),
     model: f[1].text.trim(),
     apiKey: f[2].text.trim(),
-    prompt: f[3].text,
     protocol: p,
   );
   @override
@@ -72,23 +78,28 @@ class _ModelPageState extends State<ModelPage> {
       if (separate) SecureHttp.endpoint(vision[0].text);
       widget.preferences.vault!.updateSettings({
         'textConfig': config(text, protocol).toJson(),
-        'visionConfig': config(vision, visionProtocol).toJson(),
+        'visionConfig': {
+          ...config(vision, visionProtocol).toJson(),
+          'prompt': AiPrompts.vision,
+        },
         'separateVision': separate,
       });
-      feedback(context, '模型配置和 Key 已加密保存');
+      feedback(context, copy.settingsModelConfigSaved);
     } catch (_) {
-      feedback(context, '保存失败，请检查 HTTPS 地址和解锁状态。');
+      feedback(context, copy.settingsModelConfigSaveFailed);
     }
   }
 
   Future<void> test(bool image) async {
     setState(() => busy = true);
     try {
+      final vault = widget.preferences.vault;
+      if (vault != null) AiWorkspace(vault, service).prepare();
       final c = image && separate
           ? config(vision, visionProtocol)
           : config(text, protocol);
       await service.complete(c, '连接测试：请只回复 OK。这是虚构测试，不含私人资料。');
-      if (mounted) feedback(context, '连接成功，模型已返回内容');
+      if (mounted) feedback(context, copy.settingsModelConnectionSucceeded);
     } on ServiceFailure catch (e) {
       if (mounted) feedback(context, e.message);
     } finally {
@@ -105,7 +116,11 @@ class _ModelPageState extends State<ModelPage> {
       children: [
         TextField(
           controller: f[0],
-          decoration: const InputDecoration(labelText: 'Base URL'),
+          decoration: InputDecoration(
+            labelText: copy.settingsEndpointLabel,
+            helperText: copy.settingsEndpointHelp,
+            helperMaxLines: 3,
+          ),
         ),
         const SizedBox(height: 16),
         TextField(
@@ -113,37 +128,44 @@ class _ModelPageState extends State<ModelPage> {
           obscureText: true,
           enableSuggestions: false,
           autocorrect: false,
-          decoration: const InputDecoration(
-            labelText: 'API Key',
-            helperText: '只保存在加密保险箱中',
+          decoration: InputDecoration(
+            labelText: copy.settingsKeyLabel,
+            helperText: copy.settingsKeyHelp,
+            helperMaxLines: 3,
           ),
         ),
         const SizedBox(height: 16),
         TextField(
           controller: f[1],
-          decoration: const InputDecoration(labelText: '模型 ID'),
+          decoration: InputDecoration(
+            labelText: copy.settingsModelLabel,
+            helperText: copy.settingsModelHelp,
+            helperMaxLines: 3,
+          ),
         ),
         const SizedBox(height: 16),
         DropdownButtonFormField<String>(
           initialValue: p,
-          decoration: const InputDecoration(labelText: '接口协议'),
-          items: [
-            'OpenAI 兼容',
-            'Anthropic',
-          ].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
+          decoration: InputDecoration(
+            labelText: copy.settingsProtocolLabel,
+            helperText: copy.settingsProtocolHelp,
+            helperMaxLines: 3,
+          ),
+          items: ['OpenAI 兼容', 'Anthropic']
+              .map(
+                (v) => DropdownMenuItem(
+                  value: v,
+                  child: Text(
+                    v == 'Anthropic'
+                        ? copy.settingsProtocolAnthropic
+                        : copy.settingsProtocolOpenAi,
+                  ),
+                ),
+              )
+              .toList(),
           onChanged: (v) {
             if (v != null) change(v);
           },
-        ),
-        const SizedBox(height: 16),
-        TextField(
-          controller: f[3],
-          minLines: 3,
-          maxLines: 6,
-          decoration: const InputDecoration(
-            labelText: '自定义提示词（可留空）',
-            alignLabelWithHint: true,
-          ),
         ),
       ],
     ),
@@ -152,19 +174,23 @@ class _ModelPageState extends State<ModelPage> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text('AI 模型配置', style: Theme.of(context).textTheme.headlineMedium),
+      Text(
+        copy.settingsAiTitle,
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
       const SizedBox(height: 8),
-      const Text('默认豆包 Pro；文字与图片可共用一套服务。'),
-      const SectionTitle('文字模型'),
+      Text(copy.settingsAiIntroduction),
+      SectionTitle(copy.settingsTextModelSection),
       fields(text, protocol, (v) => setState(() => protocol = v)),
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
-        title: const Text('图片模型独立配置'),
+        title: Text(copy.settingsSeparateVision),
+        subtitle: Text(copy.settingsSeparateVisionHelp),
         value: separate,
         onChanged: (v) => setState(() => separate = v),
       ),
       if (separate) ...[
-        const SectionTitle('图片识别模型'),
+        SectionTitle(copy.settingsVisionModelSection),
         fields(
           vision,
           visionProtocol,
@@ -178,31 +204,43 @@ class _ModelPageState extends State<ModelPage> {
         children: [
           OutlinedButton(
             onPressed: busy ? null : () => test(false),
-            child: Text(busy ? '连接中…' : '测试文字连接'),
+            child: Text(
+              busy ? copy.settingsConnecting : copy.settingsTestTextConnection,
+            ),
           ),
           if (separate)
             OutlinedButton(
               onPressed: busy ? null : () => test(true),
-              child: const Text('测试图片模型连接'),
+              child: Text(copy.settingsTestVisionConnection),
             ),
         ],
       ),
       const SizedBox(height: 16),
       SizedBox(
         width: double.infinity,
-        child: FilledButton(onPressed: save, child: const Text('加密保存配置')),
+        child: FilledButton(
+          onPressed: save,
+          child: Text(copy.settingsSaveModelConfig),
+        ),
       ),
       const SizedBox(height: 16),
-      const Text('测试只发送虚构文字。实际提取每次先确认接收方；图片能力请用一张虚构测试卡验证。提示词初始为空。'),
-      const SectionTitle('最近提取记录'),
+      Text(copy.settingsModelTestNotice),
+      SectionTitle(copy.settingsAiAuditSection),
       for (final entry
           in (widget.preferences.vault?.settings['aiAudit'] as List? ?? [])
               .take(5))
         Text(
-          '${entry['at']} · ${entry['type'] == 'image' ? '图片' : '文字'} · ${entry['status']}',
+          copy.settingsAiAudit(
+            (formatStoredTime(entry['at'] as String? ?? '')).toString(),
+            (entry['type'] == 'image'
+                    ? copy.settingsAuditImage
+                    : copy.settingsAuditText)
+                .toString(),
+            (entry['status']).toString(),
+          ),
           style: Theme.of(context).textTheme.bodySmall,
         ),
-      const Text('只记录时间、类型和结果，不记录资料正文。', style: TextStyle(fontSize: 11)),
+      Text(copy.settingsAuditPrivacy, style: TextStyle(fontSize: 11)),
       const PrivacyNotice(),
     ],
   );
@@ -239,25 +277,26 @@ class SettingsPage extends StatelessWidget {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text('安全与同步', style: Theme.of(context).textTheme.headlineMedium),
-      const SizedBox(height: 8),
-      Text('资料加密保存在此设备，完全离线可用。', style: Theme.of(context).textTheme.bodySmall),
-      const SectionTitle('解锁与保护'),
+      PageHeading(copy.settingsTitle, subtitle: copy.settingsIntroduction),
+      SectionTitle(copy.settingsProtectionSection),
       Surface(
-        padding: const EdgeInsets.all(4),
+        padding: EdgeInsets.zero,
         child: Column(
           children: [
-            const ListTile(
+            appListTile(
               leading: Icon(Icons.key_outlined),
-              title: Text('主密码已设置'),
-              subtitle: Text('用于解封此设备上的资料库', style: TextStyle(fontSize: 11)),
+              title: Text(copy.settingsPasswordConfigured),
+              subtitle: Text(
+                copy.settingsPasswordPurpose,
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
             ),
             SwitchListTile(
               secondary: const Icon(Icons.fingerprint_rounded),
-              title: const Text('指纹 / 人脸解锁'),
-              subtitle: const Text(
-                '仅支持系统强生物识别；不可用时使用主密码',
-                style: TextStyle(fontSize: 11),
+              title: Text(copy.settingsBiometric),
+              subtitle: Text(
+                copy.settingsBiometricHelp,
+                style: Theme.of(context).textTheme.bodySmall,
               ),
               value: controller.biometricEnabled,
               onChanged: controller.busy
@@ -269,22 +308,27 @@ class SettingsPage extends StatelessWidget {
                           : controller.disableBiometric,
                     ),
             ),
-            ListTile(
+            appListTile(
               leading: const Icon(Icons.timer_outlined),
-              title: const Text('无操作自动锁定'),
-              subtitle: const Text(
-                '切后台保留会话；闲置超时或重新启动需解锁',
-                style: TextStyle(fontSize: 11),
+              title: Text(copy.settingsIdleLock),
+              subtitle: Text(
+                copy.settingsIdleLockHelp,
+                style: Theme.of(context).textTheme.bodySmall,
               ),
             ),
             Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+              padding: const EdgeInsets.symmetric(horizontal: Space.lg),
               child: DropdownButtonFormField<int>(
                 initialValue: controller.lockMinutes,
-                decoration: const InputDecoration(labelText: '锁定时间'),
+                decoration: InputDecoration(
+                  labelText: copy.settingsLockDurationLabel,
+                ),
                 items: [1, 5, 15]
                     .map(
-                      (n) => DropdownMenuItem(value: n, child: Text('$n 分钟')),
+                      (n) => DropdownMenuItem(
+                        value: n,
+                        child: Text(copy.settingsLockMinutes((n).toString())),
+                      ),
                     )
                     .toList(),
                 onChanged: (v) {
@@ -294,22 +338,22 @@ class SettingsPage extends StatelessWidget {
                 },
               ),
             ),
-            const SizedBox(height: 16),
+            const SizedBox(height: Space.lg),
             SwitchListTile(
               secondary: const Icon(Icons.screenshot_monitor_outlined),
-              title: const Text('截屏与录屏保护'),
-              subtitle: const Text(
-                '防止系统截屏、录屏与任务预览泄露',
-                style: TextStyle(fontSize: 11),
+              title: Text(copy.settingsScreenProtection),
+              subtitle: Text(
+                copy.settingsScreenProtectionHelp,
+                style: Theme.of(context).textTheme.bodySmall,
               ),
               value: controller.screenProtection,
               onChanged: (value) async {
                 if (!value &&
                     !await confirmAction(
                       context,
-                      title: '允许截屏与录屏？',
-                      message: '关闭后，系统截图、录屏和投屏可能捕获当前解锁资料。',
-                      action: '允许截屏',
+                      title: copy.settingsAllowCaptureTitle,
+                      message: copy.settingsAllowCaptureDisclosure,
+                      action: copy.settingsAllowCapture,
                     )) {
                   return;
                 }
@@ -324,72 +368,77 @@ class SettingsPage extends StatelessWidget {
           ],
         ),
       ),
-      const SizedBox(height: 20),
+      const SizedBox(height: Space.xl),
       SizedBox(
         width: double.infinity,
-        child: FilledButton.icon(
+        child: AppButtons.primaryIcon(
           onPressed: controller.lock,
           icon: const Icon(Icons.lock_outline_rounded),
-          label: const Text('立即锁定资料库'),
+          label: Text(copy.settingsLockNow),
         ),
       ),
-      ListTile(
+      appListTile(
         leading: const Icon(Icons.password),
-        title: const Text('更改主密码'),
+        title: Text(copy.settingsChangePassword),
         onTap: () => changePasswordDialog(context, controller),
       ),
-      const SectionTitle('Android 系统集成'),
-      ListTile(
+      SectionTitle(copy.settingsIntegrationSection),
+      const CredentialProviderSetting(),
+      appListTile(
         leading: const Icon(Icons.auto_fix_high),
-        title: const Text('启用系统自动填写'),
+        title: Text(copy.settingsEnableAutofill),
         onTap: () => systemAction(context, PlatformBridge.autofillSettings),
       ),
-      ListTile(
+      appListTile(
         leading: const Icon(Icons.shortcut),
-        title: const Text('添加桌面长按快捷方式'),
+        title: Text(copy.settingsAddShortcuts),
         onTap: () => systemAction(context, PlatformBridge.shortcuts),
       ),
-      ListTile(
+      appListTile(
         leading: const Icon(Icons.notifications_none),
-        title: const Text('显示隐私状态通知'),
-        subtitle: const Text('只显示打开入口，不显示任何密码或验证码'),
+        title: Text(copy.settingsShowNotification),
+        subtitle: Text(copy.settingsNotificationPrivacy),
         onTap: () => systemAction(context, () => PlatformBridge.notify('')),
       ),
-      const SectionTitle('外观'),
+      SectionTitle(copy.settingsAppearanceSection),
       Surface(
-        padding: const EdgeInsets.all(4),
+        padding: EdgeInsets.zero,
         child: SwitchListTile(
           secondary: const Icon(Icons.contrast_rounded),
-          title: const Text('浅色外观'),
+          title: Text(copy.settingsLightTheme),
           value: light,
           onChanged: (_) => changeTheme(),
         ),
       ),
-      const SectionTitle('连接与配置'),
-      ListTile(
+      SectionTitle(copy.settingsConnectionsSection),
+      appListTile(
         leading: const Icon(Icons.auto_awesome_outlined),
-        title: const Text('AI 模型配置'),
-        subtitle: const Text(
-          '豆包 Pro · 可配置文字与图片模型',
-          style: TextStyle(fontSize: 11),
+        title: Text(copy.settingsAiTitle),
+        subtitle: Text(
+          copy.settingsAiSettingsSummary,
+          style: Theme.of(context).textTheme.bodySmall,
         ),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => open('models'),
       ),
-      ListTile(
+      appListTile(
         leading: const Icon(Icons.alternate_email_rounded),
-        title: const Text('邮箱授权管理'),
+        title: Text(copy.settingsOpenMailSettings),
         subtitle: Text(
-          '已配置 ${(controller.repository?.settings['mailAccounts'] as List? ?? []).length} 个邮箱',
-          style: const TextStyle(fontSize: 11),
+          copy.settingsMailboxCount(
+            ((controller.repository?.settings['mailAccounts'] as List? ?? [])
+                    .length)
+                .toString(),
+          ),
+          style: Theme.of(context).textTheme.bodySmall,
         ),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => open('mail'),
       ),
-      const SectionTitle('同步与恢复'),
-      ListTile(
+      SectionTitle(copy.settingsSyncSection),
+      appListTile(
         leading: const Icon(Icons.cloud_sync_outlined),
-        title: const Text('加密备份、恢复与 WebDAV 同步'),
+        title: Text(copy.settingsOpenBackup),
         trailing: const Icon(Icons.chevron_right),
         onTap: () => open('backup'),
       ),
@@ -404,9 +453,9 @@ Future<void> systemAction(
 ) async {
   try {
     await action();
-    if (context.mounted) feedback(context, '已请求系统操作');
+    if (context.mounted) feedback(context, copy.settingsSystemRequested);
   } catch (_) {
-    if (context.mounted) feedback(context, '系统操作不可用，请在 Android 设置中检查。');
+    if (context.mounted) feedback(context, copy.settingsSystemUnavailable);
   }
 }
 
@@ -420,7 +469,7 @@ Future<void> changePasswordDialog(
   final accepted = await showDialog<bool>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: const Text('更改主密码'),
+      title: Text(copy.settingsChangePassword),
       content: SingleChildScrollView(
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -430,7 +479,9 @@ Future<void> changePasswordDialog(
               obscureText: true,
               autocorrect: false,
               enableSuggestions: false,
-              decoration: const InputDecoration(labelText: '当前主密码'),
+              decoration: InputDecoration(
+                labelText: copy.settingsCurrentPasswordLabel,
+              ),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -438,7 +489,9 @@ Future<void> changePasswordDialog(
               obscureText: true,
               autocorrect: false,
               enableSuggestions: false,
-              decoration: const InputDecoration(labelText: '新主密码（至少 12 字符）'),
+              decoration: InputDecoration(
+                labelText: copy.settingsNewPasswordLabel,
+              ),
             ),
             const SizedBox(height: 12),
             TextField(
@@ -446,27 +499,29 @@ Future<void> changePasswordDialog(
               obscureText: true,
               autocorrect: false,
               enableSuggestions: false,
-              decoration: const InputDecoration(labelText: '再次输入新主密码'),
+              decoration: InputDecoration(
+                labelText: copy.settingsRepeatPasswordLabel,
+              ),
             ),
             const SizedBox(height: 12),
-            const Text('更改后需重新启用生物识别；已有备份仍使用各自的备份口令。'),
+            Text(copy.settingsChangePasswordNotice),
           ],
         ),
       ),
       actions: [
         TextButton(
           onPressed: () => Navigator.pop(ctx, false),
-          child: const Text('取消'),
+          child: Text(copy.settingsCancelChange),
         ),
         FilledButton(
           onPressed: () {
             if (next.text == repeat.text && next.text.runes.length >= 12) {
               Navigator.pop(ctx, true);
             } else {
-              feedback(ctx, '新密码至少 12 字符，且两次输入须一致');
+              feedback(ctx, copy.settingsPasswordInvalid);
             }
           },
-          child: const Text('确认更改'),
+          child: Text(copy.settingsConfirmPasswordChange),
         ),
       ],
     ),
@@ -474,7 +529,7 @@ Future<void> changePasswordDialog(
   try {
     if (accepted == true) {
       await controller.changePassword(old.text, next.text);
-      if (context.mounted) feedback(context, '主密码已更新');
+      if (context.mounted) feedback(context, copy.settingsPasswordChanged);
     }
   } on VaultFailure catch (e) {
     if (context.mounted) feedback(context, e.message);

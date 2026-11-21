@@ -188,6 +188,8 @@ void main() {
         await tester.pumpAndSettle();
         await tester.tap(find.text('首页'));
       } else {
+        await tester.tap(find.text('网站/应用账号'));
+        await tester.pumpAndSettle();
         await tester.ensureVisible(find.text('添加自定义字段'));
         await tester.tap(find.text('添加自定义字段'));
       }

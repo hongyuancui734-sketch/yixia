@@ -1,9 +1,13 @@
+import '../localization.dart';
+import '../domain/password_health.dart';
+
 import 'dart:async';
 
 import 'package:flutter/material.dart';
 
 import '../data/vault_repository.dart';
 import '../design/components.dart';
+import '../utils/time_format.dart';
 import '../design/theme.dart';
 import '../domain/vault_item.dart';
 import '../platform/platform_bridge.dart';
@@ -38,7 +42,7 @@ class _MailPageState extends State<MailPage> {
     final value = email.text.trim();
     if (!RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(value) ||
         (provider == 'QQ' && secret.text.trim().isEmpty)) {
-      feedback(context, '请填写邮箱地址；QQ 还需填写专用授权码。');
+      feedback(context, copy.mailAccountRequired);
       return;
     }
     final current = accounts(widget.vault);
@@ -63,18 +67,18 @@ class _MailPageState extends State<MailPage> {
       secret.clear();
       email.clear();
       setState(() {});
-      feedback(context, '邮箱配置已加密保存；请在验证码中心读取验证连接。');
+      feedback(context, copy.mailConfigSaved);
     }
   }
 
   Future<void> remove(MailAccount account) async {
     if (!await confirmAction(
       context,
-      title: '解除邮箱连接？',
+      title: copy.mailDisconnectTitle,
       message: account.provider == 'Gmail'
-          ? '将请求 Google 撤销授权，并删除本地连接。'
-          : '删除本地授权码。QQ 服务端授权码请到邮箱设置撤销。',
-      action: '解除连接',
+          ? copy.mailGmailDisconnectDisclosure
+          : copy.mailQqDisconnectDisclosure,
+      action: copy.mailDisconnect,
     )) {
       return;
     }
@@ -92,7 +96,7 @@ class _MailPageState extends State<MailPage> {
       });
       setState(() {});
     } catch (_) {
-      if (mounted) feedback(context, '撤销未成功，请在 Google 账号第三方授权页面撤销后重试。');
+      if (mounted) feedback(context, copy.mailRevokeFailed);
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -102,29 +106,48 @@ class _MailPageState extends State<MailPage> {
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      Text('邮箱授权管理', style: Theme.of(context).textTheme.headlineMedium),
+      Text(
+        copy.mailSettingsTitle,
+        style: Theme.of(context).textTheme.headlineMedium,
+      ),
       const SizedBox(height: 10),
-      const Text('Gmail 使用系统 OAuth，只读邮件；QQ 使用 IMAP TLS 和专用授权码。'),
-      const SectionTitle('已配置邮箱'),
+      Text(copy.mailSettingsIntroduction),
+      SectionTitle(copy.mailConfiguredSection),
       for (final a in accounts(widget.vault))
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.alternate_email),
           title: Text(a.email),
-          subtitle: Text('${a.provider} · 读取时验证授权'),
+          subtitle: Text(
+            copy.mailProviderStatus(
+              (a.provider == 'QQ' ? copy.mailProviderQq : a.provider)
+                  .toString(),
+            ),
+          ),
           trailing: IconButton(
-            tooltip: '解除连接',
+            tooltip: copy.mailDisconnect,
             onPressed: busy ? null : () => remove(a),
             icon: const Icon(Icons.link_off),
           ),
         ),
-      const SectionTitle('添加或更新'),
+      SectionTitle(copy.mailAddSection),
       DropdownButtonFormField<String>(
         initialValue: provider,
-        items: [
-          'Gmail',
-          'QQ',
-        ].map((v) => DropdownMenuItem(value: v, child: Text(v))).toList(),
+        decoration: InputDecoration(
+          labelText: copy.mailProviderLabel,
+          helperText: copy.mailProviderHelp,
+          helperMaxLines: 3,
+        ),
+        items: ['Gmail', 'QQ']
+            .map(
+              (v) => DropdownMenuItem(
+                value: v,
+                child: Text(
+                  v == 'QQ' ? copy.mailProviderQq : copy.mailProviderGmail,
+                ),
+              ),
+            )
+            .toList(),
         onChanged: (v) => setState(() => provider = v!),
       ),
       const SizedBox(height: 16),
@@ -133,7 +156,11 @@ class _MailPageState extends State<MailPage> {
         keyboardType: TextInputType.emailAddress,
         autocorrect: false,
         enableSuggestions: false,
-        decoration: const InputDecoration(labelText: '邮箱地址'),
+        decoration: InputDecoration(
+          labelText: copy.mailAddressLabel,
+          helperText: copy.mailAddressHelp,
+          helperMaxLines: 3,
+        ),
       ),
       if (provider == 'QQ') ...[
         const SizedBox(height: 16),
@@ -142,14 +169,21 @@ class _MailPageState extends State<MailPage> {
           obscureText: true,
           autocorrect: false,
           enableSuggestions: false,
-          decoration: const InputDecoration(labelText: 'IMAP 专用授权码（不是 QQ 密码）'),
+          decoration: InputDecoration(
+            labelText: copy.mailAuthorizationLabel,
+            helperText: copy.mailAuthorizationHelp,
+            helperMaxLines: 3,
+          ),
         ),
       ],
       const SizedBox(height: 18),
-      FilledButton(onPressed: save, child: const Text('加密保存邮箱配置')),
+      FilledButton(onPressed: save, child: Text(copy.mailSaveConfig)),
       const SizedBox(height: 18),
-      const Text(
-        'Gmail 前置设置：Google Cloud 启用 Gmail API，注册此 App 的 Android OAuth 客户端（包名与签名 SHA-1），把自己的邮箱加入测试用户。设备需要 Google Play 服务。详见交付操作清单。',
+      Text(copy.mailGmailRequirement),
+      ExpansionTile(
+        tilePadding: EdgeInsets.zero,
+        title: Text(copy.mailGmailHelpTitle),
+        children: [Text(copy.mailGmailDeveloperHelp)],
       ),
       const PrivacyNotice(),
     ],
@@ -163,11 +197,13 @@ class SecurityPage extends StatefulWidget {
     required this.open,
     required this.review,
     this.tasksOnly = false,
+    this.search,
   });
   final VaultRepository vault;
   final ValueChanged<String> open;
   final ValueChanged<VaultItem> review;
   final bool tasksOnly;
+  final ValueChanged<String>? search;
   @override
   State<SecurityPage> createState() => _SecurityPageState();
 }
@@ -177,7 +213,7 @@ class _SecurityPageState extends State<SecurityPage> {
   final List<SecurityMail> messages = [];
   final Map<String, String> states = {};
   bool busy = false;
-  String filter = '全部';
+  String filter = copy.mailFilterAll;
   Timer? timer;
   @override
   void initState() {
@@ -213,7 +249,7 @@ class _SecurityPageState extends State<SecurityPage> {
           final auth = await PlatformBridge.gmailAuthorize(account.email);
           if (!mounted) break;
           if (auth['pending'] == true) {
-            states[account.email] = '请完成系统授权，返回后继续读取。';
+            states[account.email] = copy.mailAuthorizationPending;
             // Keep one system authorization flow active. The return event
             // reloads this page and resumes reading the configured accounts.
             break;
@@ -224,12 +260,12 @@ class _SecurityPageState extends State<SecurityPage> {
         }
         if (!mounted) break;
         messages.addAll(data);
-        states[account.email] = '读取成功 · ${data.length} 封相关邮件';
+        states[account.email] = copy.mailReadCount((data.length).toString());
       } on ServiceFailure catch (e) {
         if (mounted) states[account.email] = e.message;
       } catch (_) {
         if (mounted) {
-          states[account.email] = '授权未完成。请检查 Google Play 服务和 OAuth 配置，然后重试。';
+          states[account.email] = copy.mailAuthorizationFailed;
         }
       }
     }
@@ -252,7 +288,11 @@ class _SecurityPageState extends State<SecurityPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                '发件人：${mail.sender}\n邮箱：${mail.account}\n${mail.received.toLocal()}',
+                copy.mailEnvelope(
+                  (mail.sender).toString(),
+                  (mail.account).toString(),
+                  (formatTime(mail.received)).toString(),
+                ),
               ),
               const SizedBox(height: 16),
               Text(mail.text),
@@ -262,13 +302,18 @@ class _SecurityPageState extends State<SecurityPage> {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text('链接域名：${Uri.tryParse(link)?.host ?? "未知"}'),
+                      Text(
+                        copy.mailLinkDomain(
+                          (Uri.tryParse(link)?.host ?? copy.mailUnknownDomain)
+                              .toString(),
+                        ),
+                      ),
                       TextButton(
                         onPressed: () async {
                           await SecureClipboard.copy(link);
-                          if (ctx.mounted) feedback(ctx, '链接已复制，请先核对发件人和域名');
+                          if (ctx.mounted) feedback(ctx, copy.mailLinkCopied);
                         },
-                        child: const Text('复制此验证链接'),
+                        child: Text(copy.mailCopyLink),
                       ),
                     ],
                   ),
@@ -279,7 +324,7 @@ class _SecurityPageState extends State<SecurityPage> {
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(ctx),
-            child: const Text('关闭'),
+            child: Text(copy.mailClose),
           ),
         ],
       ),
@@ -288,10 +333,11 @@ class _SecurityPageState extends State<SecurityPage> {
 
   @override
   Widget build(BuildContext context) {
+    final health = passwordHealth(widget.vault.items);
     final visible = messages
         .where(
           (m) =>
-              (filter == '全部' || m.account == filter) &&
+              (filter == copy.mailFilterAll || m.account == filter) &&
               (!widget.tasksOnly || m.category != '验证码') &&
               !(widget.vault.settings['handledMail'] as List? ?? []).contains(
                 '${m.account}:${m.id}',
@@ -305,54 +351,76 @@ class _SecurityPageState extends State<SecurityPage> {
           children: [
             Expanded(
               child: Text(
-                widget.tasksOnly ? '待处理事项' : '验证码与安全中心',
+                widget.tasksOnly ? copy.mailTasksTitle : copy.mailSecurityTitle,
                 style: Theme.of(context).textTheme.titleLarge,
               ),
             ),
           ],
         ),
         const SizedBox(height: 8),
-        const Text('仅本次解锁会话保留。验证码可能已失效，以服务端为准。'),
+        if (!widget.tasksOnly) ...[
+          SectionTitle(copy.passwordHealthTitle),
+          Text(copy.passwordHealthHelp),
+          if (health.isEmpty) Text(copy.passwordHealthClear),
+          for (final issue in health)
+            ListTile(
+              contentPadding: EdgeInsets.zero,
+              title: Text(issue.item.title),
+              subtitle: Text(
+                issue.reused
+                    ? copy.passwordHealthReused
+                    : copy.passwordHealthWeak,
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => widget.review(issue.item),
+            ),
+          const SizedBox(height: Space.xl),
+        ],
+        Text(copy.mailSessionNotice),
         const SizedBox(height: 16),
         FilledButton.icon(
           onPressed: busy ? null : refresh,
           icon: const Icon(Icons.refresh),
-          label: Text(busy ? '正在读取…' : '读取最新邮件 / 重新授权'),
+          label: Text(busy ? copy.mailReading : copy.mailReadLatest),
         ),
         const SizedBox(height: 16),
         if (accounts(widget.vault).isEmpty)
           StatePanel(
             icon: Icons.mail_outline,
-            title: '尚未连接邮箱',
-            message: '请在设置 → 邮箱授权管理中添加 Gmail 或 QQ 邮箱。',
+            title: copy.mailNoAccountTitle,
+            message: copy.mailNoAccountMessage,
           ),
         if (accounts(widget.vault).isNotEmpty)
           DropdownButtonFormField<String>(
             isExpanded: true,
             initialValue: filter,
-            items: ['全部', ...accounts(widget.vault).map((a) => a.email).toSet()]
-                .map(
-                  (v) => DropdownMenuItem(
-                    value: v,
-                    child: Text(v, overflow: TextOverflow.ellipsis),
-                  ),
-                )
-                .toList(),
+            items:
+                [
+                      copy.mailFilterAll,
+                      ...accounts(widget.vault).map((a) => a.email).toSet(),
+                    ]
+                    .map(
+                      (v) => DropdownMenuItem(
+                        value: v,
+                        child: Text(v, overflow: TextOverflow.ellipsis),
+                      ),
+                    )
+                    .toList(),
             onChanged: (v) => setState(() => filter = v!),
           ),
         for (final s in states.entries)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 10),
             child: Text(
-              '${s.key}：${s.value}',
+              copy.mailReadState(s.key, s.value),
               style: Theme.of(context).textTheme.bodySmall,
             ),
           ),
         if (!busy && visible.isEmpty && states.isNotEmpty)
-          const StatePanel(
+          StatePanel(
             icon: Icons.mark_email_read_outlined,
-            title: '没有相关邮件',
-            message: '读取最近 2 天、最多 30 封邮件；不会下载远程图片或执行邮件内容。',
+            title: copy.mailEmptyTitle,
+            message: copy.mailEmptyMessage,
           ),
         for (final mail in visible)
           Padding(
@@ -365,10 +433,12 @@ class _SecurityPageState extends State<SecurityPage> {
                     spacing: 8,
                     runSpacing: 8,
                     children: [
-                      Pill(mail.category),
+                      Pill(mail.categoryLabel),
                       if (mail.code != null)
                         Pill(
-                          mail.expired ? '可能已过期' : '最近收到',
+                          mail.expired
+                              ? copy.mailPossiblyExpired
+                              : copy.mailRecentlyReceived,
                           color: mail.expired ? Palette.muted : Palette.mint,
                         ),
                     ],
@@ -380,7 +450,11 @@ class _SecurityPageState extends State<SecurityPage> {
                   ),
                   const SizedBox(height: 8),
                   Text(
-                    '${mail.sender}\n${mail.account} · ${mail.received.toLocal()}',
+                    copy.mailReceivedMetadata(
+                      mail.sender,
+                      mail.account,
+                      formatTime(mail.received),
+                    ),
                     style: Theme.of(context).textTheme.bodySmall,
                   ),
                   if (mail.code != null)
@@ -393,11 +467,11 @@ class _SecurityPageState extends State<SecurityPage> {
                           ),
                         ),
                         IconButton(
-                          tooltip: '复制验证码',
+                          tooltip: copy.mailCopyCode,
                           onPressed: () async {
                             await SecureClipboard.copy(mail.code!);
                             if (context.mounted) {
-                              feedback(context, '已复制，30 秒后自动清除');
+                              feedback(context, copy.mailCodeCopied);
                             }
                           },
                           icon: const Icon(Icons.copy),
@@ -409,17 +483,21 @@ class _SecurityPageState extends State<SecurityPage> {
                     children: [
                       TextButton(
                         onPressed: () => preview(mail),
-                        child: const Text('查看邮件与链接'),
+                        child: Text(copy.mailViewMail),
                       ),
                       if (mail.category == '注册成功')
                         TextButton(
                           onPressed: () => widget.review(
                             VaultItem(
                               id: widget.vault.newId(),
-                              title: '待核对 · ${mail.subject}'.substring(
-                                0,
-                                ('待核对 · ${mail.subject}').length.clamp(0, 160),
-                              ),
+                              title: copy
+                                  .mailPendingTitle((mail.subject).toString())
+                                  .substring(
+                                    0,
+                                    (copy.mailPendingTitle(
+                                      (mail.subject).toString(),
+                                    )).length.clamp(0, 160),
+                                  ),
                               kind: ItemKind.account,
                               fields: {
                                 '账号': mail.account,
@@ -429,7 +507,7 @@ class _SecurityPageState extends State<SecurityPage> {
                               tags: const ['待核对'],
                             ),
                           ),
-                          child: const Text('核对并创建账号'),
+                          child: Text(copy.mailCreateAccount),
                         ),
                       if (mail.category != '验证码')
                         TextButton(
@@ -449,12 +527,19 @@ class _SecurityPageState extends State<SecurityPage> {
                               setState(() {});
                             }
                           },
-                          child: const Text('标记已处理'),
+                          child: Text(copy.mailMarkProcessed),
                         ),
                       if (mail.category == '密码重置')
                         TextButton(
-                          onPressed: () => widget.open('library'),
-                          child: const Text('检查资料库记录'),
+                          onPressed: () {
+                            final search = widget.search;
+                            if (search != null) {
+                              search(mail.account);
+                            } else {
+                              widget.open('library');
+                            }
+                          },
+                          child: Text(copy.mailCheckLibrary),
                         ),
                     ],
                   ),

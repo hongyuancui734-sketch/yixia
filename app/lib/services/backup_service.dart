@@ -1,3 +1,5 @@
+import '../localization.dart';
+
 import 'dart:convert';
 import 'dart:typed_data';
 
@@ -25,7 +27,9 @@ class VaultSnapshot {
     'settings': settings,
   };
   factory VaultSnapshot.fromJson(Map<String, dynamic> json) {
-    if (json['format'] != 1) throw const ServiceFailure('不支持的备份版本。');
+    if (json['format'] != 1) {
+      throw ServiceFailure(copy.backupErrorVersion);
+    }
     final items = (json['items'] as List)
         .map((v) => VaultItem.fromJson(Map<String, dynamic>.from(v as Map)))
         .toList();
@@ -43,7 +47,7 @@ class VaultSnapshot {
         histories.values.fold<int>(items.length, (n, v) => n + v.length) >
             20000 ||
         deleted.length > 20000) {
-      throw const ServiceFailure('备份记录数超出限制或存在重复。');
+      throw ServiceFailure(copy.backupErrorRecordCount);
     }
     for (final entry in histories.entries) {
       final current = items.where((i) => i.id == entry.key).firstOrNull;
@@ -53,7 +57,7 @@ class VaultSnapshot {
           ) ||
           entry.value.map((i) => i.revision).toSet().length !=
               entry.value.length) {
-        throw const ServiceFailure('备份历史不完整。');
+        throw ServiceFailure(copy.backupErrorHistory);
       }
     }
     for (final entry in deleted.entries) {
@@ -61,7 +65,7 @@ class VaultSnapshot {
           entry.value is! Map ||
           entry.value['hash'] is! String ||
           DateTime.tryParse(entry.value['at'] as String? ?? '') == null) {
-        throw const ServiceFailure('删除记录格式无效。');
+        throw ServiceFailure(copy.backupErrorDeletion);
       }
     }
     return VaultSnapshot(
@@ -80,7 +84,7 @@ class BackupService {
   Future<Uint8List> encrypt(VaultSnapshot snapshot, String password) async {
     VaultCrypto.validatePassword(password);
     if (utf8.encode(jsonEncode(snapshot.toJson())).length > 12 * 1024 * 1024) {
-      throw const ServiceFailure('资料与历史总量超过备份上限，请整理历史后重试。');
+      throw ServiceFailure(copy.backupErrorTotalLimit);
     }
     final salt = crypto.random(16);
     final key = await crypto.derive(password, salt);
@@ -104,7 +108,7 @@ class BackupService {
         ),
       );
       if (bytes.length > maxFileBytes) {
-        throw const ServiceFailure('备份超过 24 MB，请先整理历史版本。');
+        throw ServiceFailure(copy.backupErrorSizeLimit);
       }
       return bytes;
     } finally {
@@ -113,7 +117,9 @@ class BackupService {
   }
 
   Future<VaultSnapshot> decrypt(Uint8List bytes, String password) async {
-    if (bytes.length > maxFileBytes) throw const ServiceFailure('备份文件过大。');
+    if (bytes.length > maxFileBytes) {
+      throw ServiceFailure(copy.backupErrorFileSize);
+    }
     try {
       final data = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
       if (data['format'] != 'yixia-backup' ||
@@ -138,7 +144,7 @@ class BackupService {
         key.dispose();
       }
     } catch (_) {
-      throw const ServiceFailure('无法解密备份：密码错误、文件损坏或格式不兼容。原资料未改动。');
+      throw ServiceFailure(copy.backupErrorDecrypt);
     }
   }
 
@@ -175,8 +181,12 @@ class MergePlan {
   );
   final VaultSnapshot snapshot;
   final int added, changed, removed, conflicts;
-  String get summary =>
-      '新增 $added 条 · 更新 $changed 条 · 删除 $removed 条 · 冲突副本 $conflicts 条';
+  String get summary => copy.backupPlanSummary(
+    (added).toString(),
+    (changed).toString(),
+    (removed).toString(),
+    (conflicts).toString(),
+  );
 }
 
 MergePlan mergeSnapshots(
@@ -216,7 +226,7 @@ MergePlan mergeSnapshots(
 
   void conflict(VaultItem value, List<VaultItem> history) {
     final id = crypto.newId();
-    final title = '${value.title}（冲突副本）';
+    final title = copy.backupConflictTitle(value.title);
     accept(
       clone(value, id, title.length > 160 ? title.substring(0, 160) : title),
       history.map((v) => clone(v, id, v.title)).toList(),

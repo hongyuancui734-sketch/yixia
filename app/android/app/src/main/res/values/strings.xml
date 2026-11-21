@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">忆匣</string>
+    <string name="biometric_active">正在进行生物识别，请稍候。</string>
+    <string name="biometric_unavailable">强生物识别不可用，请使用主密码。</string>
+    <string name="biometric_ended">生物识别已结束，请使用主密码或重试。</string>
+    <string name="biometric_enable">启用忆匣生物识别</string>
+    <string name="biometric_unlock">解锁忆匣</string>
+    <string name="biometric_subtitle">使用设备支持的强指纹或人脸识别解封密钥</string>
+    <string name="biometric_use_password">使用主密码</string>
+    <string name="biometric_cancelled">生物识别已取消，请使用主密码或重试。</string>
+    <string name="security_key_unavailable">设备安全密钥暂不可用，请使用主密码重试；请勿卸载或清除应用数据。</string>
+    <string name="integration_unavailable">系统操作暂不可用，请在 Android 设置中检查。</string>
+    <string name="file_selection_active">正在选择文件，请先完成当前操作。</string>
+    <string name="shortcut_new">记录资料</string>
+    <string name="shortcut_security">验证码</string>
+    <string name="shortcut_image">图片识别</string>
+    <string name="notification_channel_status">忆匣状态</string>
+    <string name="notification_title">忆匣 · 私人信息保险箱</string>
+    <string name="notification_open">点击打开；资料需解锁后查看。</string>
+    <string name="autofill_account">忆匣资料</string>
+    <string name="gmail_authorization_incomplete">Gmail 授权未完成，请重新授权。</string>
+    <string name="gmail_authorization_unavailable">Gmail 授权不可用，请检查 Google Play 服务后重试。</string>
+    <string name="gmail_revocation_failed">Gmail 授权撤销失败，请到 Google 账号授权页面检查。</string>
+    <string name="backup_saved">加密备份已保存</string>
+    <string name="backup_read_failed">无法读取备份，请检查文件和授权。</string>
+    <string name="integration_file_failed">操作未完成。图片限 8 MB、3200 万像素，备份限 24 MB；请检查文件或授权。</string>
+    <string name="activity_closed">页面已关闭，请重新操作。</string>
+    <string name="autofill_unlock_choose">解锁忆匣并选择资料</string>
+    <string name="autofill_no_account">未找到可保存的账号</string>
+    <string name="autofill_save_manually">请打开忆匣手动记录</string>
+    <string name="autofill_service_label">忆匣自动填写</string>
+    <string name="share_save_now">立即保存到忆匣</string>
+    <string name="handoff_queue_full">带入待办已满，请先处理忆匣中待保存的资料，再重试本次分享。</string>
+    <string name="credential_provider_label">忆匣密码与通行密钥</string>
+    <string name="credential_unlock">解锁忆匣以选择凭据</string>
+    <string name="credential_failed">无法验证凭据请求，请取消后从原应用重试。</string>
+</resources>

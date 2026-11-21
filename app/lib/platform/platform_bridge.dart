@@ -18,6 +18,15 @@ abstract final class PlatformBridge {
     }
   }
 
+  static Future<bool> acknowledgePending(Map<String, dynamic> value) async {
+    final id = value['handoffId'];
+    if (id == null) return false;
+    return await channel.invokeMethod<bool>('acknowledgePending', {
+          'handoffId': id,
+        }) ??
+        false;
+  }
+
   static Future<void> pickImage({bool camera = false}) =>
       channel.invokeMethod('pickImage', {'camera': camera});
   static Future<void> exportFile(Uint8List bytes) =>
@@ -27,14 +36,27 @@ abstract final class PlatformBridge {
     return bytes == null ? null : Uint8List.fromList(bytes);
   }
 
+  static Future<void> openWebsite(String url) =>
+      channel.invokeMethod('openWebsite', {'url': url});
+
+  static Future<void> dial(String phone) =>
+      channel.invokeMethod('dial', {'phone': phone});
+  static Future<Map<String, dynamic>> fillFields(
+    Map<String, String> fields, {
+    Map<String, dynamic> references = const {},
+  }) async =>
+      await channel.invokeMapMethod<String, dynamic>('fill', {
+        'fields': fields,
+        'references': references,
+      }) ??
+      {'status': 'delivered'};
+
   static Future<void> importFile() => channel.invokeMethod('importFile');
   static Future<void> autofillSettings() =>
       channel.invokeMethod('autofillSettings');
   static Future<void> shortcuts() => channel.invokeMethod('shortcuts');
   static Future<void> notify(String text) =>
       channel.invokeMethod('notify', {'text': text});
-  static Future<void> fill(String username, String password) => channel
-      .invokeMethod('fill', {'username': username, 'password': password});
   static Future<Map<String, dynamic>> gmailAuthorize(String email) async =>
       Map<String, dynamic>.from(
         (await channel.invokeMapMethod<String, dynamic>('gmailAuthorize', {

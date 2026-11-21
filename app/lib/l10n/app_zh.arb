@@ -1,0 +1,2747 @@
+{
+  "@@locale": "zh",
+  "appNavHome": "首页",
+  "@appNavHome": {
+    "description": "app.dart — appNavHome"
+  },
+  "appNavLibrary": "私人资料库",
+  "@appNavLibrary": {
+    "description": "app.dart — appNavLibrary"
+  },
+  "appNavAssistant": "AI 智能助手",
+  "@appNavAssistant": {
+    "description": "app.dart — appNavAssistant"
+  },
+  "appNavSecurity": "验证码中心",
+  "@appNavSecurity": {
+    "description": "app.dart — appNavSecurity"
+  },
+  "appNavSettings": "设置",
+  "@appNavSettings": {
+    "description": "app.dart — appNavSettings"
+  },
+  "appTitle": "忆匣 · 私人信息保险箱",
+  "@appTitle": {
+    "description": "app.dart — appTitle"
+  },
+  "appShortLibrary": "资料库",
+  "@appShortLibrary": {
+    "description": "app.dart — appShortLibrary"
+  },
+  "appShortAssistant": "助手",
+  "@appShortAssistant": {
+    "description": "app.dart — appShortAssistant"
+  },
+  "appShortSecurity": "验证码",
+  "@appShortSecurity": {
+    "description": "app.dart — appShortSecurity"
+  },
+  "appSaved": "资料已加密保存",
+  "@appSaved": {
+    "description": "app.dart — appSaved"
+  },
+  "appName": "忆匣",
+  "@appName": {
+    "description": "app.dart — appName"
+  },
+  "appSpaceBreadcrumb": "个人空间  /  {value1}",
+  "@appSpaceBreadcrumb": {
+    "description": "app.dart — appSpaceBreadcrumb",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "appEncrypted": "已加密",
+  "@appEncrypted": {
+    "description": "app.dart — appEncrypted"
+  },
+  "appLockNow": "立即锁定",
+  "@appLockNow": {
+    "description": "app.dart — appLockNow"
+  },
+  "appMySpace": "我的空间",
+  "@appMySpace": {
+    "description": "app.dart — appMySpace"
+  },
+  "appTasks": "待处理事项",
+  "@appTasks": {
+    "description": "app.dart — appTasks"
+  },
+  "appPrivacyHeading": "隐私，从边界开始",
+  "@appPrivacyHeading": {
+    "description": "app.dart — appPrivacyHeading"
+  },
+  "appPrivacySummary": "本地加密保存\n闲置超时自动锁定",
+  "@appPrivacySummary": {
+    "description": "app.dart — appPrivacySummary"
+  },
+  "appSecuritySettings": "安全与同步",
+  "@appSecuritySettings": {
+    "description": "app.dart — appSecuritySettings"
+  },
+  "appVersion": "忆匣  1.0.1  ·  LOCAL VAULT",
+  "@appVersion": {
+    "description": "app.dart — appVersion"
+  },
+  "appOverview": "空间概览",
+  "@appOverview": {
+    "description": "app.dart — appOverview"
+  },
+  "appOverviewSubtitle": "收好生活的每一面",
+  "@appOverviewSubtitle": {
+    "description": "app.dart — appOverviewSubtitle"
+  },
+  "appTipsHeading": "使用小贴士",
+  "@appTipsHeading": {
+    "description": "app.dart — appTipsHeading"
+  },
+  "appTips": "给资料加上标签，下次寻找时会更轻松。\n\n每一次修改与恢复，都需要经过你的确认。",
+  "@appTips": {
+    "description": "app.dart — appTips"
+  },
+  "appOfflineAvailable": "离线可用",
+  "@appOfflineAvailable": {
+    "description": "app.dart — appOfflineAvailable"
+  },
+  "appSyncUnconfigured": "本地加密已启用\n可在设置中连接同步",
+  "@appSyncUnconfigured": {
+    "description": "app.dart — appSyncUnconfigured"
+  },
+  "appSyncConfigured": "本地加密已启用\nWebDAV 手动同步已配置",
+  "@appSyncConfigured": {
+    "description": "app.dart — appSyncConfigured"
+  },
+  "commonConfirm": "确认",
+  "@commonConfirm": {
+    "description": "design/components.dart — commonConfirm"
+  },
+  "commonCancel": "取消",
+  "@commonCancel": {
+    "description": "design/components.dart — commonCancel"
+  },
+  "commonPrivacyNotice": "资料已加密保存在此设备，闲置超时自动锁定。\n定期导出加密备份，并将恢复码单独保管。",
+  "@commonPrivacyNotice": {
+    "description": "design/components.dart — commonPrivacyNotice"
+  },
+  "aiInputRequired": "请输入资料或选择图片。",
+  "@aiInputRequired": {
+    "description": "features/ai_page.dart — aiInputRequired"
+  },
+  "aiSendTitle": "发送本次资料给 AI？",
+  "@aiSendTitle": {
+    "description": "features/ai_page.dart — aiSendTitle"
+  },
+  "aiImageIncluded": "和这张图片",
+  "@aiImageIncluded": {
+    "description": "features/ai_page.dart — aiImageIncluded"
+  },
+  "aiSendDisclosure": "接收方：{host}\n仅发送下方文字{value2}。云端会看到明文，本地删除图片不等于服务商删除。提取后仍需你核对保存。",
+  "@aiSendDisclosure": {
+    "description": "features/ai_page.dart — aiSendDisclosure",
+    "placeholders": {
+      "host": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "aiSendAction": "发送并提取",
+  "@aiSendAction": {
+    "description": "features/ai_page.dart — aiSendAction"
+  },
+  "aiExtractionFailed": "提取未完成，请重新解锁或重试。",
+  "@aiExtractionFailed": {
+    "description": "features/ai_page.dart — aiExtractionFailed"
+  },
+  "aiImagePickerFailed": "无法打开图片入口，请检查系统相机或文件选择器。",
+  "@aiImagePickerFailed": {
+    "description": "features/ai_page.dart — aiImagePickerFailed"
+  },
+  "aiImageTitle": "图片识别",
+  "@aiImageTitle": {
+    "description": "features/ai_page.dart — aiImageTitle"
+  },
+  "aiAssistantTitle": "AI 智能助手",
+  "@aiAssistantTitle": {
+    "description": "features/ai_page.dart — aiAssistantTitle"
+  },
+  "aiIntroduction": "把零散资料整理成字段。识别结果由你检查、修改和保存。",
+  "@aiIntroduction": {
+    "description": "features/ai_page.dart — aiIntroduction"
+  },
+  "aiImageSessionNotice": "图片仅在本次解锁会话内保留。",
+  "@aiImageSessionNotice": {
+    "description": "features/ai_page.dart — aiImageSessionNotice"
+  },
+  "aiPickImage": "选择图片",
+  "@aiPickImage": {
+    "description": "features/ai_page.dart — aiPickImage"
+  },
+  "aiTakePhoto": "拍照识别",
+  "@aiTakePhoto": {
+    "description": "features/ai_page.dart — aiTakePhoto"
+  },
+  "aiInputLabel": "本次要整理的资料",
+  "@aiInputLabel": {
+    "description": "features/ai_page.dart — aiInputLabel"
+  },
+  "aiInputHint": "例如：记住家里的 Wi-Fi 名称和密码…",
+  "@aiInputHint": {
+    "description": "features/ai_page.dart — aiInputHint"
+  },
+  "aiExtracting": "正在提取…",
+  "@aiExtracting": {
+    "description": "features/ai_page.dart — aiExtracting"
+  },
+  "aiExtractPreview": "提取并预览字段",
+  "@aiExtractPreview": {
+    "description": "features/ai_page.dart — aiExtractPreview"
+  },
+  "autofillMissingPassword": "此条目没有密码字段。",
+  "@autofillMissingPassword": {
+    "description": "features/autofill_page.dart — autofillMissingPassword"
+  },
+  "autofillConfirmTitle": "填写到这个目标？",
+  "@autofillConfirmTitle": {
+    "description": "features/autofill_page.dart — autofillConfirmTitle"
+  },
+  "autofillDomainUnavailable": "未提供",
+  "@autofillDomainUnavailable": {
+    "description": "features/autofill_page.dart — autofillDomainUnavailable"
+  },
+  "autofillTargetMatched": "匹配已保存的目标。",
+  "@autofillTargetMatched": {
+    "description": "features/autofill_page.dart — autofillTargetMatched"
+  },
+  "autofillTargetMismatch": "此账号未匹配目标，请仔细核对后再填写。",
+  "@autofillTargetMismatch": {
+    "description": "features/autofill_page.dart — autofillTargetMismatch"
+  },
+  "autofillConfirmTarget": "应用：{package}\n网站：{value2}\n账号：{title}\n{value4}",
+  "@autofillConfirmTarget": {
+    "description": "features/autofill_page.dart — autofillConfirmTarget",
+    "placeholders": {
+      "package": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      },
+      "value4": {
+        "type": "String"
+      }
+    }
+  },
+  "autofillConfirmFill": "确认填写",
+  "@autofillConfirmFill": {
+    "description": "features/autofill_page.dart — autofillConfirmFill"
+  },
+  "autofillRequestExpired": "自动填写请求已过期，请返回目标应用重新触发。",
+  "@autofillRequestExpired": {
+    "description": "features/autofill_page.dart — autofillRequestExpired"
+  },
+  "autofillChooseAccount": "选择要自动填写的资料",
+  "@autofillChooseAccount": {
+    "description": "features/autofill_page.dart — autofillChooseAccount"
+  },
+  "autofillTarget": "目标应用：{package}\n目标网站：{value2}",
+  "@autofillTarget": {
+    "description": "features/autofill_page.dart — autofillTarget",
+    "placeholders": {
+      "package": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "autofillNoMatchingAccount": "没有匹配的资料",
+  "@autofillNoMatchingAccount": {
+    "description": "features/autofill_page.dart — autofillNoMatchingAccount"
+  },
+  "autofillShowAllAccounts": "显示所有可填写的资料",
+  "@autofillShowAllAccounts": {
+    "description": "features/autofill_page.dart — autofillShowAllAccounts"
+  },
+  "backupOperationFailed": "操作未完成，请检查密码长度、网络和解锁状态。",
+  "@backupOperationFailed": {
+    "description": "features/backup_page.dart — backupOperationFailed"
+  },
+  "backupChooseExportLocation": "请在系统文件选择器中选择保存位置。",
+  "@backupChooseExportLocation": {
+    "description": "features/backup_page.dart — backupChooseExportLocation"
+  },
+  "backupImportPreview": "导入预览",
+  "@backupImportPreview": {
+    "description": "features/backup_page.dart — backupImportPreview"
+  },
+  "backupImportSettings": "同时导入模型与邮箱配置。",
+  "@backupImportSettings": {
+    "description": "features/backup_page.dart — backupImportSettings"
+  },
+  "backupKeepLocalSettings": "保留本机配置。",
+  "@backupKeepLocalSettings": {
+    "description": "features/backup_page.dart — backupKeepLocalSettings"
+  },
+  "backupImportDisclosure": "{value1}\n冲突保留副本。{value2}",
+  "@backupImportDisclosure": {
+    "description": "features/backup_page.dart — backupImportDisclosure",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "backupConfirmImport": "确认导入",
+  "@backupConfirmImport": {
+    "description": "features/backup_page.dart — backupConfirmImport"
+  },
+  "backupImportCompleted": "导入完成。{value1}",
+  "@backupImportCompleted": {
+    "description": "features/backup_page.dart — backupImportCompleted",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "backupSyncPasswordTooShort": "同步加密口令至少 12 个字符。",
+  "@backupSyncPasswordTooShort": {
+    "description": "features/backup_page.dart — backupSyncPasswordTooShort"
+  },
+  "backupSyncConfigSaved": "同步配置已加密保存",
+  "@backupSyncConfigSaved": {
+    "description": "features/backup_page.dart — backupSyncConfigSaved"
+  },
+  "backupSyncPasswordRequired": "请填写至少 12 字符的同步加密口令。",
+  "@backupSyncPasswordRequired": {
+    "description": "features/backup_page.dart — backupSyncPasswordRequired"
+  },
+  "backupCreateRemoteTitle": "创建远端加密副本？",
+  "@backupCreateRemoteTitle": {
+    "description": "features/backup_page.dart — backupCreateRemoteTitle"
+  },
+  "backupSyncPreview": "同步预览",
+  "@backupSyncPreview": {
+    "description": "features/backup_page.dart — backupSyncPreview"
+  },
+  "backupSyncDisclosure": "{value1}\n远端：{host}\n服务器仅接收加密文件；AI 密钥、邮箱授权码和本机设置不随同步迁移。",
+  "@backupSyncDisclosure": {
+    "description": "features/backup_page.dart — backupSyncDisclosure",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "host": {
+        "type": "String"
+      }
+    }
+  },
+  "backupConfirmSync": "确认同步",
+  "@backupConfirmSync": {
+    "description": "features/backup_page.dart — backupConfirmSync"
+  },
+  "backupPreviewChanged": "预览后资料发生变化，请重新同步。",
+  "@backupPreviewChanged": {
+    "description": "features/backup_page.dart — backupPreviewChanged"
+  },
+  "backupSyncCompleted": "同步成功。{value1}",
+  "@backupSyncCompleted": {
+    "description": "features/backup_page.dart — backupSyncCompleted",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "backupTitle": "加密备份与同步",
+  "@backupTitle": {
+    "description": "features/backup_page.dart — backupTitle"
+  },
+  "backupIntroduction": "换设备时先创建新保险箱，再导入备份。备份口令独立于主密码，丢失后无法解密。",
+  "@backupIntroduction": {
+    "description": "features/backup_page.dart — backupIntroduction"
+  },
+  "backupOfflineSection": "离线备份",
+  "@backupOfflineSection": {
+    "description": "features/backup_page.dart — backupOfflineSection"
+  },
+  "backupPasswordLabel": "备份口令 / 恢复码（至少 12 字符）",
+  "@backupPasswordLabel": {
+    "description": "features/backup_page.dart — backupPasswordLabel"
+  },
+  "backupPasswordHelp": "导出时自行设置或点击下方生成恢复码；导入时填写该备份原有的口令或恢复码。",
+  "@backupPasswordHelp": {
+    "description": "features/backup_page.dart — backupPasswordHelp"
+  },
+  "backupRecoveryCodeTitle": "离线保管这份恢复码",
+  "@backupRecoveryCodeTitle": {
+    "description": "features/backup_page.dart — backupRecoveryCodeTitle"
+  },
+  "backupRecoveryCodeDisclosure": "{code}\n\n此码只解密使用它导出的备份。请抄写或保存到独立安全位置，不要仅放在本保险箱中。",
+  "@backupRecoveryCodeDisclosure": {
+    "description": "features/backup_page.dart — backupRecoveryCodeDisclosure",
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "backupRecoveryCodeAcknowledged": "已妥善保管",
+  "@backupRecoveryCodeAcknowledged": {
+    "description": "features/backup_page.dart — backupRecoveryCodeAcknowledged"
+  },
+  "backupGenerateRecoveryCode": "生成随机恢复码",
+  "@backupGenerateRecoveryCode": {
+    "description": "features/backup_page.dart — backupGenerateRecoveryCode"
+  },
+  "backupIncludeCredentials": "备份包含模型和邮箱凭据",
+  "@backupIncludeCredentials": {
+    "description": "features/backup_page.dart — backupIncludeCredentials"
+  },
+  "backupCredentialsHelp": "凭据取自已保存的模型和邮箱配置，按备份需要选择。",
+  "@backupCredentialsHelp": {
+    "description": "features/backup_page.dart — backupCredentialsHelp"
+  },
+  "backupExport": "导出加密备份",
+  "@backupExport": {
+    "description": "features/backup_page.dart — backupExport"
+  },
+  "backupSelectFile": "选择备份文件",
+  "@backupSelectFile": {
+    "description": "features/backup_page.dart — backupSelectFile"
+  },
+  "backupSelectedBytes": "已读取加密备份 · {count} 字节",
+  "@backupSelectedBytes": {
+    "description": "features/backup_page.dart — backupSelectedBytes",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "backupImportCredentials": "同时导入备份中的设置和凭据",
+  "@backupImportCredentials": {
+    "description": "features/backup_page.dart — backupImportCredentials"
+  },
+  "backupImportCredentialsHelp": "设置和凭据取自所选备份，确认需要后再勾选。",
+  "@backupImportCredentialsHelp": {
+    "description": "features/backup_page.dart — backupImportCredentialsHelp"
+  },
+  "backupDecryptPreview": "解密并预览导入",
+  "@backupDecryptPreview": {
+    "description": "features/backup_page.dart — backupDecryptPreview"
+  },
+  "backupWebdavSection": "端到端加密同步 · WebDAV",
+  "@backupWebdavSection": {
+    "description": "features/backup_page.dart — backupWebdavSection"
+  },
+  "backupWebdavIntroduction": "先在服务器创建目录，再填写完整文件地址。所有设备使用相同的文件地址和同步加密口令。同步是手动触发，离线编辑不受影响。",
+  "@backupWebdavIntroduction": {
+    "description": "features/backup_page.dart — backupWebdavIntroduction"
+  },
+  "backupAddressLabel": "文件地址（HTTPS）",
+  "@backupAddressLabel": {
+    "description": "features/backup_page.dart — backupAddressLabel"
+  },
+  "backupAddressHelp": "从 WebDAV 服务商获取服务器地址，追加已创建的目录和文件名（如 yixia.yxb）。",
+  "@backupAddressHelp": {
+    "description": "features/backup_page.dart — backupAddressHelp"
+  },
+  "backupUsernameLabel": "WebDAV 用户名",
+  "@backupUsernameLabel": {
+    "description": "features/backup_page.dart — backupUsernameLabel"
+  },
+  "backupUsernameHelp": "从 WebDAV 服务商的账号或连接设置中获取。",
+  "@backupUsernameHelp": {
+    "description": "features/backup_page.dart — backupUsernameHelp"
+  },
+  "backupAuthorizationLabel": "WebDAV 授权码",
+  "@backupAuthorizationLabel": {
+    "description": "features/backup_page.dart — backupAuthorizationLabel"
+  },
+  "backupAuthorizationHelp": "在 WebDAV 服务商的安全设置中生成；服务商也可能称其为“应用密码”，请按其说明获取。",
+  "@backupAuthorizationHelp": {
+    "description": "features/backup_page.dart — backupAuthorizationHelp"
+  },
+  "backupSyncPasswordLabel": "同步加密口令（与服务器密码不同）",
+  "@backupSyncPasswordLabel": {
+    "description": "features/backup_page.dart — backupSyncPasswordLabel"
+  },
+  "backupSyncPasswordHelp": "首次同步时自行设置至少 12 字符的口令；其他设备填写同一口令。",
+  "@backupSyncPasswordHelp": {
+    "description": "features/backup_page.dart — backupSyncPasswordHelp"
+  },
+  "backupSaveSyncConfig": "保存同步配置",
+  "@backupSaveSyncConfig": {
+    "description": "features/backup_page.dart — backupSaveSyncConfig"
+  },
+  "backupPreviewSync": "预览并同步",
+  "@backupPreviewSync": {
+    "description": "features/backup_page.dart — backupPreviewSync"
+  },
+  "backupLastSync": "上次同步：{value1}",
+  "@backupLastSync": {
+    "description": "features/backup_page.dart — backupLastSync",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "centersBackDetail": "返回详情",
+  "@centersBackDetail": {
+    "description": "features/centers.dart — centersBackDetail"
+  },
+  "centersTitle": "修改历史与恢复",
+  "@centersTitle": {
+    "description": "features/centers.dart — centersTitle"
+  },
+  "centersCurrentVersion": "当前版本",
+  "@centersCurrentVersion": {
+    "description": "features/centers.dart — centersCurrentVersion"
+  },
+  "historyVersionFields": "v{revision} · {count} 个字段",
+  "@historyVersionFields": {
+    "description": "features/centers.dart — historyVersionFields",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "centersVersionsSection": "历史版本",
+  "@centersVersionsSection": {
+    "description": "features/centers.dart — centersVersionsSection"
+  },
+  "centersEmptyTitle": "还没有历史版本",
+  "@centersEmptyTitle": {
+    "description": "features/centers.dart — centersEmptyTitle"
+  },
+  "centersEmptyMessage": "编辑并确认保存后，旧版本会加密保存在此设备。",
+  "@centersEmptyMessage": {
+    "description": "features/centers.dart — centersEmptyMessage"
+  },
+  "centersDifferenceSummary": "对比：{value1}",
+  "@centersDifferenceSummary": {
+    "description": "features/centers.dart — centersDifferenceSummary",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "centersCompareFields": "查看字段对比",
+  "@centersCompareFields": {
+    "description": "features/centers.dart — centersCompareFields"
+  },
+  "centersRestoreTitle": "恢复到 v{revision}？",
+  "@centersRestoreTitle": {
+    "description": "features/centers.dart — centersRestoreTitle",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "centersRestoreDisclosure": "将生成新的当前版本，并保留恢复前的版本。恢复后会作为当前资料用于查找。",
+  "@centersRestoreDisclosure": {
+    "description": "features/centers.dart — centersRestoreDisclosure"
+  },
+  "centersConfirmRestore": "确认恢复",
+  "@centersConfirmRestore": {
+    "description": "features/centers.dart — centersConfirmRestore"
+  },
+  "centersRestored": "历史版本已恢复并加密保存",
+  "@centersRestored": {
+    "description": "features/centers.dart — centersRestored"
+  },
+  "centersRestoreVersion": "确认恢复此版本",
+  "@centersRestoreVersion": {
+    "description": "features/centers.dart — centersRestoreVersion"
+  },
+  "centersClearTitle": "永久清除历史？",
+  "@centersClearTitle": {
+    "description": "features/centers.dart — centersClearTitle"
+  },
+  "centersClearDisclosure": "删除后无法从此资料库恢复历史；当前资料保持不变。",
+  "@centersClearDisclosure": {
+    "description": "features/centers.dart — centersClearDisclosure"
+  },
+  "centersClearAction": "清除历史",
+  "@centersClearAction": {
+    "description": "features/centers.dart — centersClearAction"
+  },
+  "centersClearHistory": "永久删除历史",
+  "@centersClearHistory": {
+    "description": "features/centers.dart — centersClearHistory"
+  },
+  "centersNameChanged": "名称",
+  "@centersNameChanged": {
+    "description": "features/centers.dart — centersNameChanged"
+  },
+  "centersKindChanged": "类型",
+  "@centersKindChanged": {
+    "description": "features/centers.dart — centersKindChanged"
+  },
+  "centersTagsChanged": "标签",
+  "@centersTagsChanged": {
+    "description": "features/centers.dart — centersTagsChanged"
+  },
+  "centersIdentical": "内容相同",
+  "@centersIdentical": {
+    "description": "features/centers.dart — centersIdentical"
+  },
+  "historyChanges": "{value1} 有变化（敏感原值隐藏）",
+  "@historyChanges": {
+    "description": "features/centers.dart — historyChanges",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "centersRevealSensitive": "显示敏感字段",
+  "@centersRevealSensitive": {
+    "description": "features/centers.dart — centersRevealSensitive"
+  },
+  "centersChangedIndicator": " · 已变化",
+  "@centersChangedIndicator": {
+    "description": "features/centers.dart — centersChangedIndicator"
+  },
+  "centersFieldChange": "{label}{value2}",
+  "@centersFieldChange": {
+    "description": "features/centers.dart — centersFieldChange",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "centersMissingBefore": "（无此字段）",
+  "@centersMissingBefore": {
+    "description": "features/centers.dart — centersMissingBefore"
+  },
+  "centersBeforeValue": "历史：{value1}",
+  "@centersBeforeValue": {
+    "description": "features/centers.dart — centersBeforeValue",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "centersAfterValue": "当前：{value1}",
+  "@centersAfterValue": {
+    "description": "features/centers.dart — centersAfterValue",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "centersCloseCompare": "关闭对比",
+  "@centersCloseCompare": {
+    "description": "features/centers.dart — centersCloseCompare"
+  },
+  "detailBackLibrary": "返回上一页",
+  "@detailBackLibrary": {
+    "description": "features/detail.dart — detailBackLibrary"
+  },
+  "detailTitle": "资料详情",
+  "@detailTitle": {
+    "description": "features/detail.dart — detailTitle"
+  },
+  "detailEncrypted": "已加密",
+  "@detailEncrypted": {
+    "description": "features/detail.dart — detailEncrypted"
+  },
+  "detailEdit": "编辑资料",
+  "@detailEdit": {
+    "description": "features/detail.dart — detailEdit"
+  },
+  "detailUnfavorite": "取消星标",
+  "@detailUnfavorite": {
+    "description": "features/detail.dart — detailUnfavorite"
+  },
+  "detailFavorite": "添加星标",
+  "@detailFavorite": {
+    "description": "features/detail.dart — detailFavorite"
+  },
+  "detailInformationSection": "资料信息",
+  "@detailInformationSection": {
+    "description": "features/detail.dart — detailInformationSection"
+  },
+  "detailHideField": "隐藏{value1}",
+  "@detailHideField": {
+    "description": "features/detail.dart — detailHideField",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "detailShowField": "显示{value1}",
+  "@detailShowField": {
+    "description": "features/detail.dart — detailShowField",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCopyField": "复制{value1}",
+  "@detailCopyField": {
+    "description": "features/detail.dart — detailCopyField",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "detailCopiedField": "已复制{value1}，30 秒后尝试清除",
+  "@detailCopiedField": {
+    "description": "features/detail.dart — detailCopiedField",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "detailHistoryHeading": "每一次修改，都有迹可循",
+  "@detailHistoryHeading": {
+    "description": "features/detail.dart — detailHistoryHeading"
+  },
+  "detailCurrentVersion": "当前版本 v{revision} · 加密历史",
+  "@detailCurrentVersion": {
+    "description": "features/detail.dart — detailCurrentVersion",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      }
+    }
+  },
+  "detailOpenHistory": "查看修改历史",
+  "@detailOpenHistory": {
+    "description": "features/detail.dart — detailOpenHistory"
+  },
+  "detailTimestamps": "创建时间  {value1}\n最近修改  {value2}",
+  "@detailTimestamps": {
+    "description": "features/detail.dart — detailTimestamps",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "detailAutofillTitle": "启用系统自动填写",
+  "@detailAutofillTitle": {
+    "description": "features/detail.dart — detailAutofillTitle"
+  },
+  "detailAutofillHelp": "请在 Android 设置中选择忆匣作为自动填写服务，再回到目标 App 或网站的登录框。填写前需要解锁并核对目标。",
+  "@detailAutofillHelp": {
+    "description": "features/detail.dart — detailAutofillHelp"
+  },
+  "detailAcknowledge": "知道了",
+  "@detailAcknowledge": {
+    "description": "features/detail.dart — detailAcknowledge"
+  },
+  "detailAutofillLearnMore": "了解系统自动填写",
+  "@detailAutofillLearnMore": {
+    "description": "features/detail.dart — detailAutofillLearnMore"
+  },
+  "detailDeleteTitle": "删除这份资料？",
+  "@detailDeleteTitle": {
+    "description": "features/detail.dart — detailDeleteTitle"
+  },
+  "detailDeleteDisclosure": "资料及其加密历史将移入回收站，保留 30 天后彻底删除。同步仍会传播此次删除。",
+  "@detailDeleteDisclosure": {
+    "description": "features/detail.dart — detailDeleteDisclosure"
+  },
+  "detailConfirmDelete": "确认删除",
+  "@detailConfirmDelete": {
+    "description": "features/detail.dart — detailConfirmDelete"
+  },
+  "detailDeleted": "资料已移入回收站",
+  "@detailDeleted": {
+    "description": "features/detail.dart — detailDeleted"
+  },
+  "detailDelete": "删除资料",
+  "@detailDelete": {
+    "description": "features/detail.dart — detailDelete"
+  },
+  "editorAddFieldTitle": "添加自定义字段",
+  "@editorAddFieldTitle": {
+    "description": "features/editor.dart — editorAddFieldTitle"
+  },
+  "editorFieldName": "字段名称",
+  "@editorFieldName": {
+    "description": "features/editor.dart — editorFieldName"
+  },
+  "editorSensitive": "敏感字段",
+  "@editorSensitive": {
+    "description": "features/editor.dart — editorSensitive"
+  },
+  "editorSensitiveHelp": "默认隐藏，排除在搜索索引之外",
+  "@editorSensitiveHelp": {
+    "description": "features/editor.dart — editorSensitiveHelp"
+  },
+  "editorAddField": "添加字段",
+  "@editorAddField": {
+    "description": "features/editor.dart — editorAddField"
+  },
+  "editorFieldExists": "此字段已存在",
+  "@editorFieldExists": {
+    "description": "features/editor.dart — editorFieldExists"
+  },
+  "editorSaveTitle": "确认加密保存资料",
+  "@editorSaveTitle": {
+    "description": "features/editor.dart — editorSaveTitle"
+  },
+  "editorSaveDisclosure": "名称：{value1}\n分类：{value2}\n字段：{count} 项\n\n将加密保存在这台设备，不会发送至 AI。",
+  "@editorSaveDisclosure": {
+    "description": "features/editor.dart — editorSaveDisclosure",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "editorConfirmSave": "确认保存",
+  "@editorConfirmSave": {
+    "description": "features/editor.dart — editorConfirmSave"
+  },
+  "editorBack": "返回",
+  "@editorBack": {
+    "description": "features/editor.dart — editorBack"
+  },
+  "editorDiscardTitle": "放弃本次编辑？",
+  "@editorDiscardTitle": {
+    "description": "features/editor.dart — editorDiscardTitle"
+  },
+  "editorDiscardDisclosure": "尚未确认的内容不会保存。",
+  "@editorDiscardDisclosure": {
+    "description": "features/editor.dart — editorDiscardDisclosure"
+  },
+  "editorDiscard": "放弃编辑",
+  "@editorDiscard": {
+    "description": "features/editor.dart — editorDiscard"
+  },
+  "editorNewTitle": "新建资料",
+  "@editorNewTitle": {
+    "description": "features/editor.dart — editorNewTitle"
+  },
+  "editorEditTitle": "编辑资料",
+  "@editorEditTitle": {
+    "description": "features/editor.dart — editorEditTitle"
+  },
+  "editorEncrypted": "加密保存",
+  "@editorEncrypted": {
+    "description": "features/editor.dart — editorEncrypted"
+  },
+  "editorName": "资料名称",
+  "@editorName": {
+    "description": "features/editor.dart — editorName"
+  },
+  "editorNameRequired": "请填写资料名称",
+  "@editorNameRequired": {
+    "description": "features/editor.dart — editorNameRequired"
+  },
+  "editorKind": "资料类型",
+  "@editorKind": {
+    "description": "features/editor.dart — editorKind"
+  },
+  "editorFieldsSection": "结构化字段",
+  "@editorFieldsSection": {
+    "description": "features/editor.dart — editorFieldsSection"
+  },
+  "editorGeneratePasswordTooltip": "设置并生成随机密码",
+  "@editorGeneratePasswordTooltip": {
+    "description": "features/editor.dart — editorGeneratePasswordTooltip"
+  },
+  "editorReplacePasswordTitle": "替换当前输入的密码？",
+  "@editorReplacePasswordTitle": {
+    "description": "features/editor.dart — editorReplacePasswordTitle"
+  },
+  "editorReplacePasswordDisclosure": "将生成新的随机密码，保存前仍可修改。",
+  "@editorReplacePasswordDisclosure": {
+    "description": "features/editor.dart — editorReplacePasswordDisclosure"
+  },
+  "editorGeneratePassword": "生成密码",
+  "@editorGeneratePassword": {
+    "description": "features/editor.dart — editorGeneratePassword"
+  },
+  "editorPasswordGenerated": "已生成随机密码，请确认后保存",
+  "@editorPasswordGenerated": {
+    "description": "features/editor.dart — editorPasswordGenerated"
+  },
+  "editorSensitiveFieldHelp": "敏感字段 · 不加入搜索索引",
+  "@editorSensitiveFieldHelp": {
+    "description": "features/editor.dart — editorSensitiveFieldHelp"
+  },
+  "editorTags": "标签",
+  "@editorTags": {
+    "description": "features/editor.dart — editorTags"
+  },
+  "editorTagsHelp": "使用逗号分隔，例如：工作，设计",
+  "@editorTagsHelp": {
+    "description": "features/editor.dart — editorTagsHelp"
+  },
+  "editorPreviewSave": "预览并确认保存",
+  "@editorPreviewSave": {
+    "description": "features/editor.dart — editorPreviewSave"
+  },
+  "homeSearchInputRequired": "输入资料名称，或点击下方快捷入口",
+  "@homeSearchInputRequired": {
+    "description": "features/home.dart — homeSearchInputRequired"
+  },
+  "homeHeading": "把重要的事，\n安心放在这里。",
+  "@homeHeading": {
+    "description": "features/home.dart — homeHeading"
+  },
+  "homeSubtitle": "少一点记忆负担，多一点从容。",
+  "@homeSubtitle": {
+    "description": "features/home.dart — homeSubtitle"
+  },
+  "homeInputHeading": "让忆匣帮你记得",
+  "@homeInputHeading": {
+    "description": "features/home.dart — homeInputHeading"
+  },
+  "homeLocalSearch": "本地搜索",
+  "@homeLocalSearch": {
+    "description": "features/home.dart — homeLocalSearch"
+  },
+  "homeInputHint": "查找资料，或记住一件事…",
+  "@homeInputHint": {
+    "description": "features/home.dart — homeInputHint"
+  },
+  "homeSubmitInput": "提交智能输入",
+  "@homeSubmitInput": {
+    "description": "features/home.dart — homeSubmitInput"
+  },
+  "homeInputHelp": "输入名称本地查找，或用「记住…」整理新资料",
+  "@homeInputHelp": {
+    "description": "features/home.dart — homeInputHelp"
+  },
+  "homeQuickRecord": "快速记录",
+  "@homeQuickRecord": {
+    "description": "features/home.dart — homeQuickRecord"
+  },
+  "homeQuickRecordHint": "留住重要信息",
+  "@homeQuickRecordHint": {
+    "description": "features/home.dart — homeQuickRecordHint"
+  },
+  "homeImageRecognition": "图片识别",
+  "@homeImageRecognition": {
+    "description": "features/home.dart — homeImageRecognition"
+  },
+  "homeImageRecognitionHint": "提取图片信息",
+  "@homeImageRecognitionHint": {
+    "description": "features/home.dart — homeImageRecognitionHint"
+  },
+  "homeSecurityCodes": "验证码",
+  "@homeSecurityCodes": {
+    "description": "features/home.dart — homeSecurityCodes"
+  },
+  "homeSecurityCodesHint": "集中查看",
+  "@homeSecurityCodesHint": {
+    "description": "features/home.dart — homeSecurityCodesHint"
+  },
+  "homePendingHeading": "待你确认",
+  "@homePendingHeading": {
+    "description": "features/home.dart — homePendingHeading"
+  },
+  "homeViewAll": "查看全部  →",
+  "@homeViewAll": {
+    "description": "features/home.dart — homeViewAll"
+  },
+  "homeTasksTitle": "查看待处理事项",
+  "@homeTasksTitle": {
+    "description": "features/home.dart — homeTasksTitle"
+  },
+  "homeTasksHint": "在验证码中心读取并检查安全邮件",
+  "@homeTasksHint": {
+    "description": "features/home.dart — homeTasksHint"
+  },
+  "homeRecentHeading": "最近使用",
+  "@homeRecentHeading": {
+    "description": "features/home.dart — homeRecentHeading"
+  },
+  "homeOpenLibrary": "打开资料库  →",
+  "@homeOpenLibrary": {
+    "description": "features/home.dart — homeOpenLibrary"
+  },
+  "homeEmptyTitle": "从第一份资料开始",
+  "@homeEmptyTitle": {
+    "description": "features/home.dart — homeEmptyTitle"
+  },
+  "homeEmptyMessage": "这里没有预置数据。手动记录后即可离线查找。",
+  "@homeEmptyMessage": {
+    "description": "features/home.dart — homeEmptyMessage"
+  },
+  "homeCreateFirstItem": "记录第一份资料",
+  "@homeCreateFirstItem": {
+    "description": "features/home.dart — homeCreateFirstItem"
+  },
+  "libraryTitle": "私人资料库",
+  "@libraryTitle": {
+    "description": "features/library.dart — libraryTitle"
+  },
+  "librarySubtitle": "妥善收纳，每一份重要。",
+  "@librarySubtitle": {
+    "description": "features/library.dart — librarySubtitle"
+  },
+  "libraryCreateTooltip": "新建资料",
+  "@libraryCreateTooltip": {
+    "description": "features/library.dart — libraryCreateTooltip"
+  },
+  "libraryItemCount": "{count} 份资料",
+  "@libraryItemCount": {
+    "description": "features/library.dart — libraryItemCount",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryLocalOnly": "仅保存在此设备",
+  "@libraryLocalOnly": {
+    "description": "features/library.dart — libraryLocalOnly"
+  },
+  "libraryEncrypted": "已加密",
+  "@libraryEncrypted": {
+    "description": "features/library.dart — libraryEncrypted"
+  },
+  "librarySearchHint": "搜索名称、账号或标签",
+  "@librarySearchHint": {
+    "description": "features/library.dart — librarySearchHint"
+  },
+  "libraryClearSearch": "清除搜索",
+  "@libraryClearSearch": {
+    "description": "features/library.dart — libraryClearSearch"
+  },
+  "libraryAllItems": "全部资料",
+  "@libraryAllItems": {
+    "description": "features/library.dart — libraryAllItems"
+  },
+  "libraryFavorites": "星标",
+  "@libraryFavorites": {
+    "description": "features/library.dart — libraryFavorites"
+  },
+  "libraryResultCount": "资料  /  {count}",
+  "@libraryResultCount": {
+    "description": "features/library.dart — libraryResultCount",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "librarySortRecent": "最近更新",
+  "@librarySortRecent": {
+    "description": "features/library.dart — librarySortRecent"
+  },
+  "librarySortRecentNotice": "按最近修改顺序展示",
+  "@librarySortRecentNotice": {
+    "description": "features/library.dart — librarySortRecentNotice"
+  },
+  "libraryLoadingTitle": "正在读取资料",
+  "@libraryLoadingTitle": {
+    "description": "features/library.dart — libraryLoadingTitle"
+  },
+  "libraryLoadingMessage": "演示加载状态 · 可在下方切换",
+  "@libraryLoadingMessage": {
+    "description": "features/library.dart — libraryLoadingMessage"
+  },
+  "libraryErrorTitle": "暂时无法读取资料",
+  "@libraryErrorTitle": {
+    "description": "features/library.dart — libraryErrorTitle"
+  },
+  "libraryErrorMessage": "界面预览状态，已保存的加密资料不受影响。",
+  "@libraryErrorMessage": {
+    "description": "features/library.dart — libraryErrorMessage"
+  },
+  "libraryReload": "重新加载",
+  "@libraryReload": {
+    "description": "features/library.dart — libraryReload"
+  },
+  "libraryEmptyTitle": "还没有找到资料",
+  "@libraryEmptyTitle": {
+    "description": "features/library.dart — libraryEmptyTitle"
+  },
+  "libraryEmptyMessage": "试试其他关键词，或记录一份新资料。",
+  "@libraryEmptyMessage": {
+    "description": "features/library.dart — libraryEmptyMessage"
+  },
+  "libraryPreviewTitle": "界面状态预览",
+  "@libraryPreviewTitle": {
+    "description": "features/library.dart — libraryPreviewTitle"
+  },
+  "libraryReadyState": "正常",
+  "@libraryReadyState": {
+    "description": "features/library.dart — libraryReadyState"
+  },
+  "libraryLoadingState": "加载",
+  "@libraryLoadingState": {
+    "description": "features/library.dart — libraryLoadingState"
+  },
+  "libraryEmptyState": "空状态",
+  "@libraryEmptyState": {
+    "description": "features/library.dart — libraryEmptyState"
+  },
+  "libraryErrorState": "错误",
+  "@libraryErrorState": {
+    "description": "features/library.dart — libraryErrorState"
+  },
+  "mailAccountRequired": "请填写邮箱地址；QQ 邮箱还需填写专用授权码。",
+  "@mailAccountRequired": {
+    "description": "features/mail_page.dart — mailAccountRequired"
+  },
+  "mailConfigSaved": "邮箱配置已加密保存；请在验证码中心读取验证连接。",
+  "@mailConfigSaved": {
+    "description": "features/mail_page.dart — mailConfigSaved"
+  },
+  "mailDisconnectTitle": "解除邮箱连接？",
+  "@mailDisconnectTitle": {
+    "description": "features/mail_page.dart — mailDisconnectTitle"
+  },
+  "mailGmailDisconnectDisclosure": "将请求 Google 撤销授权，并删除本地连接。",
+  "@mailGmailDisconnectDisclosure": {
+    "description": "features/mail_page.dart — mailGmailDisconnectDisclosure"
+  },
+  "mailQqDisconnectDisclosure": "删除本地授权码。QQ 邮箱服务端授权码请到邮箱设置撤销。",
+  "@mailQqDisconnectDisclosure": {
+    "description": "features/mail_page.dart — mailQqDisconnectDisclosure"
+  },
+  "mailDisconnect": "解除连接",
+  "@mailDisconnect": {
+    "description": "features/mail_page.dart — mailDisconnect"
+  },
+  "mailRevokeFailed": "撤销未成功，请在 Google 账号第三方授权页面撤销后重试。",
+  "@mailRevokeFailed": {
+    "description": "features/mail_page.dart — mailRevokeFailed"
+  },
+  "mailSettingsTitle": "邮箱授权管理",
+  "@mailSettingsTitle": {
+    "description": "features/mail_page.dart — mailSettingsTitle"
+  },
+  "mailSettingsIntroduction": "Gmail 通过系统授权，只读邮件；QQ 邮箱通过 IMAP TLS 加密连接，使用专用授权码，只读邮件。",
+  "@mailSettingsIntroduction": {
+    "description": "features/mail_page.dart — mailSettingsIntroduction"
+  },
+  "mailConfiguredSection": "已配置邮箱",
+  "@mailConfiguredSection": {
+    "description": "features/mail_page.dart — mailConfiguredSection"
+  },
+  "mailProviderQq": "QQ 邮箱",
+  "@mailProviderQq": {
+    "description": "features/mail_page.dart — mailProviderQq"
+  },
+  "mailProviderStatus": "{value1} · 读取时验证授权",
+  "@mailProviderStatus": {
+    "description": "features/mail_page.dart — mailProviderStatus",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAddSection": "添加或更新",
+  "@mailAddSection": {
+    "description": "features/mail_page.dart — mailAddSection"
+  },
+  "mailProviderLabel": "邮箱服务",
+  "@mailProviderLabel": {
+    "description": "features/mail_page.dart — mailProviderLabel"
+  },
+  "mailProviderHelp": "按已有邮箱选择 Gmail 或 QQ 邮箱。",
+  "@mailProviderHelp": {
+    "description": "features/mail_page.dart — mailProviderHelp"
+  },
+  "mailAddressLabel": "邮箱地址",
+  "@mailAddressLabel": {
+    "description": "features/mail_page.dart — mailAddressLabel"
+  },
+  "mailAddressHelp": "从 Gmail 或 QQ 邮箱的账号信息中复制完整邮箱地址。",
+  "@mailAddressHelp": {
+    "description": "features/mail_page.dart — mailAddressHelp"
+  },
+  "mailAuthorizationLabel": "专用授权码（不是 QQ 密码）",
+  "@mailAuthorizationLabel": {
+    "description": "features/mail_page.dart — mailAuthorizationLabel"
+  },
+  "mailAuthorizationHelp": "在 QQ 邮箱网页版的设置 → 账号中开启 IMAP，并生成专用授权码。",
+  "@mailAuthorizationHelp": {
+    "description": "features/mail_page.dart — mailAuthorizationHelp"
+  },
+  "mailSaveConfig": "加密保存邮箱配置",
+  "@mailSaveConfig": {
+    "description": "features/mail_page.dart — mailSaveConfig"
+  },
+  "mailGmailRequirement": "Gmail 需要设备具备 Google Play 服务；在验证码中心读取时按系统提示授权。",
+  "@mailGmailRequirement": {
+    "description": "features/mail_page.dart — mailGmailRequirement"
+  },
+  "mailGmailHelpTitle": "Gmail 连接帮助（含开发者设置）",
+  "@mailGmailHelpTitle": {
+    "description": "features/mail_page.dart — mailGmailHelpTitle"
+  },
+  "mailGmailDeveloperHelp": "开发者设置：在 Google Cloud 启用 Gmail API，注册本应用的 Android OAuth 客户端（包名与签名 SHA-1），把自己的邮箱加入测试用户。详细步骤见交付操作清单。",
+  "@mailGmailDeveloperHelp": {
+    "description": "features/mail_page.dart — mailGmailDeveloperHelp"
+  },
+  "mailFilterAll": "全部",
+  "@mailFilterAll": {
+    "description": "features/mail_page.dart — mailFilterAll"
+  },
+  "mailAuthorizationPending": "请完成系统授权，返回后继续读取。",
+  "@mailAuthorizationPending": {
+    "description": "features/mail_page.dart — mailAuthorizationPending"
+  },
+  "mailReadCount": "读取成功 · {count} 封相关邮件",
+  "@mailReadCount": {
+    "description": "features/mail_page.dart — mailReadCount",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "mailAuthorizationFailed": "授权未完成。请检查 Google Play 服务，并在设置 → 邮箱授权管理中查看 Gmail 连接帮助后重试。",
+  "@mailAuthorizationFailed": {
+    "description": "features/mail_page.dart — mailAuthorizationFailed"
+  },
+  "mailEnvelope": "发件人：{value1}\n邮箱：{value2}\n{value3}",
+  "@mailEnvelope": {
+    "description": "features/mail_page.dart — mailEnvelope",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      }
+    }
+  },
+  "mailUnknownDomain": "未知",
+  "@mailUnknownDomain": {
+    "description": "features/mail_page.dart — mailUnknownDomain"
+  },
+  "mailLinkDomain": "链接域名：{value1}",
+  "@mailLinkDomain": {
+    "description": "features/mail_page.dart — mailLinkDomain",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "mailLinkCopied": "链接已复制，请先核对发件人和域名",
+  "@mailLinkCopied": {
+    "description": "features/mail_page.dart — mailLinkCopied"
+  },
+  "mailCopyLink": "复制此验证链接",
+  "@mailCopyLink": {
+    "description": "features/mail_page.dart — mailCopyLink"
+  },
+  "mailClose": "关闭",
+  "@mailClose": {
+    "description": "features/mail_page.dart — mailClose"
+  },
+  "mailTasksTitle": "待处理事项",
+  "@mailTasksTitle": {
+    "description": "features/mail_page.dart — mailTasksTitle"
+  },
+  "mailSecurityTitle": "验证码与安全中心",
+  "@mailSecurityTitle": {
+    "description": "features/mail_page.dart — mailSecurityTitle"
+  },
+  "mailSessionNotice": "仅本次解锁会话保留。验证码可能已失效，以服务端为准。",
+  "@mailSessionNotice": {
+    "description": "features/mail_page.dart — mailSessionNotice"
+  },
+  "mailReading": "正在读取…",
+  "@mailReading": {
+    "description": "features/mail_page.dart — mailReading"
+  },
+  "mailReadLatest": "读取最新邮件 / 重新授权",
+  "@mailReadLatest": {
+    "description": "features/mail_page.dart — mailReadLatest"
+  },
+  "mailNoAccountTitle": "尚未连接邮箱",
+  "@mailNoAccountTitle": {
+    "description": "features/mail_page.dart — mailNoAccountTitle"
+  },
+  "mailNoAccountMessage": "请在设置 → 邮箱授权管理中添加 Gmail 或 QQ 邮箱。",
+  "@mailNoAccountMessage": {
+    "description": "features/mail_page.dart — mailNoAccountMessage"
+  },
+  "mailEmptyTitle": "没有相关邮件",
+  "@mailEmptyTitle": {
+    "description": "features/mail_page.dart — mailEmptyTitle"
+  },
+  "mailEmptyMessage": "读取最近 2 天、最多 30 封邮件；不会下载远程图片或执行邮件内容。",
+  "@mailEmptyMessage": {
+    "description": "features/mail_page.dart — mailEmptyMessage"
+  },
+  "mailPossiblyExpired": "可能已过期",
+  "@mailPossiblyExpired": {
+    "description": "features/mail_page.dart — mailPossiblyExpired"
+  },
+  "mailRecentlyReceived": "最近收到",
+  "@mailRecentlyReceived": {
+    "description": "features/mail_page.dart — mailRecentlyReceived"
+  },
+  "mailCopyCode": "复制验证码",
+  "@mailCopyCode": {
+    "description": "features/mail_page.dart — mailCopyCode"
+  },
+  "mailCodeCopied": "已复制，30 秒后自动清除",
+  "@mailCodeCopied": {
+    "description": "features/mail_page.dart — mailCodeCopied"
+  },
+  "mailViewMail": "查看邮件与链接",
+  "@mailViewMail": {
+    "description": "features/mail_page.dart — mailViewMail"
+  },
+  "mailPendingTitle": "待核对 · {value1}",
+  "@mailPendingTitle": {
+    "description": "features/mail_page.dart — mailPendingTitle",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "mailCreateAccount": "核对并创建账号",
+  "@mailCreateAccount": {
+    "description": "features/mail_page.dart — mailCreateAccount"
+  },
+  "mailMarkProcessed": "标记已处理",
+  "@mailMarkProcessed": {
+    "description": "features/mail_page.dart — mailMarkProcessed"
+  },
+  "mailCheckLibrary": "检查资料库记录",
+  "@mailCheckLibrary": {
+    "description": "features/mail_page.dart — mailCheckLibrary"
+  },
+  "recoveryReadFailed": "无法读取备份，请重新选择文件。",
+  "@recoveryReadFailed": {
+    "description": "features/recovery_page.dart — recoveryReadFailed"
+  },
+  "recoveryFileRequired": "请先选择备份文件。",
+  "@recoveryFileRequired": {
+    "description": "features/recovery_page.dart — recoveryFileRequired"
+  },
+  "recoveryPasswordInvalid": "新主密码至少 12 字符，两次输入须一致。",
+  "@recoveryPasswordInvalid": {
+    "description": "features/recovery_page.dart — recoveryPasswordInvalid"
+  },
+  "recoveryConfirmTitle": "恢复保险箱？",
+  "@recoveryConfirmTitle": {
+    "description": "features/recovery_page.dart — recoveryConfirmTitle"
+  },
+  "recoveryDisclosure": "备份中有 {count} 条资料。将创建新的设备密钥并设置新主密码。当前设备的旧库如存在，会保留为加密归档，不合并也不删除。",
+  "@recoveryDisclosure": {
+    "description": "features/recovery_page.dart — recoveryDisclosure",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryConfirm": "确认恢复",
+  "@recoveryConfirm": {
+    "description": "features/recovery_page.dart — recoveryConfirm"
+  },
+  "recoveryFailed": "恢复未完成，原始文件保留。请检查空间后重试。",
+  "@recoveryFailed": {
+    "description": "features/recovery_page.dart — recoveryFailed"
+  },
+  "recoveryTitle": "从加密备份恢复",
+  "@recoveryTitle": {
+    "description": "features/recovery_page.dart — recoveryTitle"
+  },
+  "recoveryIntroduction": "用于换机、主密码遗忘或设备密钥丢失。需要以前导出的 .yxb 文件和它对应的备份口令/恢复码。",
+  "@recoveryIntroduction": {
+    "description": "features/recovery_page.dart — recoveryIntroduction"
+  },
+  "recoverySelectFile": "选择加密备份",
+  "@recoverySelectFile": {
+    "description": "features/recovery_page.dart — recoverySelectFile"
+  },
+  "recoverySelectedBytes": "已选择 {count} 字节，点击更换",
+  "@recoverySelectedBytes": {
+    "description": "features/recovery_page.dart — recoverySelectedBytes",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "recoveryPasswordLabel": "该备份的口令 / 恢复码",
+  "@recoveryPasswordLabel": {
+    "description": "features/recovery_page.dart — recoveryPasswordLabel"
+  },
+  "recoveryNewPasswordLabel": "为恢复后的库设置新主密码",
+  "@recoveryNewPasswordLabel": {
+    "description": "features/recovery_page.dart — recoveryNewPasswordLabel"
+  },
+  "recoveryRepeatPasswordLabel": "再次输入新主密码",
+  "@recoveryRepeatPasswordLabel": {
+    "description": "features/recovery_page.dart — recoveryRepeatPasswordLabel"
+  },
+  "recoveryRecovering": "正在校验和恢复…",
+  "@recoveryRecovering": {
+    "description": "features/recovery_page.dart — recoveryRecovering"
+  },
+  "recoveryDecryptPreview": "解密并预览恢复",
+  "@recoveryDecryptPreview": {
+    "description": "features/recovery_page.dart — recoveryDecryptPreview"
+  },
+  "settingsModelConfigSaved": "模型配置和密钥已加密保存",
+  "@settingsModelConfigSaved": {
+    "description": "features/settings.dart — settingsModelConfigSaved"
+  },
+  "settingsModelConfigSaveFailed": "保存失败，请检查 HTTPS 地址和解锁状态。",
+  "@settingsModelConfigSaveFailed": {
+    "description": "features/settings.dart — settingsModelConfigSaveFailed"
+  },
+  "settingsModelConnectionSucceeded": "连接成功，模型已返回内容",
+  "@settingsModelConnectionSucceeded": {
+    "description": "features/settings.dart — settingsModelConnectionSucceeded"
+  },
+  "settingsEndpointLabel": "接口地址",
+  "@settingsEndpointLabel": {
+    "description": "features/settings.dart — settingsEndpointLabel"
+  },
+  "settingsEndpointHelp": "从火山方舟控制台或服务商的接口文档获取。",
+  "@settingsEndpointHelp": {
+    "description": "features/settings.dart — settingsEndpointHelp"
+  },
+  "settingsKeyLabel": "密钥",
+  "@settingsKeyLabel": {
+    "description": "features/settings.dart — settingsKeyLabel"
+  },
+  "settingsKeyHelp": "在火山方舟控制台或服务商的密钥管理中创建；只保存在加密保险箱中。",
+  "@settingsKeyHelp": {
+    "description": "features/settings.dart — settingsKeyHelp"
+  },
+  "settingsModelLabel": "模型标识",
+  "@settingsModelLabel": {
+    "description": "features/settings.dart — settingsModelLabel"
+  },
+  "settingsModelHelp": "从火山方舟控制台或服务商的模型列表复制。",
+  "@settingsModelHelp": {
+    "description": "features/settings.dart — settingsModelHelp"
+  },
+  "settingsProtocolLabel": "接口协议",
+  "@settingsProtocolLabel": {
+    "description": "features/settings.dart — settingsProtocolLabel"
+  },
+  "settingsProtocolHelp": "按服务商接口文档选择，使用默认服务时保留默认选项。",
+  "@settingsProtocolHelp": {
+    "description": "features/settings.dart — settingsProtocolHelp"
+  },
+  "settingsPromptLabel": "自定义提示词（可留空）",
+  "@settingsPromptLabel": {
+    "description": "features/settings.dart — settingsPromptLabel"
+  },
+  "settingsPromptHelp": "按自己的提取要求填写，无需获取，不填则保持为空。",
+  "@settingsPromptHelp": {
+    "description": "features/settings.dart — settingsPromptHelp"
+  },
+  "settingsAiTitle": "AI 模型配置",
+  "@settingsAiTitle": {
+    "description": "features/settings.dart — settingsAiTitle"
+  },
+  "settingsAiIntroduction": "默认豆包 Pro；文字与图片可共用一套服务。",
+  "@settingsAiIntroduction": {
+    "description": "features/settings.dart — settingsAiIntroduction"
+  },
+  "settingsTextModelSection": "文字模型",
+  "@settingsTextModelSection": {
+    "description": "features/settings.dart — settingsTextModelSection"
+  },
+  "settingsSeparateVision": "图片模型独立配置",
+  "@settingsSeparateVision": {
+    "description": "features/settings.dart — settingsSeparateVision"
+  },
+  "settingsSeparateVisionHelp": "需要时从服务商获取图片模型配置；关闭时共用文字模型。",
+  "@settingsSeparateVisionHelp": {
+    "description": "features/settings.dart — settingsSeparateVisionHelp"
+  },
+  "settingsVisionModelSection": "图片识别模型",
+  "@settingsVisionModelSection": {
+    "description": "features/settings.dart — settingsVisionModelSection"
+  },
+  "settingsConnecting": "连接中…",
+  "@settingsConnecting": {
+    "description": "features/settings.dart — settingsConnecting"
+  },
+  "settingsTestTextConnection": "测试文字连接",
+  "@settingsTestTextConnection": {
+    "description": "features/settings.dart — settingsTestTextConnection"
+  },
+  "settingsTestVisionConnection": "测试图片模型连接",
+  "@settingsTestVisionConnection": {
+    "description": "features/settings.dart — settingsTestVisionConnection"
+  },
+  "settingsSaveModelConfig": "加密保存配置",
+  "@settingsSaveModelConfig": {
+    "description": "features/settings.dart — settingsSaveModelConfig"
+  },
+  "settingsModelTestNotice": "连接测试只发送虚构文字。文字与图片系统提示词均已内置并自动生效；图片能力请用虚构测试卡验证。",
+  "@settingsModelTestNotice": {
+    "description": "features/settings.dart — settingsModelTestNotice"
+  },
+  "settingsAiAuditSection": "最近提取记录",
+  "@settingsAiAuditSection": {
+    "description": "features/settings.dart — settingsAiAuditSection"
+  },
+  "settingsAuditImage": "图片",
+  "@settingsAuditImage": {
+    "description": "features/settings.dart — settingsAuditImage"
+  },
+  "settingsAuditText": "文字",
+  "@settingsAuditText": {
+    "description": "features/settings.dart — settingsAuditText"
+  },
+  "settingsAiAudit": "{value1} · {value2} · {value3}",
+  "@settingsAiAudit": {
+    "description": "features/settings.dart — settingsAiAudit",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsAuditPrivacy": "只记录时间、类型和结果，不记录资料正文。",
+  "@settingsAuditPrivacy": {
+    "description": "features/settings.dart — settingsAuditPrivacy"
+  },
+  "settingsTitle": "安全与同步",
+  "@settingsTitle": {
+    "description": "features/settings.dart — settingsTitle"
+  },
+  "settingsIntroduction": "资料加密保存在此设备，完全离线可用。",
+  "@settingsIntroduction": {
+    "description": "features/settings.dart — settingsIntroduction"
+  },
+  "settingsProtectionSection": "解锁与保护",
+  "@settingsProtectionSection": {
+    "description": "features/settings.dart — settingsProtectionSection"
+  },
+  "settingsPasswordConfigured": "主密码已设置",
+  "@settingsPasswordConfigured": {
+    "description": "features/settings.dart — settingsPasswordConfigured"
+  },
+  "settingsPasswordPurpose": "用于解封此设备上的资料库",
+  "@settingsPasswordPurpose": {
+    "description": "features/settings.dart — settingsPasswordPurpose"
+  },
+  "settingsBiometric": "指纹 / 人脸解锁",
+  "@settingsBiometric": {
+    "description": "features/settings.dart — settingsBiometric"
+  },
+  "settingsBiometricHelp": "仅支持系统强生物识别；不可用时使用主密码",
+  "@settingsBiometricHelp": {
+    "description": "features/settings.dart — settingsBiometricHelp"
+  },
+  "settingsIdleLock": "无操作自动锁定",
+  "@settingsIdleLock": {
+    "description": "features/settings.dart — settingsIdleLock"
+  },
+  "settingsIdleLockHelp": "切后台保留会话；闲置超时或重新启动需解锁",
+  "@settingsIdleLockHelp": {
+    "description": "features/settings.dart — settingsIdleLockHelp"
+  },
+  "settingsLockDurationLabel": "锁定时间",
+  "@settingsLockDurationLabel": {
+    "description": "features/settings.dart — settingsLockDurationLabel"
+  },
+  "settingsLockMinutes": "{n} 分钟",
+  "@settingsLockMinutes": {
+    "description": "features/settings.dart — settingsLockMinutes",
+    "placeholders": {
+      "n": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsScreenProtection": "截屏与录屏保护",
+  "@settingsScreenProtection": {
+    "description": "features/settings.dart — settingsScreenProtection"
+  },
+  "settingsScreenProtectionHelp": "防止系统截屏、录屏与任务预览泄露",
+  "@settingsScreenProtectionHelp": {
+    "description": "features/settings.dart — settingsScreenProtectionHelp"
+  },
+  "settingsAllowCaptureTitle": "允许截屏与录屏？",
+  "@settingsAllowCaptureTitle": {
+    "description": "features/settings.dart — settingsAllowCaptureTitle"
+  },
+  "settingsAllowCaptureDisclosure": "关闭后，系统截图、录屏和投屏可能捕获当前解锁资料。",
+  "@settingsAllowCaptureDisclosure": {
+    "description": "features/settings.dart — settingsAllowCaptureDisclosure"
+  },
+  "settingsAllowCapture": "允许截屏",
+  "@settingsAllowCapture": {
+    "description": "features/settings.dart — settingsAllowCapture"
+  },
+  "settingsLockNow": "立即锁定资料库",
+  "@settingsLockNow": {
+    "description": "features/settings.dart — settingsLockNow"
+  },
+  "settingsChangePassword": "更改主密码",
+  "@settingsChangePassword": {
+    "description": "features/settings.dart — settingsChangePassword"
+  },
+  "settingsIntegrationSection": "Android 系统集成",
+  "@settingsIntegrationSection": {
+    "description": "features/settings.dart — settingsIntegrationSection"
+  },
+  "settingsEnableAutofill": "启用系统自动填写",
+  "@settingsEnableAutofill": {
+    "description": "features/settings.dart — settingsEnableAutofill"
+  },
+  "settingsAddShortcuts": "添加桌面长按快捷方式",
+  "@settingsAddShortcuts": {
+    "description": "features/settings.dart — settingsAddShortcuts"
+  },
+  "settingsShowNotification": "显示隐私状态通知",
+  "@settingsShowNotification": {
+    "description": "features/settings.dart — settingsShowNotification"
+  },
+  "settingsNotificationPrivacy": "只显示打开入口，不显示任何密码或验证码",
+  "@settingsNotificationPrivacy": {
+    "description": "features/settings.dart — settingsNotificationPrivacy"
+  },
+  "settingsAppearanceSection": "外观",
+  "@settingsAppearanceSection": {
+    "description": "features/settings.dart — settingsAppearanceSection"
+  },
+  "settingsLightTheme": "浅色外观",
+  "@settingsLightTheme": {
+    "description": "features/settings.dart — settingsLightTheme"
+  },
+  "settingsConnectionsSection": "连接与配置",
+  "@settingsConnectionsSection": {
+    "description": "features/settings.dart — settingsConnectionsSection"
+  },
+  "settingsAiSettingsSummary": "豆包 Pro · 可配置文字与图片模型",
+  "@settingsAiSettingsSummary": {
+    "description": "features/settings.dart — settingsAiSettingsSummary"
+  },
+  "settingsOpenMailSettings": "邮箱授权管理",
+  "@settingsOpenMailSettings": {
+    "description": "features/settings.dart — settingsOpenMailSettings"
+  },
+  "settingsMailboxCount": "已配置 {count} 个邮箱",
+  "@settingsMailboxCount": {
+    "description": "features/settings.dart — settingsMailboxCount",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsSyncSection": "同步与恢复",
+  "@settingsSyncSection": {
+    "description": "features/settings.dart — settingsSyncSection"
+  },
+  "settingsOpenBackup": "加密备份、恢复与 WebDAV 同步",
+  "@settingsOpenBackup": {
+    "description": "features/settings.dart — settingsOpenBackup"
+  },
+  "settingsSystemRequested": "已请求系统操作",
+  "@settingsSystemRequested": {
+    "description": "features/settings.dart — settingsSystemRequested"
+  },
+  "settingsSystemUnavailable": "系统操作不可用，请在 Android 设置中检查。",
+  "@settingsSystemUnavailable": {
+    "description": "features/settings.dart — settingsSystemUnavailable"
+  },
+  "settingsCurrentPasswordLabel": "当前主密码",
+  "@settingsCurrentPasswordLabel": {
+    "description": "features/settings.dart — settingsCurrentPasswordLabel"
+  },
+  "settingsNewPasswordLabel": "新主密码（至少 12 字符）",
+  "@settingsNewPasswordLabel": {
+    "description": "features/settings.dart — settingsNewPasswordLabel"
+  },
+  "settingsRepeatPasswordLabel": "再次输入新主密码",
+  "@settingsRepeatPasswordLabel": {
+    "description": "features/settings.dart — settingsRepeatPasswordLabel"
+  },
+  "settingsChangePasswordNotice": "更改后需重新启用生物识别；已有备份仍使用各自的备份口令。",
+  "@settingsChangePasswordNotice": {
+    "description": "features/settings.dart — settingsChangePasswordNotice"
+  },
+  "settingsCancelChange": "取消",
+  "@settingsCancelChange": {
+    "description": "features/settings.dart — settingsCancelChange"
+  },
+  "settingsPasswordInvalid": "新密码至少 12 字符，且两次输入须一致",
+  "@settingsPasswordInvalid": {
+    "description": "features/settings.dart — settingsPasswordInvalid"
+  },
+  "settingsConfirmPasswordChange": "确认更改",
+  "@settingsConfirmPasswordChange": {
+    "description": "features/settings.dart — settingsConfirmPasswordChange"
+  },
+  "settingsPasswordChanged": "主密码已更新",
+  "@settingsPasswordChanged": {
+    "description": "features/settings.dart — settingsPasswordChanged"
+  },
+  "unlockBrand": "忆匣 · 私人资料库",
+  "@unlockBrand": {
+    "description": "features/unlock.dart — unlockBrand"
+  },
+  "unlockUnavailable": "资料库暂不可用",
+  "@unlockUnavailable": {
+    "description": "features/unlock.dart — unlockUnavailable"
+  },
+  "unlockSetupGreeting": "为重要的事，\n设置一把钥匙。",
+  "@unlockSetupGreeting": {
+    "description": "features/unlock.dart — unlockSetupGreeting"
+  },
+  "unlockGreeting": "欢迎回来。\n解锁你的私人空间。",
+  "@unlockGreeting": {
+    "description": "features/unlock.dart — unlockGreeting"
+  },
+  "unlockSetupTitle": "设置主密码",
+  "@unlockSetupTitle": {
+    "description": "features/unlock.dart — unlockSetupTitle"
+  },
+  "unlockPasswordTitle": "主密码解锁",
+  "@unlockPasswordTitle": {
+    "description": "features/unlock.dart — unlockPasswordTitle"
+  },
+  "unlockOfflineNotice": "本地解锁 · 无需联网",
+  "@unlockOfflineNotice": {
+    "description": "features/unlock.dart — unlockOfflineNotice"
+  },
+  "unlockRecoverBackup": "从加密备份恢复",
+  "@unlockRecoverBackup": {
+    "description": "features/unlock.dart — unlockRecoverBackup"
+  },
+  "unlockMasterPassword": "主密码",
+  "@unlockMasterPassword": {
+    "description": "features/unlock.dart — unlockMasterPassword"
+  },
+  "unlockPasswordHelp": "至少 12 个字符，建议使用较长的独有词组",
+  "@unlockPasswordHelp": {
+    "description": "features/unlock.dart — unlockPasswordHelp"
+  },
+  "unlockHidePassword": "隐藏主密码",
+  "@unlockHidePassword": {
+    "description": "features/unlock.dart — unlockHidePassword"
+  },
+  "unlockShowPassword": "显示主密码",
+  "@unlockShowPassword": {
+    "description": "features/unlock.dart — unlockShowPassword"
+  },
+  "unlockPasswordRequired": "请输入主密码",
+  "@unlockPasswordRequired": {
+    "description": "features/unlock.dart — unlockPasswordRequired"
+  },
+  "unlockPasswordTooShort": "主密码至少 12 个字符",
+  "@unlockPasswordTooShort": {
+    "description": "features/unlock.dart — unlockPasswordTooShort"
+  },
+  "unlockRepeatPassword": "再次输入主密码",
+  "@unlockRepeatPassword": {
+    "description": "features/unlock.dart — unlockRepeatPassword"
+  },
+  "unlockPasswordMismatch": "两次输入不一致",
+  "@unlockPasswordMismatch": {
+    "description": "features/unlock.dart — unlockPasswordMismatch"
+  },
+  "unlockRecoveryWarning": "请妥善记住主密码，并及时导出加密备份、单独保管恢复码。忘记主密码后可用备份恢复；没有备份、可用主密码或生物识别时，无法找回资料。",
+  "@unlockRecoveryWarning": {
+    "description": "features/unlock.dart — unlockRecoveryWarning"
+  },
+  "unlockAcknowledgeRisk": "我已理解本地存储与无法找回的风险",
+  "@unlockAcknowledgeRisk": {
+    "description": "features/unlock.dart — unlockAcknowledgeRisk"
+  },
+  "unlockProcessing": "正在安全处理…",
+  "@unlockProcessing": {
+    "description": "features/unlock.dart — unlockProcessing"
+  },
+  "unlockCreateVault": "创建加密资料库",
+  "@unlockCreateVault": {
+    "description": "features/unlock.dart — unlockCreateVault"
+  },
+  "unlockUnlockVault": "解锁资料库",
+  "@unlockUnlockVault": {
+    "description": "features/unlock.dart — unlockUnlockVault"
+  },
+  "unlockBiometric": "使用指纹 / 人脸解锁",
+  "@unlockBiometric": {
+    "description": "features/unlock.dart — unlockBiometric"
+  },
+  "unlockRecheckFile": "重新检查原文件",
+  "@unlockRecheckFile": {
+    "description": "features/unlock.dart — unlockRecheckFile"
+  },
+  "unlockPrivacyNotice": "本地加密保存\n仅在解锁期间访问资料",
+  "@unlockPrivacyNotice": {
+    "description": "features/unlock.dart — unlockPrivacyNotice"
+  },
+  "startupFrameworkFailure": "界面暂时不可用，请锁定后重试。",
+  "@startupFrameworkFailure": {
+    "description": "main.dart — startupFrameworkFailure"
+  },
+  "startupSecurityFailure": "设备安全组件暂不可用。请重新启动应用，勿卸载或清除数据。",
+  "@startupSecurityFailure": {
+    "description": "main.dart — startupSecurityFailure"
+  },
+  "failureLocked": "资料库已锁定，请重新解锁。",
+  "@failureLocked": {
+    "description": "security/failure.dart — failureLocked"
+  },
+  "failureWrongPassword": "主密码不正确，或密钥文件已损坏。原文件未改动。",
+  "@failureWrongPassword": {
+    "description": "security/failure.dart — failureWrongPassword"
+  },
+  "failureCorrupt": "资料库完整性检查失败。已停止读取，原文件保留；请勿卸载应用。",
+  "@failureCorrupt": {
+    "description": "security/failure.dart — failureCorrupt"
+  },
+  "failureUnsupported": "资料库格式不受支持。请使用兼容版本，原文件未改动。",
+  "@failureUnsupported": {
+    "description": "security/failure.dart — failureUnsupported"
+  },
+  "failureDeviceKey": "Android 设备密钥不可用。请勿卸载或清除应用数据。",
+  "@failureDeviceKey": {
+    "description": "security/failure.dart — failureDeviceKey"
+  },
+  "failureBiometricUnavailable": "当前设备未配置可用的强生物识别，请使用主密码。",
+  "@failureBiometricUnavailable": {
+    "description": "security/failure.dart — failureBiometricUnavailable"
+  },
+  "failureBiometricKey": "生物识别密钥暂不可用，请重试或使用主密码。已有资料不受影响。",
+  "@failureBiometricKey": {
+    "description": "security/failure.dart — failureBiometricKey"
+  },
+  "failureBiometricInvalidated": "生物识别已失效，请用主密码解锁后在设置中关闭并重新开启。已有资料不受影响。",
+  "@failureBiometricInvalidated": {
+    "description": "security/failure.dart — failureBiometricInvalidated"
+  },
+  "failureCancelled": "生物识别已取消，请使用主密码或重试。",
+  "@failureCancelled": {
+    "description": "security/failure.dart — failureCancelled"
+  },
+  "failureBusy": "正在处理，请稍候。",
+  "@failureBusy": {
+    "description": "security/failure.dart — failureBusy"
+  },
+  "failureStorage": "本地读写失败，请检查可用空间后重试。原资料未被重置。",
+  "@failureStorage": {
+    "description": "security/failure.dart — failureStorage"
+  },
+  "failurePasswordPolicy": "主密码至少 12 个字符，且 UTF-8 编码不超过 1024 字节。",
+  "@failurePasswordPolicy": {
+    "description": "security/failure.dart — failurePasswordPolicy"
+  },
+  "failureInterrupted": "发现中断的初始化文件。为保护数据，已停止自动创建资料库。",
+  "@failureInterrupted": {
+    "description": "security/failure.dart — failureInterrupted"
+  },
+  "aiErrorConfig": "请填写有效的接口地址、模型标识和密钥。",
+  "@aiErrorConfig": {
+    "description": "services/ai_service.dart — aiErrorConfig"
+  },
+  "aiErrorStructuredResponse": "模型未返回可用的结构化资料。请补充原始资料后重试或手动录入。",
+  "@aiErrorStructuredResponse": {
+    "description": "services/ai_service.dart — aiErrorStructuredResponse"
+  },
+  "aiErrorInputLimit": "单次文字最多 30000 字符，图片最多 8 MB。",
+  "@aiErrorInputLimit": {
+    "description": "services/ai_service.dart — aiErrorInputLimit"
+  },
+  "aiErrorAuthorization": "模型授权失败（{status}），请检查密钥和模型权限。",
+  "@aiErrorAuthorization": {
+    "description": "services/ai_service.dart — aiErrorAuthorization",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "aiErrorRateLimit": "请求过于频繁或额度不足，请稍后重试。",
+  "@aiErrorRateLimit": {
+    "description": "services/ai_service.dart — aiErrorRateLimit"
+  },
+  "aiErrorRequest": "模型请求失败（{status}），请检查模型标识和接口地址。",
+  "@aiErrorRequest": {
+    "description": "services/ai_service.dart — aiErrorRequest",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "aiErrorMissingText": "模型响应缺少文本内容。",
+  "@aiErrorMissingText": {
+    "description": "services/ai_service.dart — aiErrorMissingText"
+  },
+  "backupErrorVersion": "不支持的备份版本。",
+  "@backupErrorVersion": {
+    "description": "services/backup_service.dart — backupErrorVersion"
+  },
+  "backupErrorRecordCount": "备份记录数超出限制或存在重复。",
+  "@backupErrorRecordCount": {
+    "description": "services/backup_service.dart — backupErrorRecordCount"
+  },
+  "backupErrorHistory": "备份历史不完整。",
+  "@backupErrorHistory": {
+    "description": "services/backup_service.dart — backupErrorHistory"
+  },
+  "backupErrorDeletion": "删除记录格式无效。",
+  "@backupErrorDeletion": {
+    "description": "services/backup_service.dart — backupErrorDeletion"
+  },
+  "backupErrorTotalLimit": "资料与历史总量超过备份上限，请整理历史后重试。",
+  "@backupErrorTotalLimit": {
+    "description": "services/backup_service.dart — backupErrorTotalLimit"
+  },
+  "backupErrorSizeLimit": "备份超过 24 MB，请先整理历史版本。",
+  "@backupErrorSizeLimit": {
+    "description": "services/backup_service.dart — backupErrorSizeLimit"
+  },
+  "backupErrorFileSize": "备份文件过大。",
+  "@backupErrorFileSize": {
+    "description": "services/backup_service.dart — backupErrorFileSize"
+  },
+  "backupErrorDecrypt": "无法解密备份：密码错误、文件损坏或格式不兼容。原资料未改动。",
+  "@backupErrorDecrypt": {
+    "description": "services/backup_service.dart — backupErrorDecrypt"
+  },
+  "backupPlanSummary": "新增 {added} 条 · 更新 {changed} 条 · 删除 {removed} 条 · 冲突副本 {conflicts} 条",
+  "@backupPlanSummary": {
+    "description": "services/backup_service.dart — backupPlanSummary",
+    "placeholders": {
+      "added": {
+        "type": "String"
+      },
+      "changed": {
+        "type": "String"
+      },
+      "removed": {
+        "type": "String"
+      },
+      "conflicts": {
+        "type": "String"
+      }
+    }
+  },
+  "mailErrorSessionEnded": "邮箱会话已结束。",
+  "@mailErrorSessionEnded": {
+    "description": "services/mail_service.dart — mailErrorSessionEnded"
+  },
+  "mailErrorAccountMismatch": "Gmail 授权账号与配置不一致，请重新选择账号。",
+  "@mailErrorAccountMismatch": {
+    "description": "services/mail_service.dart — mailErrorAccountMismatch"
+  },
+  "mailErrorGmailRead": "Gmail 读取失败（{status}），请重新授权或检查 Gmail API 是否启用。",
+  "@mailErrorGmailRead": {
+    "description": "services/mail_service.dart — mailErrorGmailRead",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "mailNoSubject": "(无主题)",
+  "@mailNoSubject": {
+    "description": "services/mail_service.dart — mailNoSubject"
+  },
+  "mailErrorQqConnection": "QQ 邮箱连接失败，请检查网络、IMAP 开关和专用授权码。",
+  "@mailErrorQqConnection": {
+    "description": "services/mail_service.dart — mailErrorQqConnection"
+  },
+  "networkInvalidContent": "服务返回的内容格式不正确。",
+  "@networkInvalidContent": {
+    "description": "services/secure_http.dart — networkInvalidContent"
+  },
+  "networkInvalidEndpoint": "请输入不含用户名、密码或片段的 HTTPS 地址。",
+  "@networkInvalidEndpoint": {
+    "description": "services/secure_http.dart — networkInvalidEndpoint"
+  },
+  "networkSessionEnded": "会话已结束，请重新操作。",
+  "@networkSessionEnded": {
+    "description": "services/secure_http.dart — networkSessionEnded"
+  },
+  "networkResponseTooLarge": "响应过大，已停止读取。",
+  "@networkResponseTooLarge": {
+    "description": "services/secure_http.dart — networkResponseTooLarge"
+  },
+  "networkTimeout": "连接超时，请检查网络后重试。",
+  "@networkTimeout": {
+    "description": "services/secure_http.dart — networkTimeout"
+  },
+  "networkConnectionFailed": "网络连接失败，请检查地址、网络或授权。",
+  "@networkConnectionFailed": {
+    "description": "services/secure_http.dart — networkConnectionFailed"
+  },
+  "syncReadFailed": "同步读取失败（{status}），请检查地址和 WebDAV 授权。",
+  "@syncReadFailed": {
+    "description": "services/sync_service.dart — syncReadFailed",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "syncStrongEtagRequired": "服务器必须提供强 ETag 才能安全同步，请更换 WebDAV 配置。",
+  "@syncStrongEtagRequired": {
+    "description": "services/sync_service.dart — syncStrongEtagRequired"
+  },
+  "syncConflict": "远端已被另一台设备更新，请重新同步。本地资料未改动。",
+  "@syncConflict": {
+    "description": "services/sync_service.dart — syncConflict"
+  },
+  "syncWriteFailed": "同步写入失败（{status}），本地资料未改动。",
+  "@syncWriteFailed": {
+    "description": "services/sync_service.dart — syncWriteFailed",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "timeJustNow": "刚刚",
+  "@timeJustNow": {
+    "description": "utils/time_format.dart — timeJustNow"
+  },
+  "timeMinutesAgo": "{value1} 分钟前",
+  "@timeMinutesAgo": {
+    "description": "utils/time_format.dart — timeMinutesAgo",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      }
+    }
+  },
+  "timeToday": "今天 {value1}:{value2}",
+  "@timeToday": {
+    "description": "utils/time_format.dart — timeToday",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      }
+    }
+  },
+  "timeYesterday": "昨天",
+  "@timeYesterday": {
+    "description": "utils/time_format.dart — timeYesterday"
+  },
+  "timeDate": "{value1}年{value2}月{value3}日",
+  "@timeDate": {
+    "description": "utils/time_format.dart — timeDate",
+    "placeholders": {
+      "value1": {
+        "type": "String"
+      },
+      "value2": {
+        "type": "String"
+      },
+      "value3": {
+        "type": "String"
+      }
+    }
+  },
+  "libraryKindAccount": "账号密码",
+  "@libraryKindAccount": {
+    "description": "libraryKindAccount — libraryKindAccount"
+  },
+  "libraryKindFinance": "银行卡与金融",
+  "@libraryKindFinance": {
+    "description": "类型模板 — libraryKindFinance"
+  },
+  "libraryKindIdentity": "身份证件",
+  "@libraryKindIdentity": {
+    "description": "libraryKindIdentity — libraryKindIdentity"
+  },
+  "libraryKindDevice": "设备与网络",
+  "@libraryKindDevice": {
+    "description": "libraryKindDevice — libraryKindDevice"
+  },
+  "libraryKindNote": "私人笔记",
+  "@libraryKindNote": {
+    "description": "libraryKindNote — libraryKindNote"
+  },
+  "appRomanizedBrand": "Y I X I A",
+  "@appRomanizedBrand": {
+    "description": "appRomanizedBrand — appRomanizedBrand"
+  },
+  "homeEyebrow": "YOUR PRIVATE SPACE",
+  "@homeEyebrow": {
+    "description": "homeEyebrow — homeEyebrow"
+  },
+  "commonItemMetadata": "{kind}  ·  {modified}",
+  "@commonItemMetadata": {
+    "description": "commonItemMetadata — commonItemMetadata",
+    "placeholders": {
+      "kind": {
+        "type": "String"
+      },
+      "modified": {
+        "type": "String"
+      }
+    }
+  },
+  "historyVersionTitle": "v{revision} · {title}",
+  "@historyVersionTitle": {
+    "description": "historyVersionTitle — historyVersionTitle",
+    "placeholders": {
+      "revision": {
+        "type": "String"
+      },
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "historyCompareTitle": "v{before} → v{after}",
+  "@historyCompareTitle": {
+    "description": "historyCompareTitle — historyCompareTitle",
+    "placeholders": {
+      "before": {
+        "type": "String"
+      },
+      "after": {
+        "type": "String"
+      }
+    }
+  },
+  "detailTag": "# {tag}",
+  "@detailTag": {
+    "description": "detailTag — detailTag",
+    "placeholders": {
+      "tag": {
+        "type": "String"
+      }
+    }
+  },
+  "mailReadState": "{email}：{state}",
+  "@mailReadState": {
+    "description": "mailReadState — mailReadState",
+    "placeholders": {
+      "email": {
+        "type": "String"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "mailReceivedMetadata": "{sender}\n{account} · {time}",
+  "@mailReceivedMetadata": {
+    "description": "mailReceivedMetadata — mailReceivedMetadata",
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "account": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "backupFileAddressExample": "https://dav.example.com/vault/yixia.yxb",
+  "@backupFileAddressExample": {
+    "description": "backupFileAddressExample — backupFileAddressExample"
+  },
+  "settingsProtocolOpenAi": "OpenAI 兼容",
+  "@settingsProtocolOpenAi": {
+    "description": "settingsProtocolOpenAi — settingsProtocolOpenAi"
+  },
+  "settingsProtocolAnthropic": "Anthropic",
+  "@settingsProtocolAnthropic": {
+    "description": "settingsProtocolAnthropic — settingsProtocolAnthropic"
+  },
+  "mailProviderGmail": "Gmail",
+  "@mailProviderGmail": {
+    "description": "mailProviderGmail — mailProviderGmail"
+  },
+  "mailCategoryCode": "验证码",
+  "@mailCategoryCode": {
+    "description": "mailCategoryCode — mailCategoryCode"
+  },
+  "mailCategoryReset": "密码重置",
+  "@mailCategoryReset": {
+    "description": "mailCategoryReset — mailCategoryReset"
+  },
+  "mailCategoryWelcome": "注册成功",
+  "@mailCategoryWelcome": {
+    "description": "mailCategoryWelcome — mailCategoryWelcome"
+  },
+  "mailCategoryNotice": "安全提醒",
+  "@mailCategoryNotice": {
+    "description": "mailCategoryNotice — mailCategoryNotice"
+  },
+  "backupConflictTitle": "{title}（冲突副本）",
+  "@backupConflictTitle": {
+    "description": "同步冲突副本的标题，保留既有生成格式",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "templateChoose": "选择资料模板",
+  "@templateChoose": {
+    "description": "类型模板 — templateChoose"
+  },
+  "templateChooseHelp": "先选一种模板，只填写需要的核心信息。",
+  "@templateChooseHelp": {
+    "description": "类型模板 — templateChooseHelp"
+  },
+  "templateCommon": "常用模板",
+  "@templateCommon": {
+    "description": "类型模板 — templateCommon"
+  },
+  "templateOther": "其他模板",
+  "@templateOther": {
+    "description": "类型模板 — templateOther"
+  },
+  "templateCustom": "自定义",
+  "@templateCustom": {
+    "description": "类型模板 — templateCustom"
+  },
+  "templateWebAccount": "网站/应用账号",
+  "@templateWebAccount": {
+    "description": "类型模板 — templateWebAccount"
+  },
+  "templateEmailAccount": "邮箱账号",
+  "@templateEmailAccount": {
+    "description": "类型模板 — templateEmailAccount"
+  },
+  "templateBankCard": "银行卡",
+  "@templateBankCard": {
+    "description": "类型模板 — templateBankCard"
+  },
+  "templateSecurities": "证券/基金账户",
+  "@templateSecurities": {
+    "description": "类型模板 — templateSecurities"
+  },
+  "templatePayment": "支付/理财账户",
+  "@templatePayment": {
+    "description": "类型模板 — templatePayment"
+  },
+  "templateCnId": "居民身份证",
+  "@templateCnId": {
+    "description": "类型模板 — templateCnId"
+  },
+  "templatePassport": "护照",
+  "@templatePassport": {
+    "description": "类型模板 — templatePassport"
+  },
+  "templateDriver": "驾驶证",
+  "@templateDriver": {
+    "description": "类型模板 — templateDriver"
+  },
+  "templateSocial": "社保卡/医保卡",
+  "@templateSocial": {
+    "description": "类型模板 — templateSocial"
+  },
+  "templateOtherId": "其他证件",
+  "@templateOtherId": {
+    "description": "类型模板 — templateOtherId"
+  },
+  "templateWifi": "Wi-Fi",
+  "@templateWifi": {
+    "description": "类型模板 — templateWifi"
+  },
+  "templateDevice": "路由器/设备",
+  "@templateDevice": {
+    "description": "类型模板 — templateDevice"
+  },
+  "templateNote": "普通笔记",
+  "@templateNote": {
+    "description": "类型模板 — templateNote"
+  },
+  "templateRecovery": "恢复码/安全笔记",
+  "@templateRecovery": {
+    "description": "类型模板 — templateRecovery"
+  },
+  "templateCore": "核心信息",
+  "@templateCore": {
+    "description": "类型模板 — templateCore"
+  },
+  "templateMore": "更多字段",
+  "@templateMore": {
+    "description": "类型模板 — templateMore"
+  },
+  "templateExtra": "自定义字段",
+  "@templateExtra": {
+    "description": "类型模板 — templateExtra"
+  },
+  "templateChange": "更换模板",
+  "@templateChange": {
+    "description": "类型模板 — templateChange"
+  },
+  "templateRequired": "请填写此项",
+  "@templateRequired": {
+    "description": "类型模板 — templateRequired"
+  },
+  "templateCardLength": "卡号须为 13–19 位数字",
+  "@templateCardLength": {
+    "description": "类型模板 — templateCardLength"
+  },
+  "templateLuhn": "卡号校验未通过，请核对",
+  "@templateLuhn": {
+    "description": "类型模板 — templateLuhn"
+  },
+  "templateExpiryInvalid": "请填写有效月份，格式为 MM/YY",
+  "@templateExpiryInvalid": {
+    "description": "类型模板 — templateExpiryInvalid"
+  },
+  "templateDateInvalid": "请填写有效日期，格式为 YYYY-MM-DD",
+  "@templateDateInvalid": {
+    "description": "类型模板 — templateDateInvalid"
+  },
+  "templateRangeInvalid": "请填写起止日期，终止日期须晚于起始日期；终止可填长期",
+  "@templateRangeInvalid": {
+    "description": "类型模板 — templateRangeInvalid"
+  },
+  "templateIdInvalid": "请填写 18 位身份证号码，出生日期须有效",
+  "@templateIdInvalid": {
+    "description": "类型模板 — templateIdInvalid"
+  },
+  "templateIdChecksum": "校验位不符，请核对；确认号码后可继续保存",
+  "@templateIdChecksum": {
+    "description": "类型模板 — templateIdChecksum"
+  },
+  "templateIdLegacy": "一代身份证已停用，请核对",
+  "@templateIdLegacy": {
+    "description": "类型模板 — templateIdLegacy"
+  },
+  "templateCvvInvalid": "安全码须为 3–4 位数字",
+  "@templateCvvInvalid": {
+    "description": "类型模板 — templateCvvInvalid"
+  },
+  "templatePinWarning": "取款密码通常为 6 位数字，请核对",
+  "@templatePinWarning": {
+    "description": "类型模板 — templatePinWarning"
+  },
+  "templatePhoneWarning": "可能不是大陆手机号",
+  "@templatePhoneWarning": {
+    "description": "类型模板 — templatePhoneWarning"
+  },
+  "templateEmailInvalid": "请填写包含 @ 和完整域名的邮箱地址",
+  "@templateEmailInvalid": {
+    "description": "类型模板 — templateEmailInvalid"
+  },
+  "templateUrlInvalid": "请填写网址或域名，例如 taobao.com；网站的中文名请写在资料名称里",
+  "@templateUrlInvalid": {
+    "description": "类型模板 — templateUrlInvalid"
+  },
+  "templatePackageInvalid": "请填写有效的应用包名，每行一个，例如 com.tencent.mm",
+  "@templatePackageInvalid": {
+    "description": "类型模板 — templatePackageInvalid"
+  },
+  "templateAccountRequired": "账号、密码至少填写一项；第三方登录可在更多字段选择登录方式",
+  "@templateAccountRequired": {
+    "description": "类型模板 — templateAccountRequired"
+  },
+  "templateWhitespace": "账号或密码首尾含空格，确认保留？",
+  "@templateWhitespace": {
+    "description": "类型模板 — templateWhitespace"
+  },
+  "templateConfirmWarnings": "请核对以下提示",
+  "@templateConfirmWarnings": {
+    "description": "类型模板 — templateConfirmWarnings"
+  },
+  "templateKeepValues": "核对无误，继续",
+  "@templateKeepValues": {
+    "description": "类型模板 — templateKeepValues"
+  },
+  "templateNoAutofill": "未填写网站或应用包名，系统自动填写时不会自动匹配此账号",
+  "@templateNoAutofill": {
+    "description": "类型模板 — templateNoAutofill"
+  },
+  "templateWeak": "密码强度：弱",
+  "@templateWeak": {
+    "description": "类型模板 — templateWeak"
+  },
+  "templateMedium": "密码强度：中",
+  "@templateMedium": {
+    "description": "类型模板 — templateMedium"
+  },
+  "templateStrong": "密码强度：强",
+  "@templateStrong": {
+    "description": "类型模板 — templateStrong"
+  },
+  "templateWifiWarning": "WPA / WPA2 密码通常为 8–63 位，请核对",
+  "@templateWifiWarning": {
+    "description": "类型模板 — templateWifiWarning"
+  },
+  "templateArchiveWarning": "档案编号通常为 12 位数字，请核对",
+  "@templateArchiveWarning": {
+    "description": "类型模板 — templateArchiveWarning"
+  },
+  "templateIdentityMismatch": "性别或出生日期与号码不一致，请核对",
+  "@templateIdentityMismatch": {
+    "description": "类型模板 — templateIdentityMismatch"
+  },
+  "templateRangeWarning": "证件有效期限通常为 5、10 或 20 年，请核对",
+  "@templateRangeWarning": {
+    "description": "类型模板 — templateRangeWarning"
+  },
+  "templateRecoveryNotice": "忆匣自己的备份恢复码须另存在资料库之外，否则忘记主密码时无法取出。",
+  "@templateRecoveryNotice": {
+    "description": "类型模板 — templateRecoveryNotice"
+  },
+  "templateExpired": "已过期",
+  "@templateExpired": {
+    "description": "类型模板 — templateExpired"
+  },
+  "templateExpiring": "即将到期",
+  "@templateExpiring": {
+    "description": "类型模板 — templateExpiring"
+  },
+  "templateCopyReceipt": "复制收款信息",
+  "@templateCopyReceipt": {
+    "description": "类型模板 — templateCopyReceipt"
+  },
+  "templateCopiedReceipt": "收款信息已复制，30 秒后清除",
+  "@templateCopiedReceipt": {
+    "description": "类型模板 — templateCopiedReceipt"
+  },
+  "templateCvvHint": "卡背面签名栏旁的 3 位数字",
+  "@templateCvvHint": {
+    "description": "类型模板 — templateCvvHint"
+  },
+  "templateLongTerm": "长期",
+  "@templateLongTerm": {
+    "description": "类型模板 — templateLongTerm"
+  },
+  "templateUsed": "已使用",
+  "@templateUsed": {
+    "description": "类型模板 — templateUsed"
+  },
+  "templateMarkUsed": "标记已使用",
+  "@templateMarkUsed": {
+    "description": "类型模板 — templateMarkUsed"
+  },
+  "templateOpenWebsite": "打开网站",
+  "@templateOpenWebsite": {
+    "description": "类型模板 — templateOpenWebsite"
+  },
+  "templateOpenFailed": "无法打开网站，请检查网址或系统浏览器",
+  "@templateOpenFailed": {
+    "description": "类型模板 — templateOpenFailed"
+  },
+  "templateNoPassword": "无独立密码",
+  "@templateNoPassword": {
+    "description": "类型模板 — templateNoPassword"
+  },
+  "templateDomainHint": "例如 taobao.com",
+  "@templateDomainHint": {
+    "description": "类型模板 — templateDomainHint"
+  },
+  "templateDateHint": "YYYY-MM-DD",
+  "@templateDateHint": {
+    "description": "类型模板 — templateDateHint"
+  },
+  "templateRangeHint": "YYYY-MM-DD 至 YYYY-MM-DD，或长期",
+  "@templateRangeHint": {
+    "description": "类型模板 — templateRangeHint"
+  },
+  "templateExpiryHint": "MM/YY",
+  "@templateExpiryHint": {
+    "description": "类型模板 — templateExpiryHint"
+  },
+  "templateTail": "•••• {tail}",
+  "@templateTail": {
+    "description": "类型模板 — templateTail",
+    "placeholders": {
+      "tail": {
+        "type": "String"
+      }
+    }
+  },
+  "templateBankSubtitle": "{bank} · {type} · 尾号 {tail}",
+  "@templateBankSubtitle": {
+    "description": "类型模板 — templateBankSubtitle",
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "tail": {
+        "type": "String"
+      }
+    }
+  },
+  "templateAccountSubtitle": "{account} · {domain}",
+  "@templateAccountSubtitle": {
+    "description": "类型模板 — templateAccountSubtitle",
+    "placeholders": {
+      "account": {
+        "type": "String"
+      },
+      "domain": {
+        "type": "String"
+      }
+    }
+  },
+  "templateBankTitle": "{bank} {type} · 尾号 {tail}",
+  "@templateBankTitle": {
+    "description": "类型模板 — templateBankTitle",
+    "placeholders": {
+      "bank": {
+        "type": "String"
+      },
+      "type": {
+        "type": "String"
+      },
+      "tail": {
+        "type": "String"
+      }
+    }
+  },
+  "templateNamedTitle": "{template} · {name}",
+  "@templateNamedTitle": {
+    "description": "类型模板 — templateNamedTitle",
+    "placeholders": {
+      "template": {
+        "type": "String"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "templateReceipt": "户名：{holder}\n卡号：{number}\n开户行：{bank}",
+  "@templateReceipt": {
+    "description": "类型模板 — templateReceipt",
+    "placeholders": {
+      "holder": {
+        "type": "String"
+      },
+      "number": {
+        "type": "String"
+      },
+      "bank": {
+        "type": "String"
+      }
+    }
+  },
+  "templateCodeCount": "共 {count} 个备用码",
+  "@templateCodeCount": {
+    "description": "类型模板 — templateCodeCount",
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "templateFederated": "通过{method}登录，无独立密码",
+  "@templateFederated": {
+    "description": "类型模板 — templateFederated",
+    "placeholders": {
+      "method": {
+        "type": "String"
+      }
+    }
+  },
+  "templateWarningField": "{field}：{warning}",
+  "@templateWarningField": {
+    "description": "类型模板 — templateWarningField",
+    "placeholders": {
+      "field": {
+        "type": "String"
+      },
+      "warning": {
+        "type": "String"
+      }
+    }
+  },
+  "templateChooseValue": "常用选项",
+  "@templateChooseValue": {
+    "description": "半开放字段的常用名单入口"
+  },
+  "autofillReasonAssociated": "已关联此应用",
+  "autofillReasonWebsite": "同网站",
+  "autofillReasonFrequent": "常用",
+  "autofillNewLogin": "检测到新的登录信息",
+  "autofillSharedDraft": "分享的资料",
+  "templateDial": "拨打客服",
+  "detailCreateRelated": "再记一个同类",
+  "detailDuplicate": "复制为新条目",
+  "detailDuplicateTitle": "{title} 副本",
+  "@detailDuplicateTitle": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      }
+    }
+  },
+  "generatorTitle": "密码生成器",
+  "generatorLength": "长度：{length}",
+  "@generatorLength": {
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "generatorUpper": "大写字母",
+  "generatorLower": "小写字母",
+  "generatorDigits": "数字",
+  "generatorSymbols": "符号",
+  "generatorExclude": "排除易混字符",
+  "generatorEmpty": "请至少选择一种字符集",
+  "aiModeExtract": "录入解析",
+  "aiModeSearch": "自然语言查找",
+  "aiModeOrganize": "整理建议",
+  "aiModeMaintain": "补全与维护",
+  "aiRunTask": "请管家帮忙",
+  "aiTaskIntroduction": "Boss，把杂乱资料交给管家，或用自然语言查找、整理和检查保险库。建议均先核对再保存。",
+  "aiVaultDisclosure": "本次会把保险库资料发送到所配置的 AI 服务，用于查找、整理或维护；结果不会自动修改资料。",
+  "aiReviewNotice": "AI 建议仅供核对；不确定项已标记。请与原始资料核实后保存，缺失信息请自行补充。",
+  "aiNoResults": "没有找到可确认的资料或建议，请换一种描述。",
+  "aiReviewProposal": "核对并编辑建议",
+  "aiInvalidResult": "AI 返回的结构或资料引用无效，请重试。",
+  "aiParseWithAi": "交给 AI 整理",
+  "aiDraftHelp": "规则未能完整归类，原文已保留。可让 AI 整理，再核对草稿。",
+  "aiUnavailableKeptDraft": "AI 暂不可用，已保留原文与规则草稿，可手动补充或重试。",
+  "aiEditorAssist": "AI 整理当前草稿",
+  "aiMaintainItem": "AI 检查与整理",
+  "aiUncertain": "需 Boss 核对",
+  "librarySortTitle": "按名称",
+  "librarySortOldest": "最早修改",
+  "librarySortLabel": "排序方式",
+  "autofillSearch": "搜索可填写资料",
+  "handoffWaiting": "已保留新的带入内容，请先完成或退出当前操作，再处理下一份。",
+  "editorLeaveTitle": "离开当前草稿？",
+  "editorLeaveMessage": "尚未保存的修改会丢失，是否放弃并离开？",
+  "editorLeaveAction": "放弃并离开",
+  "aiDailyCleared": "前一天的 AI 输入与历史已清理，请重新输入。",
+  "aiFieldReview": "{field}：需 Boss 核对字段归类或原始内容。",
+  "@aiFieldReview": {
+    "placeholders": {
+      "field": {
+        "type": "String"
+      }
+    }
+  },
+  "aiMaintenanceCount": "有 {count} 份资料的核心字段尚不完整，可请管家列出补全建议。",
+  "@aiMaintenanceCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "passwordHealthTitle": "密码检查",
+  "passwordHealthHelp": "在本机检查短密码与重复密码，点选资料可修改；检查结果不会上传。",
+  "passwordHealthClear": "暂未发现短密码或重复密码。",
+  "passwordHealthReused": "与其他资料使用了相同密码，建议改用独立密码。",
+  "passwordHealthWeak": "密码较短或字符重复，建议生成更长的密码。",
+  "autofillLoginQuestion": "登录成功了吗？",
+  "autofillLoginExplanation": "只有你确认成功，忆匣才会记住此次资料与应用或网站的关联。忽略或选择失败都不会学习。",
+  "autofillLoginSucceeded": "成功，记住关联",
+  "autofillLoginFailed": "失败，不记住",
+  "trashTitle": "回收站",
+  "trashDescription": "删除的资料保留 30 天，到期后彻底删除。恢复会保留内容，并作为新的资料重新加入，避免旧的同步删除记录再次生效。",
+  "trashEmpty": "回收站为空",
+  "trashEmptyMessage": "删除的资料会暂存在这里。",
+  "trashRestore": "恢复",
+  "trashRestored": "资料已恢复",
+  "trashDeleteForever": "彻底删除",
+  "trashDeleteQuestion": "彻底删除这份资料？",
+  "trashDeleteWarning": "资料及其历史将从本机彻底删除，无法从回收站恢复。同步删除记录仍会保留。",
+  "trashEmptyAction": "清空回收站",
+  "trashEmptyQuestion": "清空回收站？",
+  "trashEmptyWarning": "回收站中的全部资料及历史将从本机彻底删除，此操作无法撤销。",
+  "trashDeletedAt": "删除于 {date}",
+  "@trashDeletedAt": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "trashDeleted": "已彻底删除",
+  "credentialPasskey": "通行密钥",
+  "credentialTitle": "密码与通行密钥",
+  "credentialFailed": "无法完成凭据请求，请取消后从原应用重试。",
+  "credentialCreatePasskey": "创建通行密钥",
+  "credentialStorageHelp": "通行密钥将加密保存在保险库中，并随加密备份和同步迁移；删除后进入回收站。",
+  "credentialNoMatch": "没有可用的凭据",
+  "credentialNoMatchHelp": "该凭据可能已被删除或更改，请返回原应用重新选择。",
+  "credentialSelectHelp": "点选凭据以确认向上方来源提供登录信息。此通道不会再次询问登录是否成功。",
+  "credentialProvider": "系统密码与通行密钥提供器",
+  "credentialStatusLoading": "正在读取系统状态…",
+  "credentialUnsupported": "需要 Android 14 或更高版本；原自动填写仍可使用。",
+  "credentialEnabled": "已启用 · 点按管理系统设置",
+  "credentialDisabled": "未启用 · 点按前往系统设置",
+  "credentialTarget": "请求来源：{target}",
+  "@credentialTarget": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "credentialPasskeySubtitle": "{username} · {site} · 通行密钥",
+  "@credentialPasskeySubtitle": {
+    "placeholders": {
+      "username": {
+        "type": "String"
+      },
+      "site": {
+        "type": "String"
+      }
+    }
+  }
+}

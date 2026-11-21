@@ -40,7 +40,7 @@ void main() {
         await tester.ensureVisible(find.text('快速记录'));
         await tester.tap(find.text('快速记录'));
         await tester.pumpAndSettle();
-        expect(find.text('新建资料'), findsOneWidget);
+        expect(find.text('选择资料模板'), findsOneWidget);
         expect(tester.takeException(), isNull);
       });
     }

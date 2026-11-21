@@ -1,14 +1,25 @@
+import '../localization.dart';
+
 import 'package:flutter/material.dart';
 
-enum ItemKind {
-  account('账号密码', Icons.key_rounded, Color(0xFF9B9DF3)),
-  finance('金融资料', Icons.credit_card_rounded, Color(0xFF78B7DA)),
-  identity('身份证件', Icons.badge_outlined, Color(0xFFE0AE79)),
-  device('设备与网络', Icons.wifi_rounded, Color(0xFF75C7B2)),
-  note('私人笔记', Icons.description_outlined, Color(0xFFBA99D8));
+import '../utils/time_format.dart';
+import 'templates.dart';
 
-  const ItemKind(this.label, this.icon, this.color);
-  final String label;
+enum ItemKind {
+  account(Icons.key_rounded, Color(0xFF9B9DF3)),
+  finance(Icons.credit_card_rounded, Color(0xFF78B7DA)),
+  identity(Icons.badge_outlined, Color(0xFFE0AE79)),
+  device(Icons.wifi_rounded, Color(0xFF75C7B2)),
+  note(Icons.description_outlined, Color(0xFFBA99D8));
+
+  const ItemKind(this.icon, this.color);
+  String get label => switch (this) {
+    account => copy.libraryKindAccount,
+    finance => copy.libraryKindFinance,
+    identity => copy.libraryKindIdentity,
+    device => copy.libraryKindDevice,
+    note => copy.libraryKindNote,
+  };
   final IconData icon;
   final Color color;
   List<String> get fields => switch (this) {
@@ -33,22 +44,23 @@ class VaultItem {
     this.updated = '刚刚',
     this.createdAt = '',
     this.sensitiveFields = const {},
+    this.template,
   });
   final String id, title, updated, createdAt;
+  final String? template;
+  ItemTemplate get templateSpec => Templates.resolve(template, kind);
+  Map<String, String> get displayFields => templateSpec.canonicalFields(fields);
+  FieldSpec? fieldSpec(String label) => templateSpec.field(
+    templateSpec.canonicalKey(label, fields[label] ?? '', fields),
+  );
   final Set<String> sensitiveFields;
   final ItemKind kind;
   final Map<String, String> fields;
   final List<String> tags;
   final bool favorite;
   final int revision;
-  String get modifiedLabel => _timeLabel(updated);
-  String get createdLabel => _timeLabel(createdAt);
-  static String _timeLabel(String value) {
-    final time = DateTime.tryParse(value)?.toLocal();
-    if (time == null) return value;
-    String pad(int v) => v.toString().padLeft(2, '0');
-    return '${time.year}/${pad(time.month)}/${pad(time.day)} ${pad(time.hour)}:${pad(time.minute)}';
-  }
+  String get modifiedLabel => formatStoredTime(updated);
+  String get createdLabel => formatStoredTime(createdAt);
 
   VaultItem copy({
     String? title,
@@ -60,8 +72,10 @@ class VaultItem {
     String? updated,
     String? createdAt,
     Set<String>? sensitiveFields,
+    String? template,
   }) => VaultItem(
     id: id,
+    template: template ?? this.template,
     title: title ?? this.title,
     kind: kind ?? this.kind,
     fields: Map.unmodifiable(fields ?? this.fields),
@@ -72,27 +86,74 @@ class VaultItem {
     createdAt: createdAt ?? this.createdAt,
     sensitiveFields: Set.unmodifiable(sensitiveFields ?? this.sensitiveFields),
   );
-  bool matches(String query) {
-    final q = query.trim().toLowerCase();
-    // Sensitive field values never participate in the demonstration search.
-    return [
-      title,
-      kind.label,
-      ...tags,
-      for (final entry in fields.entries)
-        if (!isSensitive(entry.key)) entry.value,
-    ].any((v) => v.toLowerCase().contains(q));
+  Iterable<String> get searchTerms sync* {
+    yield title;
+    yield kind.label;
+    yield* tags;
+    for (final entry in fields.entries) {
+      final spec = fieldSpec(entry.key);
+      if (!isSensitive(entry.key) && (spec?.searchable ?? true)) {
+        yield entry.value;
+      }
+    }
+    if (templateSpec.id == 'bank_card') {
+      final card = digits(displayFields['卡号'] ?? '');
+      if (card.length >= 4) yield card.substring(card.length - 4);
+    }
   }
 
+  bool matches(String query) => searchTerms.any(
+    (value) => value.toLowerCase().contains(query.trim().toLowerCase()),
+  );
+
   bool isSensitive(String label) =>
-      sensitiveFields.contains(label) || sensitive(label);
+      sensitiveFields.contains(label) ||
+      sensitiveFields.any(
+        (key) =>
+            templateSpec.canonicalKey(key, fields[key] ?? '', fields) == label,
+      ) ||
+      (fieldSpec(label)?.secret ?? sensitive(label));
+
+  String get subtitle {
+    final values = displayFields;
+    if (template == 'passkey') {
+      return AppLocalization.messages.credentialPasskeySubtitle(
+        values['账号'] ?? '',
+        values['网站'] ?? '',
+      );
+    }
+    if (templateSpec.id == 'bank_card') {
+      final card = digits(values['卡号'] ?? '');
+      return AppLocalization.messages.templateBankSubtitle(
+        values['开户银行'] ?? '',
+        values['卡种'] ?? '借记卡',
+        card.length >= 4 ? card.substring(card.length - 4) : '••••',
+      );
+    }
+    if (kind == ItemKind.account) {
+      var account = values['账号'] ?? '';
+      if (RegExp(r'^1\d{10}$').hasMatch(account)) {
+        account = '${account.substring(0, 3)}****${account.substring(7)}';
+      }
+      return AppLocalization.messages.templateAccountSubtitle(
+        account,
+        displayDomain(values['网站'] ?? ''),
+      );
+    }
+    return AppLocalization.messages.commonItemMetadata(
+      templateSpec.name,
+      modifiedLabel,
+    );
+  }
+
   static bool sensitive(String label) => RegExp(
-    '密码|卡号|证件|密钥|授权码|验证码|口令|password|secret|token|pin|key',
+    '密码|卡号|证件|身份证|护照|安全码|恢复码|备用码|助记词|私钥|密钥|授权码|验证码|口令|cvv|cvc|password|secret|token|pin|key',
     caseSensitive: false,
   ).hasMatch(label);
 
   Map<String, dynamic> toJson() => {
     'id': id,
+    if (template != null) 'template': template,
     'title': title,
     'kind': kind.name,
     'fields': fields,
@@ -107,6 +168,7 @@ class VaultItem {
   factory VaultItem.fromJson(Map<String, dynamic> json) {
     final item = VaultItem(
       id: json['id'] as String,
+      template: json['template'] as String?,
       title: json['title'] as String,
       kind: ItemKind.values.byName(json['kind'] as String),
       fields: Map.unmodifiable(Map<String, String>.from(json['fields'] as Map)),

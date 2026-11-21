@@ -3,6 +3,8 @@ set -euo pipefail
 YIXIA_PROJECT_ROOT="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd -P)"
 cd "$YIXIA_PROJECT_ROOT"
 source scripts/env.sh
+python3 scripts/check-localization.py
+bash scripts/test-webauthn.sh
 for tool in flutter java keytool python3 make cc; do
   command -v "$tool" >/dev/null || { printf 'Missing build tool: %s. Follow README environment setup.\n' "$tool" >&2; exit 1; }
 done

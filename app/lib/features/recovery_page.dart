@@ -1,3 +1,5 @@
+import '../localization.dart';
+
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
@@ -37,17 +39,17 @@ class _RecoveryPageState extends State<RecoveryPage> {
       final bytes = await PlatformBridge.loadBackup();
       if (mounted) setState(() => source = bytes);
     } catch (_) {
-      if (mounted) setState(() => error = '无法读取备份，请重新选择文件。');
+      if (mounted) setState(() => error = copy.recoveryReadFailed);
     }
   }
 
   Future<void> recover() async {
     if (source == null) {
-      setState(() => error = '请先选择备份文件。');
+      setState(() => error = copy.recoveryFileRequired);
       return;
     }
     if (password.text != repeat.text || password.text.runes.length < 12) {
-      setState(() => error = '新主密码至少 12 字符，两次输入须一致。');
+      setState(() => error = copy.recoveryPasswordInvalid);
       return;
     }
     setState(() {
@@ -60,10 +62,9 @@ class _RecoveryPageState extends State<RecoveryPage> {
       if (!mounted) return;
       if (!await confirmAction(
         context,
-        title: '恢复保险箱？',
-        message:
-            '备份中有 ${snapshot.items.length} 条资料。将创建新的设备密钥并设置新主密码。当前设备的旧库如存在，会保留为加密归档，不合并也不删除。',
-        action: '确认恢复',
+        title: copy.recoveryConfirmTitle,
+        message: copy.recoveryDisclosure((snapshot.items.length).toString()),
+        action: copy.recoveryConfirm,
       )) {
         return;
       }
@@ -74,7 +75,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
     } on VaultFailure catch (e) {
       if (mounted) setState(() => error = e.message);
     } catch (_) {
-      if (mounted) setState(() => error = '恢复未完成，原始文件保留。请检查空间后重试。');
+      if (mounted) setState(() => error = copy.recoveryFailed);
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -82,19 +83,21 @@ class _RecoveryPageState extends State<RecoveryPage> {
 
   @override
   Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(title: const Text('从加密备份恢复')),
+    appBar: AppBar(title: Text(copy.recoveryTitle)),
     body: SingleChildScrollView(
       padding: const EdgeInsets.all(24),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          const Text('用于换机、主密码遗忘或设备密钥丢失。需要以前导出的 .yxb 文件和它对应的备份口令/恢复码。'),
+          Text(copy.recoveryIntroduction),
           const SizedBox(height: 20),
           OutlinedButton.icon(
             onPressed: busy ? null : select,
             icon: const Icon(Icons.folder_open),
             label: Text(
-              source == null ? '选择加密备份' : '已选择 ${source!.length} 字节，点击更换',
+              source == null
+                  ? copy.recoverySelectFile
+                  : copy.recoverySelectedBytes((source!.length).toString()),
             ),
           ),
           const SizedBox(height: 16),
@@ -103,7 +106,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
             obscureText: true,
             autocorrect: false,
             enableSuggestions: false,
-            decoration: const InputDecoration(labelText: '该备份的口令 / 恢复码'),
+            decoration: InputDecoration(labelText: copy.recoveryPasswordLabel),
           ),
           const SizedBox(height: 16),
           TextField(
@@ -111,7 +114,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
             obscureText: true,
             autocorrect: false,
             enableSuggestions: false,
-            decoration: const InputDecoration(labelText: '为恢复后的库设置新主密码'),
+            decoration: InputDecoration(labelText: copy.recoveryNewPasswordLabel),
           ),
           const SizedBox(height: 16),
           TextField(
@@ -119,7 +122,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
             obscureText: true,
             autocorrect: false,
             enableSuggestions: false,
-            decoration: const InputDecoration(labelText: '再次输入新主密码'),
+            decoration: InputDecoration(labelText: copy.recoveryRepeatPasswordLabel),
           ),
           const SizedBox(height: 20),
           if (error != null)
@@ -132,7 +135,7 @@ class _RecoveryPageState extends State<RecoveryPage> {
             width: double.infinity,
             child: FilledButton(
               onPressed: busy ? null : recover,
-              child: Text(busy ? '正在校验和恢复…' : '解密并预览恢复'),
+              child: Text(busy ? copy.recoveryRecovering : copy.recoveryDecryptPreview),
             ),
           ),
         ],
