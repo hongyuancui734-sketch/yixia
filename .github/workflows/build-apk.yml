@@ -1,0 +1,44 @@
+name: build-apk
+
+# 手动触发的云端构建：本机环境跑不了 Gradle 守护进程，APK 在 GitHub 云端打。
+# 正式签名钥匙不进仓库、不进 CI，这里只出 debug 签名包（可安装、不可覆盖升级正式版）。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.47.8'
+          channel: stable
+          cache: true
+
+      - name: Build debug APK
+        working-directory: app
+        run: |
+          flutter pub get
+          flutter build apk --debug
+
+      - name: Publish APK to Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="apk-1.0.1-11-$(date -u +%Y%m%d-%H%M)"
+          cp app/build/app/outputs/flutter-apk/app-debug.apk "yixia-1.0.1-debug.apk"
+          gh release create "$TAG" "yixia-1.0.1-debug.apk" \
+            --title "忆匣 1.0.1 云构建 APK（debug 签名）" \
+            --notes "GitHub 云端构建的 debug 签名安装包。正式版签名钥匙不在仓库内，此包不能覆盖升级已装的正式版；安装前请先在旧版导出加密备份，再卸载旧版、安装此包并恢复备份。"
+          echo "Release tag: $TAG"
